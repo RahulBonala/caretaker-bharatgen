@@ -1,7 +1,6 @@
 """Turns cases into the data the Playground's Check block would see if every page were read perfectly.
 
-sp is the Split block, e1 the old prescription, e2 the discharge summary, e3 the pharmacy bill.
-A paper that is not in the pack has no entry, because its block is skipped.
+sp is the Split block, each is "Who and when" (the top of every paper), and med is "Every medicine row".
 """
 import json
 from pathlib import Path
@@ -9,23 +8,33 @@ from pathlib import Path
 from oracle import visible_papers
 
 CASES_DIR = Path(__file__).resolve().parent.parent / "cases"
-KINDS = {"old_rx": "Old prescription", "summary": "Discharge summary", "bill": "Pharmacy bill", "other": "Other paper"}
-BLOCKS = {"old_rx": "e1", "summary": "e2", "bill": "e3"}
-NUMBERED = ("rx", "meds", "lines")  # tables whose rows also carry their printed row number
+SPLIT_KIND = {"old_rx": "Prescription", "summary": "Discharge summary", "bill": "Pharmacy bill", "other": "Lab report"}
+KIND = {"old_rx": "prescription", "summary": "discharge summary", "bill": "pharmacy bill", "other": "other"}
+# On each paper: what the general "date" field means there, and the table with the medicines that count.
+DATE = {"old_rx": "rx_date", "bill": "bill_date"}
+TABLE = {"old_rx": ("rx", "prescription"), "summary": ("meds", "home"), "bill": ("lines", "bill")}
+HEAD = ["patient_name", "age", "sex", "date", "admission_date", "discharge_date", "allergies"]
+ROW = ["drug", "salt", "strength", "timing", "days", "status", "pack", "qty"]
 
 
 def to_engine(case):
     papers = visible_papers(case)
-    data = {"sp": {"documents": len(case["order"]), "items": [{"type": KINDS[name]} for name in case["order"]]}}
-    for name, block in BLOCKS.items():
-        if papers[name]:
-            read = dict(papers[name])
-            for table in NUMBERED:
-                if table in read:
-                    read[table] = [{"no": n, **row} for n, row in enumerate(read[table], 1)]
-            data[block] = read
-    data["e2"]["meds_rows"] = len(data["e2"]["meds"])
-    return data
+    parts, heads, rows, stopped = [], [], [], []
+    for name in case["order"]:
+        two_pages = name == "summary" and case["print"]["split_at"]
+        parts.append({"type": SPLIT_KIND[name], "page_count": 2 if two_pages else 1})
+        paper = papers[name] if name in TABLE else {}
+        head = {"kind": KIND[name], **{k: paper.get(k) for k in HEAD}, "rows": None}
+        if name in DATE:
+            head["date"] = paper[DATE[name]]
+        if name in TABLE:
+            table, label = TABLE[name]
+            head["rows"] = len(paper[table])
+            rows += [{"paper": label, "no": n, **{k: r.get(k) for k in ROW}} for n, r in enumerate(paper[table], 1)]
+        if name == "summary":
+            stopped = [{"no": n, "drug": r["drug"], "salt": r["salt"]} for n, r in enumerate(paper["stopped"], 1)]
+        heads.append(head)
+    return {"sp": {"documents": len(parts), "items": parts}, "each": {"count": len(heads), "items": heads}, "med": {"rows": rows, "stopped": stopped}}
 
 
 def render(cases):

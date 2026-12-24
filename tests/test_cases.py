@@ -114,12 +114,14 @@ def test_unreadable_never_passes(path):
 
 def test_engine_input_shape():
     e = engine_input.to_engine(BY_ID["P23"])
-    assert e["sp"]["documents"] == len(e["sp"]["items"]) == 3
-    assert e["e2"]["meds_rows"] == len(e["e2"]["meds"])
-    assert [m["no"] for m in e["e2"]["meds"]] == [1, 2, 3, 4]
-    assert [m["timing"] for m in e["e2"]["meds"]].count(None) == 1
+    home = [r for r in e["med"]["rows"] if r["paper"] == "home"]
+    assert e["sp"]["documents"] == len(e["sp"]["items"]) == e["each"]["count"] == len(e["each"]["items"]) == 3
+    assert [h["rows"] for h in e["each"]["items"]] == [3, 4, 3]
+    assert [r["no"] for r in home] == [1, 2, 3, 4] and [r["timing"] for r in home].count(None) == 1
+    assert [r["drug"] for r in engine_input.to_engine(BY_ID["P4"])["med"]["stopped"]] == ["Acitrom"]
     lab = engine_input.to_engine(BY_ID["T10"])
-    assert [i["type"] for i in lab["sp"]["items"]].count("Other paper") == 1 and "e3" not in lab
+    assert [h["kind"] for h in lab["each"]["items"]] == ["prescription", "discharge summary", "other"]
+    assert not [r for r in lab["med"]["rows"] if r["paper"] == "bill"]
 
 
 def test_generated_files_are_current():

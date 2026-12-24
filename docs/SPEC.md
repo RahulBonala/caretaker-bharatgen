@@ -17,43 +17,44 @@ One PDF per patient (a "pack"), scanned pages in any order, 3 to 5 pages.
 
 | Paper | What is read |
 | --- | --- |
-| Old prescription | patient_name, age, sex, rx_date, rx[]: drug, salt, strength, timing, per_day, days |
-| Discharge summary | patient_name, age, sex, admission_date, discharge_date, allergies, meds_rows, meds[]: drug, salt, strength, timing, per_day, days, status; stopped[]: drug, salt |
-| Pharmacy bill | patient_name, bill_date, lines[]: drug, salt, pack, qty |
+| Old prescription | patient_name, age, sex, date, rows. Every medicine row: no, drug, salt, strength, timing, days |
+| Discharge summary | patient_name, age, sex, admission_date, discharge_date, allergies, rows. Every medicine to take at home: no, drug, salt, strength, timing, days, status. Every stopped medicine: drug, salt |
+| Pharmacy bill | patient_name, date, rows. Every line: no, drug, salt, pack, qty |
 | Other paper | only its kind, for example a lab report |
 
-`drug` is the full brand name without strength or form ("Telma H", not "Telma"). `salt` is null when the paper does not print it. `per_day` comes from the timing: 1-0-1 is 2. `pack` is tablets in one strip, `qty` is strips sold. `meds_rows` is how many rows the new medicine table has, readable or not. Dates are DD/MM/YYYY.
+`drug` is the full brand name without strength or form ("Telma H", not "Telma"). `salt` is null when the paper does not print it. `pack` is tablets in one strip, `qty` is strips sold. `rows` is the number printed on the last row of the medicine table. It is read on its own, apart from the rows, so a row that Patram skips is noticed. Tablets a day are worked out in code from the timing: 1-0-1 is 2. Dates are DD/MM/YYYY.
 
 ## How the workflow runs
 
 | Step | Block | What it does | Credits |
 | --- | --- | --- | --- |
-| 1 | Document | Takes one scanned pack, or up to 50 packs in one go | 0 |
-| 2 | Split | Patram finds which papers are in the pack: old prescription, discharge summary, pharmacy bill, other | 5 |
-| 3 | Extract, one for each paper | Patram reads the names, dates and medicine rows. A paper that is not in the pack is skipped | 5 for the fields and 5 for each table: 10, 15 and 10 |
-| 4 | Check | The 12 checks below, in code. No model is asked for an opinion | 0 |
-| 5 | Review | A pharmacist or nurse approves the list, corrects a misread line, or stops and calls the doctor | 0 |
+| 1 | Document: Patient pack | Takes one scanned pack, or up to 50 packs in one go | 0 |
+| 2 | Split: Find each paper | Patram cuts the scan into papers and names each one | 5 |
+| 3 | For each: Who and when | Patram reads the top of each paper: which paper it is, name, age, sex, dates, allergies, and the number of medicine rows | 5 a paper |
+| 4 | Extract: Every medicine row | Patram reads every medicine row in the pack and says which paper it is on. Stopped medicines are a separate question | 10 |
+| 5 | Check: 12 medicine checks | The 12 checks below, in code. No model is asked for an opinion | 0 |
+| 6 | Review: Pharmacist or nurse | Opens only when a pack is not ready. The person approves the list, corrects a misread line, or stops and calls the doctor | 0 |
 
-A full pack costs at most 40 credits.
+A pack of three papers costs 30 credits. If a reading fails, it is tried again up to twice. If it still fails, the workflow goes on without it, and check 1 or check 4 sends the pack to a person. A pack goes straight through only when all 12 checks pass and the patient's name is written the same way on all three papers.
 
 ## The 12 checks
 
-Two medicines are "the same" when the brand matches or the salt matches (ignore case). Outcome: any failed Stop check gives **Stop**; else any failed Review check gives **Review**; else **Pass**. A paper, name, timing, date, age or sex that could not be read gives Review, never Pass.
+Two medicines are "the same" when the brand matches or the salt matches (ignore case). Outcome: any failed Stop check gives **Stop**; else any failed Review check gives **Review**; else **Pass**. A paper, name, timing, date, age, sex or quantity that could not be read gives Review, never Pass.
 
 | No. | Passes when | If not |
 | --- | --- | --- |
 | 1 | All three papers are in the pack | Review |
 | 2 | Names on the old prescription and the bill match the summary (ignore titles, word order, initials; 85% alike), and age on the old prescription is within 2 years of the summary, same sex | Stop |
 | 3 | Old prescription is dated on or before admission, and the bill is 0 to 3 days after discharge | Review |
-| 4 | Every medicine name on all papers, and every row and timing on the new list, could be read | Review |
+| 4 | Every medicine row on all three papers was read, with the timing on the new list and the quantity on the bill. No paper has fewer rows than the second reading counted. The pack has at most 8 pages and 40 medicine rows | Review |
 | 5 | Every old medicine is on the new list or the stopped list | Review |
 | 6 | No stopped medicine is on the new list or the bill | Stop |
 | 7 | No salt is on the new list twice, counting salts inside a combination | Review |
-| 8 | An old medicine that continues keeps its strength and times per day, unless its status says changed, increased or reduced | Review |
-| 9 | Nothing on the new list clashes with a written allergy: penicillin and any "cillin"; sulfa and any "sulfa"; aspirin or NSAID and aspirin, ibuprofen, diclofenac, aceclofenac, naproxen | Stop |
+| 8 | An old medicine that continues keeps its strength and its timing, unless its status says changed, increased, decreased or reduced | Review |
+| 9 | Nothing on the new list clashes with a written allergy: penicillin and any "cillin"; sulfa and any "sulfa"; aspirin or NSAID and aspirin, ibuprofen, diclofenac, aceclofenac, naproxen. If an allergy is written and a medicine on the new list has no salt printed, the outcome is Review | Stop |
 | 10 | Every medicine on the new list whose status is not "Continue" is on the bill | Review |
 | 11 | Every billed medicine is on the new list | Review |
-| 12 | Billed tablets (qty x pack) cover per_day x days. Skip it when timing is SOS | Review |
+| 12 | Billed tablets (qty x pack) cover the tablets a day times the days. Skipped when the timing is SOS | Review |
 
 ## Test cases
 

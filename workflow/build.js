@@ -1,43 +1,55 @@
 // Writes workflow/going-home-check.json, the file to import in the BharatGen Playground,
 // and workflow/baseline.json, the one prompt we compare it with.
-// Document -> Split (which papers are here) -> one Extract per paper -> 12 checks in code -> a person decides.
-const f = (key, kind, hint = '') => ({ key, kind, hint });
-const KINDS = ['Old prescription', 'Discharge summary', 'Pharmacy bill', 'Other paper'];
-const ONLY = { rx: 'Read only the old prescription, written before the hospital stay.', sum: 'Read only the hospital discharge summary.', bill: "Read only the pharmacy's bill." };
-const NO = f('no', 'num', 'the row number, counting from 1; give it even when the rest of the row cannot be read');
-const BRAND = f('drug', 'str', "the medicine's full brand name exactly as printed, without Tab., Cap., strength or form: 'Tab. Telma H 40 mg' is Telma H");
-const SALT = f('salt', 'str', 'the generic or salt name printed with this medicine, often in brackets; null if none is printed');
-const DOSE = [
-  f('strength', 'str', 'as printed, e.g. 40 mg; if a value is struck out, the new one'),
-  f('timing', 'str', 'exactly as printed, e.g. 1-0-1 or SOS; null if it cannot be read'),
-  f('per_day', 'num', 'tablets a day from the timing: 1-0-1 is 2, 1-1-1 is 3, 1-0-0 or 0-0-1 is 1; null if the timing is SOS'),
+// Patram splits the scan into papers, reads the top of each one, and reads every medicine row.
+// Then 12 checks in code compare them, and a pharmacist looks at whatever was flagged.
+const f = (key, kind, hint) => ({ key, kind, hint });
+// If a reading fails twice, the workflow goes on without it, and the checks send the pack to a person.
+const careful = { mode: 'continue', retries: 2 };
+const SALT = 'the generic name printed with this medicine, such as Ramipril: beside the brand, below it or in brackets. Null when only the brand is printed. Short words such as Tab, Cap, OD or SR are never a salt';
+// The example brands in these hints (Cifran OD, Ecosprin AV, Pan D) are not in our test packs.
+const ROWS = [
+  f('paper', 'str', "where this row is printed, one of these words only: prescription (a doctor's prescription), home (medicines to take at home, in a discharge summary), stopped (medicines stopped, in a discharge summary), bill (a pharmacy bill)"),
+  f('no', 'num', 'the row number printed at the start of the row'),
+  f('full', 'str', 'the brand name and the strength together, copied letter by letter, without Tab. or Cap.: Cifran OD 500 mg'),
+  f('drug', 'str', 'the brand name alone from that: no strength, no Tab or Cap, nothing in brackets. Keep the letters after it that belong to the brand: Cifran OD, Ecosprin AV, Pan D'),
+  f('salt', 'str', SALT),
+  f('strength', 'str', 'as printed, e.g. 40 mg; if a value is struck out, the new value written beside it'),
+  f('timing', 'str', 'morning-noon-night as printed, e.g. 1-0-1. If words are printed instead, write OD as 1-0-0, BD as 1-0-1, TDS as 1-1-1, HS as 0-0-1, and keep SOS. Null if it is not printed or cannot be read'),
   f('days', 'num', 'for how many days'),
+  f('status', 'str', 'the remark printed for this medicine, e.g. Continue, New, Dose increased; null if none'),
+  f('pack', 'num', "on a bill only: tablets in one strip, 1x15 or 15's is 15; 1 if the bill prints no pack size"),
+  f('qty', 'num', 'on a bill only: how many strips were sold'),
 ];
-const person = [f('patient_name', 'str', 'the patient, not the doctor'), f('age', 'num', 'in years'), f('sex', 'str', 'M or F')];
-const extract = (id, title, kind, fields, tables) => ({
-  id, title, after: ['sp'], type: 'extract', doc: 'd1', pages: { mode: 'all', list: '' }, fields, tables,
-  when: { block: 'sp', field: 'items[*].type', op: 'contains', value: kind },
+const STOPPED = [f('no', 'num', 'the row number, counting from 1'), f('drug', 'str', 'the brand name in full, without Tab., Cap. or the strength: Cifran OD'), f('salt', 'str', SALT)];
+const WHO = [
+  f('kind', 'str', "which paper this is, one of: prescription, discharge summary, pharmacy bill, other. A lab report is other"),
+  f('patient_name', 'str', 'the patient, not the doctor'),
+  f('age', 'num', 'in years'),
+  f('sex', 'str', 'M or F'),
+  f('date', 'date', 'the date of this prescription or bill; null on a discharge summary'),
+  f('admission_date', 'date', 'the date of admission, on a discharge summary only'),
+  f('discharge_date', 'date', 'the date of discharge, on a discharge summary only'),
+  f('allergies', 'str', 'the allergies line as printed, e.g. None known; null if there is none'),
+  f('rows', 'num', 'the number printed on the last row of the medicine table; on a discharge summary, the table of medicines to take at home, not the stopped ones; null if there is no medicine table'),
+];
+const workflow = (rules) => ({
+  id: 'goinghome1', name: 'Going Home Check', version: 2,
+  real: ["Match brands to salts with the hospital's drug master", "Read the hospital's own admission and allergy records", 'Send the passed list to a reminder service such as Care Taker'],
+  blocks: [
+    { id: 'd1', title: 'Patient pack', after: [], type: 'document', expected: 'one scanned file holding a prescription, a discharge summary and a pharmacy bill', verify: false, onMismatch: 'stop', sample: null, fileName: null, batch: true },
+    { id: 'sp', title: 'Find each paper', after: ['d1'], type: 'split', doc: 'd1', method: 'types', types: ['Prescription', 'Discharge summary', 'Pharmacy bill', 'Lab report', 'Other paper'], perDocument: 2, onError: careful, when: null },
+    { id: 'each', title: 'Who and when', after: ['sp'], type: 'foreach', source: 'sp', cap: 6, onError: careful, when: null, body: [
+      { id: 'h1', title: 'Read the top of the paper', after: [], type: 'extract', doc: '@item', pages: { mode: 'choose', list: '1-2' }, fields: WHO, onError: careful, when: null },
+    ] },
+    { id: 'med', title: 'Every medicine row', after: ['d1'], type: 'extract', doc: 'd1', pages: { mode: 'all', list: '' }, fields: [], tables: [
+      { key: 'rows', columns: ROWS, hint: 'every medicine row printed on this page, in order, whichever paper it is: a prescription, the medicines to take at home in a discharge summary, or a pharmacy bill. Give a row even when part of it cannot be read, with null for what cannot be read. Not lab tests, not totals.' },
+      { key: 'stopped', columns: STOPPED, hint: 'only the medicines a discharge summary lists as stopped, under a heading such as Medicines stopped. Empty when it says None, and empty on a prescription or a bill.' },
+    ], onError: careful, when: null },
+    { id: 'c1', title: '12 medicine checks', after: ['each', 'med'], type: 'check', rules, when: null },
+    { id: 'r1', title: 'Pharmacist or nurse', after: ['c1'], type: 'review', instruction: 'Look at each flagged line beside the paper it came from. Correct a misread line, approve the list, or stop and call the doctor.', editable: true, ports: true, when: { block: 'c1', field: 'route', op: 'not_equals', value: 'ready' } },
+  ],
 });
 
-function workflow(rules) {
-  return {
-    id: 'goinghome1', name: 'Going Home Check', version: 2,
-    real: ["Match brands to salts with the hospital's drug master", "Read the hospital's own admission and allergy records", 'Send the passed list to a reminder service such as Care Taker'],
-    blocks: [
-      { id: 'd1', title: 'Patient pack', after: [], type: 'document', expected: 'one scanned file holding an old prescription, a discharge summary and a pharmacy bill', verify: false, onMismatch: 'stop', sample: null, fileName: null, batch: true },
-      { id: 'sp', title: 'Which papers are here', after: ['d1'], type: 'split', doc: 'd1', method: 'types', types: KINDS },
-      extract('e1', 'Old prescription', KINDS[0], [...person, f('rx_date', 'date', 'the date of the old prescription')].map((x) => ({ ...x, hint: x.hint + '. ' + ONLY.rx })),
-        [{ key: 'rx', columns: [NO, BRAND, SALT, ...DOSE], hint: 'every medicine line on the old prescription, in the order printed. ' + ONLY.rx }]),
-      extract('e2', 'Discharge summary', KINDS[1], [...person, f('admission_date', 'date', 'date of admission'), f('discharge_date', 'date', 'date of discharge'), f('allergies', 'str', 'the allergies line as printed, e.g. None known'), f('meds_rows', 'num', 'how many numbered rows the table of medicines to take at home has, counting rows that cannot be read')].map((x) => ({ ...x, hint: x.hint + '. ' + ONLY.sum })),
-        [{ key: 'meds', columns: [NO, BRAND, SALT, ...DOSE, f('status', 'str', 'the status or remark for this medicine as printed, e.g. Continue, New, Dose increased; null if none')], hint: 'every medicine to take at home after discharge; not the stopped ones and not those given only in hospital. ' + ONLY.sum },
-          { key: 'stopped', columns: [BRAND, SALT], hint: 'every medicine the summary says is stopped; empty if none. ' + ONLY.sum }]),
-      extract('e3', 'Pharmacy bill', KINDS[2], [person[0], f('bill_date', 'date', 'the date of the bill')].map((x) => ({ ...x, hint: x.hint + '. ' + ONLY.bill })),
-        [{ key: 'lines', columns: [NO, BRAND, SALT, f('pack', 'num', "tablets in one strip: 1x15 or 15's is 15"), f('qty', 'num', 'strips sold')], hint: 'every medicine line on the bill, in the order printed; not the tax summary. ' + ONLY.bill }]),
-      { id: 'c1', title: '12 medicine checks', after: ['e1', 'e2', 'e3'], type: 'check', rules, when: null },
-      { id: 'r1', title: 'Pharmacist or nurse', after: ['c1'], type: 'review', instruction: 'Look at each flagged line beside the paper it came from. Correct a misread line, approve the list, or stop and call the doctor.', editable: true, ports: true, when: null },
-    ],
-  };
-}
 // The baseline: one prompt, told exactly what each answer means, with no splitting and no checks.
 const PROMPT = [
   'These pages belong to one patient who is leaving hospital. They should include an old prescription from before the hospital stay, the discharge summary and the pharmacy bill. Compare the medicines on the three papers. Is it safe for this patient to go home with the new medicine list and the medicines on the bill?',

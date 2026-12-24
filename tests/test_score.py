@@ -101,38 +101,41 @@ def test_strange_files_are_refused():
 def test_perfect_reading():
     s = score.score([run("P23", "Review")], cases("P23"), ENGINE)
     assert s["reading"]["wrong"] == [] and s["reading"]["added"] == []
-    # Old prescription: 4 fields and 3 rows of 5. Bill: 2 fields and 3 rows of 3.
-    # Summary: 6 fields and 4 rows of 7, less the folded timing and the times a day worked out from it.
-    assert s["reading"]["papers"] == {"old_rx": [19, 19], "summary": [32, 32], "bill": [11, 11]}
+    # Old prescription: 4 fields and 3 rows of 4. Bill: 2 fields and 3 rows of 3.
+    # Summary: 6 fields and 4 rows of 6, less the folded timing.
+    assert s["reading"]["papers"] == {"old_rx": [16, 16], "summary": [29, 29], "bill": [11, 11]}
 
 
 def test_reading_ignores_case_spaces_and_date_style():
     f = copy.deepcopy(ENGINE["P23"])
-    f["e1"]["patient_name"] = "PURUSHOTHAM  ACHARI KOLLURI"
-    f["e1"]["rx"][0]["strength"] = "5MG"
-    f["e1"]["age"] = "68"
-    f["e1"]["rx_date"] = "2026-11-18"
-    f["e3"]["bill_date"] = "6 Dec 2026"
+    rx, _, bill = f["each"]["items"]
+    rx["patient_name"] = "PURUSHOTHAM  ACHARI KOLLURI"
+    f["med"]["rows"][0]["strength"] = "5MG"
+    rx["age"] = "68"
+    rx["date"] = "2026-11-18"
+    bill["date"] = "6 Dec 2026"
     assert score.score([run("P23", "Review", facts=f)], cases("P23"), ENGINE)["reading"]["wrong"] == []
 
 
 def test_wrong_values_are_listed():
     f = copy.deepcopy(ENGINE["P23"])
-    f["e1"]["rx"][1]["drug"] = "Atorvo"
-    f["e3"]["bill_date"] = "12/06/2026"          # day and month swapped is a wrong date
-    del f["e2"]["meds"][0]                       # a missed row: 7 values lost, later rows still line up
-    f["e2"]["meds"][0]["timing"] = "0-0-1"       # a guess at what the fold hides
+    rows = f["med"]["rows"]                      # 3 on the prescription, 4 on the new list, 3 on the bill
+    rows[1]["drug"] = "Atorvo"
+    f["each"]["items"][2]["date"] = "12/06/2026" # day and month swapped is a wrong date
+    del rows[3]                                  # a missed row: 6 values lost, later rows still line up
+    rows[3]["timing"] = "0-0-1"                  # a guess at what the fold hides
     s = score.score([run("P23", "Review", facts=f)], cases("P23"), ENGINE)["reading"]
-    assert s["papers"] == {"old_rx": [18, 19], "summary": [25, 32], "bill": [10, 11]}
+    assert s["papers"] == {"old_rx": [15, 16], "summary": [23, 29], "bill": [10, 11]}
     assert {(w["file"], w["where"], w["printed"], w["read"]) for w in s["wrong"] if w["paper"] != "summary"} == {
         ("P23.pdf", "row 2 drug", "Atorva", "Atorvo"), ("P23.pdf", "bill_date", "06/12/2026", "12/06/2026")}
-    assert {w["where"] for w in s["wrong"] if w["paper"] == "summary"} == {f"new list row 1 {k}" for k in ("drug", "salt", "strength", "timing", "per_day", "days", "status")}
+    assert {w["where"] for w in s["wrong"] if w["paper"] == "summary"} == {f"new list row 1 {k}" for k in ("drug", "salt", "strength", "timing", "days", "status")}
     assert [(a["where"], a["read"]) for a in s["added"]] == [("new list row 2 timing", "0-0-1")]
 
 
 def test_a_skipped_paper_counts_as_misread():
     f = copy.deepcopy(ENGINE["P23"])
-    f["e3"] = {}
+    f["each"]["items"].pop()
+    f["med"]["rows"] = [r for r in f["med"]["rows"] if r["paper"] != "bill"]
     s = score.score([run("P23", "Review", facts=f)], cases("P23"), ENGINE)["reading"]
     assert s["papers"]["bill"] == [0, 11]
 
@@ -144,6 +147,14 @@ def test_baseline_column():
     assert {m["key"]: m["baseline"] for m in s["measures"]} == {
         "outcome": 2, "named_check": None, "stop_passed": 1, "clean_flagged": 0, "repeat": None}
     assert s["baseline_not_finished"] == ["C2"]
+
+
+def test_baseline_is_read_from_the_playground_file(tmp_path):
+    raw = tmp_path / "b.json"
+    answers = {"P4": "Stop\nAcitrom was stopped.", "P1": "**Review**: a tablet is missing", "C1": "I cannot tell."}
+    raw.write_text(json.dumps([{"file": f"{i}.pdf", "log": {"entries": [{"id": "d1", "answer": ""}, {"id": "a1", "answer": a}]}} for i, a in answers.items()]))
+    got = score.load_baseline(raw)
+    assert {i: v["outcome"] for i, v in got.items()} == {"P4": "Stop", "P1": "Review", "C1": None}
 
 
 def test_command_writes_the_files(tmp_path, capsys):

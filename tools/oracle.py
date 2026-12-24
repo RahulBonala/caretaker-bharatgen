@@ -88,7 +88,7 @@ def check_case(case):
         if bill:
             compare("3", summary["discharge_date"], bill["bill_date"], lambda a, b: 0 <= _days(a, b) <= 3)
 
-    unread = [r for r in rx + meds + stopped + lines if not r["drug"]] + [m for m in meds if not m["timing"]]
+    unread = [r for r in rx + meds + stopped + lines if not r["drug"]] + [m for m in meds if not m["timing"]] + [b for b in lines if not (b["qty"] and b["pack"])]
     if unread or (summary and len(meds) != summary["meds_rows"]):
         fail("4")
 
@@ -103,10 +103,10 @@ def check_case(case):
 
     for r in rx:
         now = next((m for m in meds if same(r, m)), None)
-        if not now or _has(now["status"], "chang", "increas", "reduc"):
+        if not now or _has(now["status"], "chang", "increas", "decreas", "reduc"):
             continue
         strength = r["strength"] and now["strength"] and _low(r["strength"]) != _low(now["strength"])
-        timing = r["timing"] and now["timing"] and r["per_day"] != now["per_day"]
+        timing = r["timing"] and now["timing"] and _low(r["timing"]) != _low(now["timing"])
         if strength or timing:
             fail("8")
 
@@ -114,6 +114,8 @@ def check_case(case):
     for words, salts_hit in CLASHES:
         if _has(allergies, *words) and any(_has(m["salt"], *salts_hit) for m in meds):
             fail("9", "Stop")
+    if allergies and not _has(allergies, "none", "nil", "no known", "not known", "nkda") and any(m["drug"] and not m["salt"] for m in meds):
+        fail("9")  # nothing to compare the allergy with
 
     if bill:
         if any(m["drug"] and not _has(m["status"], "continue") and not _in(m, lines) for m in meds):

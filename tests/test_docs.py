@@ -21,7 +21,7 @@ def made_up_results():
         want = c["expected"]
         facts = json.loads(json.dumps(ENGINE[c["id"]]))
         if c["id"] in ("P2", "P25", "P17"):
-            facts["e2"]["patient_name"] = "Somebody Else With A Long Name"
+            next(h for h in facts["each"]["items"] if h["kind"] == "discharge summary")["patient_name"] = "Somebody Else With A Long Name"
         outcome = "Pass" if c["id"] in ("P2", "P14", "P17", "P25") else want["outcome"]
         flag = want["must_flag"] if c["id"] not in ("P9", "P24") else "3a"
         runs.append({"run": 1, "file": f"{c['id']}.pdf", "status": "failed" if c["id"] == "C4" else "done", "error": None, "facts": facts,

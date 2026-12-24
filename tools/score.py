@@ -23,12 +23,12 @@ MEASURES = [
     ("clean_flagged", "Clean packs that are flagged", 2, False),
     ("repeat", "Packs with the same outcome in a second run", 38, True),
 ]
-FIELDS = {"old_rx": ("e1", ["patient_name", "age", "sex", "rx_date"], {"rx": "row"}),
-          "summary": ("e2", ["patient_name", "age", "sex", "admission_date", "discharge_date", "allergies"], {"meds": "new list row", "stopped": "stopped row"}),
-          "bill": ("e3", ["patient_name", "bill_date"], {"lines": "row"})}
-COLUMNS = {"rx": ["drug", "salt", "strength", "timing", "per_day", "days"], "meds": ["drug", "salt", "strength", "timing", "per_day", "days", "status"],
+FIELDS = {"old_rx": (["patient_name", "age", "sex", "rx_date"], {"rx": "row"}),
+          "summary": (["patient_name", "age", "sex", "admission_date", "discharge_date", "allergies"], {"meds": "new list row", "stopped": "stopped row"}),
+          "bill": (["patient_name", "bill_date"], {"lines": "row"})}
+COLUMNS = {"rx": ["drug", "salt", "strength", "timing", "days"], "meds": ["drug", "salt", "strength", "timing", "days", "status"],
            "stopped": ["drug", "salt"], "lines": ["drug", "salt", "pack", "qty"]}
-NUMBERS = {"age", "per_day", "days", "pack", "qty", "no"}
+NUMBERS = {"age", "days", "pack", "qty", "no"}
 DATE_STYLES = ["%d/%m/%Y", "%Y-%m-%d", "%d-%m-%Y", "%d.%m.%Y", "%d %b %Y", "%d %B %Y", "%d/%m/%y"]
 
 
@@ -59,7 +59,7 @@ def outcome_of(run):
 
 def flagged_checks(run):
     rules = (run.get("decision") or {}).get("rules") or []
-    found = {re.match(r"\d+", str(r["id"]))[0] for r in rules if r["status"] in ("flag", "fail")}
+    found = {m[0] for r in rules if r["status"] in ("flag", "fail") and (m := re.match(r"\d+", str(r["id"])))}
     return sorted(found, key=int)
 
 
@@ -167,6 +167,23 @@ def pair_rows(want, got, keys):
         i, j = i + (step != "added"), j + (step != "missed")
 
 
+def by_paper(facts):
+    """Sorts what the workflow read into the three papers. Works for a run and for cases/engine-input.json."""
+    heads = [h for h in (facts.get("each") or {}).get("items") or [] if isinstance(h, dict)]
+    med = facts.get("med") or {}
+    rows = [r for r in med.get("rows") or [] if isinstance(r, dict)]
+    out = {}
+    for paper, kind, label in (("old_rx", "prescription", "prescription"), ("summary", "discharge", "home"), ("bill", "bill", "bill")):
+        mine = [h for h in heads if kind in str(h.get("kind") or "").lower()]
+        # A paper can be cut into two parts, so take the first part that has the value.
+        value = lambda key: next((h[key] for h in mine if not blank(h.get(key))), None)
+        out[paper] = {key: value("date" if key in ("rx_date", "bill_date") else key) for key in FIELDS[paper][0]} if mine else {}
+        on_it = [r for r in rows if label in str(r.get("paper") or "").lower()]
+        out[paper][{"old_rx": "rx", "summary": "meds", "bill": "lines"}[paper]] = on_it
+    out["summary"]["stopped"] = [r for r in rows if "stopped" in str(r.get("paper") or "").lower()] + list(med.get("stopped") or [])
+    return out
+
+
 def reading(runs, engine):
     """Share of printed values read correctly, for packs that finished."""
     papers = {p: [0, 0] for p in FIELDS}
@@ -185,8 +202,9 @@ def reading(runs, engine):
             wrong.append({"file": file, "paper": paper, "where": where, "printed": printed, "read": read})
 
     for i, run in runs.items():
-        for paper, (block, fields, tables) in FIELDS.items():
-            want, got = engine[i].get(block) or {}, (run.get("facts") or {}).get(block) or {}
+        printed, seen = by_paper(engine[i]), by_paper(run.get("facts") or {})
+        for paper, (fields, tables) in FIELDS.items():
+            want, got = printed[paper], seen[paper]
             for key in fields:
                 look(run["file"], paper, key, key, want.get(key), got.get(key))
             for table, name in tables.items():
@@ -243,6 +261,19 @@ def load(path):
     return json.loads(Path(path).read_text())
 
 
+def load_baseline(path):
+    """{case id: {outcome, reason}}, from the Playground's batch download of workflow/baseline.json."""
+    data = load(path)
+    if isinstance(data, dict):
+        return data
+    out = {}
+    for run in data:
+        answer = next((e["answer"] for e in reversed((run.get("log") or {}).get("entries") or []) if e.get("answer")), "")
+        word = re.search(r"\b(pass|review|stop)\b", answer, re.I)
+        out[Path(run["file"]).stem.upper()] = {"outcome": word[1].capitalize() if word else None, "reason": answer.strip()}
+    return out
+
+
 def score_files(raw, compare=None, baseline=None):
     runs, every = load(raw), load(ROOT / "cases/cases.json")
     # Score the whole set the files belong to, so a pack that is missing is seen.
@@ -250,7 +281,7 @@ def score_files(raw, compare=None, baseline=None):
     if len(sets) != 1:
         raise SystemExit(f"{raw} should hold packs from one set, and it has {sorted(sets) or 'none we know'}.")
     cases = [c for c in every if c["set"] in sets]
-    return score(runs, cases, load(ROOT / "cases/engine-input.json"), compare and load(compare), baseline and load(baseline))
+    return score(runs, cases, load(ROOT / "cases/engine-input.json"), compare and load(compare), baseline and load_baseline(baseline))
 
 
 def main(argv=None):
