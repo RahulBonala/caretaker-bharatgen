@@ -159,6 +159,30 @@ def downloads():
     return sizes
 
 
+# --- the live test on the demo page ---
+
+def demo_data():
+    """Writes the 40 final packs for the page: their papers as pictures, and what Patram read in the counted run."""
+    runs = {r["file"].removesuffix(".pdf"): r for r in json.loads((RAW / "final-1.json").read_text())}
+    folder = DOCS / "img/packs"
+    folder.mkdir(exist_ok=True)
+    out = []
+    for c in json.loads((ROOT / "cases/cases.json").read_text()):
+        if c["set"] != "final":
+            continue
+        pdf = ROOT / f"packs/final/{c['id']}.pdf"
+        done = sorted(folder.glob(f"{c['id']}-*.webp"))
+        if not done or done[0].stat().st_mtime < pdf.stat().st_mtime:
+            with tempfile.TemporaryDirectory() as tmp:
+                subprocess.run(["pdftoppm", "-r", "121", "-png", pdf, f"{tmp}/p"], check=True)
+                for n, page in enumerate(sorted(Path(tmp).glob("*.png")), 1):
+                    Image.open(page).convert("RGB").save(folder / f"{c['id']}-{n}.webp", quality=72, method=6)
+            done = sorted(folder.glob(f"{c['id']}-*.webp"))
+        run = runs[c["id"]]
+        out.append({"id": c["id"], "title": c["title"], "planted": c["planted"], "expected": c["expected"]["outcome"], "workflow": score.outcome_of(run)[0], "pages": len(done), "facts": run["facts"]})
+    (DOCS / "demo-data.js").write_text("// Written by tools/build_docs.py from results/raw/final-1.json.\nwindow.GHC_PACKS = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n")
+
+
 # --- pages ---
 
 def render(name, **more):
@@ -194,6 +218,8 @@ def main():
     summary = refresh_summary()
     v = view(summary)
     pictures()
+    if summary["results"]:
+        demo_data()
     pages = {ROOT / "README.md": render("README.md", **v), SUB / "write-up.md": render("write-up.md", **v),
              SUB / "video-script.md": render("video-script.md", **v), DOCS / "index.html": render("index.html", sizes=downloads(), **v)}
     for path, text in pages.items():

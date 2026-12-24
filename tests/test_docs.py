@@ -76,7 +76,9 @@ def test_plain_words():
 
 def test_demo_page_needs_nothing_from_outside():
     html = (docs.DOCS / "index.html").read_text()
-    assert "<script" not in html and "gradient" not in html
+    assert "gradient" not in html and len(re.findall("<script", html)) == len(re.findall(r'<script src="[a-z-]+[.]js"></script>', html)) == 3
+    for script in ("checks.js", "demo-data.js", "demo.js"):
+        assert not re.search(r"https?:|fetch\(|XMLHttp|sendBeacon", (docs.DOCS / script).read_text()), script
     used = re.findall(r'src="([^"]+)"|url\(([^)]+)\)|href="(downloads/[^"]+)"', html)
     for link in (next(filter(None, u)) for u in used):
         assert not link.startswith(("http", "//")) and (docs.DOCS / link).exists(), link

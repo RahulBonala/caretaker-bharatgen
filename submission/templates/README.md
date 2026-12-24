@@ -15,7 +15,13 @@ Every patient, doctor, hospital, pharmacy and paper here is made up.
 
 The pages are from sample S3. The patient is allergic to penicillin. Page 2 prescribes Augmentin, which contains amoxicillin, a penicillin. The expected outcome is Stop.
 
-## Run it in 3 steps
+## Test it in the browser
+
+Open `docs/index.html`. Pick any of the 40 final packs, see its papers and what Patram read, change any value, and the 12 checks run again. It needs no account and no keys.
+
+The page runs a JavaScript copy of the 12 checks (`docs/checks.js`). `tests/test_demo.py` compares it with the Playground run: the same rules are flagged on all 40 packs.
+
+## Run the workflow in 3 steps
 
 1. Import `workflow/going-home-check.json` in the Playground's workflow builder.
 2. Give it a pack from `packs/`, or up to 50 packs in one go. A pack of three papers costs 30 credits.
@@ -83,6 +89,7 @@ On P15, checks 10 and 11 still sent the pack to a pharmacist. We think our own q
 | `workflow/` | The workflow file to import, and the script that writes it |
 | `cases/` | 55 made up cases and their expected outcomes |
 | `packs/` | The same cases as scanned looking PDFs: 3 sample, 12 practice, 40 final |
+| `docs/` | The demo page with the live test, and the spec |
 | `tools/` | The pack maker, the checker, the scorer and the page builder |
 | `results/` | Scores, what Patram read, and every run we made |
 | `submission/` | Write-up, slides and video script |

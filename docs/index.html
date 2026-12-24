@@ -44,6 +44,44 @@ ol.steps li, ul li { margin-bottom: 8px; }
 ul.files { list-style: none; padding: 0; margin-top: 22px; border-top: 2px solid #14532d; }
 ul.files li { margin: 0; padding: 12px 0; border-bottom: 1px solid #c9c9c9; }
 .video { border: 1.5px dashed #767676; aspect-ratio: 16 / 9; max-width: 760px; display: grid; place-items: center; text-align: center; padding: 20px; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.try { border: 2px solid #14532d; padding: 26px 28px 20px; margin-top: 34px; }
+.try h2 { margin-top: 0; } .try h3 { margin: 26px 0 8px; } .try h4 { margin: 0 0 6px; font-size: 17px; }
+.pick { display: block; font-weight: 700; margin-bottom: 6px; }
+.try select { font: inherit; width: 100%; max-width: 640px; min-height: 48px; padding: 8px 12px; border: 1.5px solid #14532d; background: #fff; color: inherit; }
+#planted { margin: 12px 0 16px; }
+.verdict { display: flex; gap: 20px; align-items: center; border: 2px solid; padding: 16px 20px; }
+.verdict b { font-size: 34px; line-height: 1.1; min-width: 124px; } .verdict p { margin: 0; } .verdict p + p { margin-top: 4px; color: #1a1a1a; }
+.v-pass { border-color: #15803d; background: #f0f8f2; } .v-pass b { color: #15803d; }
+.v-review { border-color: #b45309; background: #fdf6ec; } .v-review b { color: #b45309; }
+.v-stop { border-color: #b91c1c; background: #fdf1f1; } .v-stop b { color: #b91c1c; }
+.note { font-size: 15px; color: #4a4a4a; margin: 8px 0 0; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.try button { font: inherit; font-size: 16px; min-height: 44px; padding: 8px 14px; border: 1.5px solid #14532d; background: #fff; color: #14532d; cursor: pointer; }
+.try button:hover:not(:disabled) { background: #e8f1ea; } .try button:disabled { border-color: #bdbdbd; color: #6b6b6b; cursor: not-allowed; }
+.try button[aria-pressed="true"] { background: #14532d; color: #fff; }
+.try :is(button, select, input, a):focus-visible { outline: 3px solid #14532d; outline-offset: 2px; }
+.try .undo { margin-top: 10px; border-style: dashed; }
+.board { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; margin-top: 6px; }
+.board > div { min-width: 0; }
+.sheet { display: block; margin-top: 12px; border: 1px solid #bdbdbd; } .sheet img { display: block; width: 100%; height: auto; }
+.paper { border-top: 1.5px solid #14532d; padding: 12px 0 18px; margin-top: 10px; } .paper .none { margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px 12px; margin-bottom: 8px; }
+.facts label { grid-column: span 3; font-size: 14px; color: #4a4a4a; } .facts .f-patient_name { grid-column: span 6; } .facts .f-allergies { grid-column: span 12; }
+.facts .f-age, .facts .f-sex { grid-column: span 3; } .facts .f-date, .facts .f-admission_date, .facts .f-discharge_date { grid-column: span 6; }
+.try input { font: inherit; font-size: 16px; color: #1a1a1a; display: block; width: 100%; min-width: 0; min-height: 36px; border: 0; border-bottom: 1px solid #9a9a9a; background: transparent; padding: 4px 2px; border-radius: 0; }
+.try input:hover { background: #f4f4f4; } .try input.changed { background: #fff3cd; } .try input::placeholder { color: #b91c1c; opacity: 1; } .try .quiet::placeholder { color: #6b6b6b; }
+.scroll { overflow-x: auto; position: relative; }
+.meds { margin: 4px 0 8px; table-layout: fixed; } .m-home { min-width: 560px; }
+.meds th, .meds td { padding: 2px 8px 2px 0; border: 0; font-size: 14px; } .meds th { color: #4a4a4a; font-weight: 400; } .meds th:last-child { width: 36px; }
+.meds input { font-size: 15px; }
+.try .x { min-height: 32px; width: 32px; padding: 0; border-color: transparent; font-size: 20px; line-height: 1; }
+.checks { list-style: none; padding: 0; margin: 0; } .checks li { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; padding: 9px 0; margin: 0; border-bottom: 1px solid #d9d9d9; font-size: 16px; align-items: start; }
+.checks em { display: block; font-style: normal; color: #4a4a4a; font-size: 15px; } .checks .hit .what { font-weight: 700; } .checks .hit em { font-weight: 400; color: #1a1a1a; }
+.checks .ok .chip { background: none; color: #15803d; padding: 0; }
+.times { list-style: none; padding: 0; margin: 0 0 14px; } .times li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 9px 0; margin: 0; border-bottom: 1px solid #d9d9d9; }
+blockquote { margin: 0 0 12px; padding: 14px 18px; background: #f0f8f2; }
 footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a; }
 @media (max-width: 760px) {
   body { font-size: 17px; }
@@ -52,6 +90,9 @@ footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a
   h2 { font-size: 26px; margin-top: 52px; }
   .lead { font-size: 20px; }
   .pair { grid-template-columns: 1fr; }
+  .try { padding: 20px 14px 16px; margin-left: -4px; margin-right: -4px; }
+  .board { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .verdict { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
   .flow { grid-template-columns: 1fr; gap: 38px; }
   .flow li + li::before { left: 50%; top: -24px; transform: translateX(-50%) rotate(135deg); }
   .results thead { display: none; }
@@ -69,11 +110,30 @@ footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a
 <p class="lead"><b>In a test on 40 packs</b>, 25 of 25 packs with a planted mistake ended in the right outcome, and 0 of 15 clean packs were flagged.</p>
 <p>Every patient, doctor, hospital and paper on this page is made up.</p>
 
-<figure>
-<img src="img/s3-summary-page-1.jpg" width="1558" height="766" alt="Page 1 of a made up discharge summary. The line Allergies: Penicillin (rash) is ringed in red.">
-<img src="img/s3-summary-page-2.jpg" width="1558" height="612" alt="Page 2 of the same summary. The row for Augmentin, amoxicillin and clavulanic acid, is ringed in red.">
-<figcaption><b class="chip stop">Stop</b> is the expected outcome for sample S3. Page 1 says the patient is allergic to penicillin. Page 2 prescribes Augmentin, which contains amoxicillin, a penicillin. Check 9 looks for this.</figcaption>
-</figure>
+<section id="try" class="try" aria-labelledby="try-h" hidden>
+<h2 id="try-h">Test it here</h2>
+<p>Pick a patient. You see the papers, what Patram 1.5 read from them in our test run, and the decision. Change anything, and the 12 checks run again in your browser. Nothing you type leaves this page.</p>
+<label class="pick" for="pack">Patient pack</label>
+<select id="pack"></select>
+<p id="planted"></p>
+<div id="verdict" class="verdict" role="status"><b id="outcome"></b><div><p id="why"></p><p id="then"></p></div></div>
+<p id="source" class="note"></p>
+<h3 id="mist-h">Make a mistake and see if it is caught</h3>
+<div id="mistakes" class="buttons" role="group" aria-labelledby="mist-h"></div>
+<button id="undo" type="button" class="undo" hidden>Undo all changes</button>
+<div class="board">
+<div><h3>The papers</h3><div id="pages" class="buttons tabs" role="group" aria-label="Pages of this pack"></div><a id="sheet" class="sheet" target="_blank" rel="noopener"><img alt="" width="1000" height="1414"></a><p class="note">Tap a page to see it in full size.</p></div>
+<div><h3>What Patram read</h3><p class="note">You can change any value.</p><div id="readings"></div></div>
+</div>
+<div class="board">
+<div><h3>The 12 checks</h3><ol id="checks" class="checks"></ol></div>
+<div><h3>What happens next</h3><div id="plan"></div><p class="note">A preview. This page makes no calls. Care Taker is our earlier prototype that calls patients at dose time. It is not connected to this check yet.</p></div>
+</div>
+<p class="note">Want to test your own papers? <a href="#run">Run the workflow in the Playground</a>.</p>
+</section>
+<noscript><p>The live test needs JavaScript. The results and downloads below work without it.</p></noscript>
+
+
 
 <h2>The problem</h2>
 <p>When a patient goes home, someone has to compare the old prescription, the discharge summary and the pharmacy bill by eye. Medicines get lost, doubled or mixed up between them.</p>
@@ -120,30 +180,19 @@ footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a
 <p>In all, 27 of the 40 packs went to a person: the 25 with a mistake, and two clean ones, C6 and C8, where the name is not written the same way on all three papers. On C8 that is Patram's misreading of one letter.</p>
 <p>We count the run of 24 December 2026, 6:44 PM IST. A first attempt, 8 minutes earlier, hit the Playground's limit on calls a minute. We changed four things and locked again. The packs and the expected outcomes stayed the same.</p>
 
-<h2>A mistake that is easy to miss</h2>
-<figure style="margin-top:0"><div class="pair">
+<h2>Two mistakes that are easy to miss</h2>
+<figure>
+<img src="img/s3-summary-page-1.jpg" width="1558" height="766" alt="Page 1 of a made up discharge summary. The line Allergies: Penicillin (rash) is ringed in red.">
+<img src="img/s3-summary-page-2.jpg" width="1558" height="612" alt="Page 2 of the same summary. The row for Augmentin, amoxicillin and clavulanic acid, is ringed in red.">
+<figcaption><b class="chip stop">Stop</b> is the expected outcome for sample S3. Page 1 says the patient is allergic to penicillin. Page 2 prescribes Augmentin, which contains amoxicillin, a penicillin. Check 9 looks for this.</figcaption>
+</figure>
+<figure><div class="pair">
 <img src="img/s2-prescription.jpg" width="1558" height="812" alt="A made up handwritten style prescription. Thyronorm 50 mcg is ringed in amber.">
 <img src="img/s2-summary.jpg" width="1558" height="580" alt="The new medicine list from the discharge summary: Telma, Glycomet and Pan. Medicines stopped: None."></div>
 <figcaption><b class="chip review">Review</b> is the expected outcome for sample S2. Thyronorm, a thyroid tablet, is on the old prescription. It is not on the new list, and the summary says no medicine was stopped. Check 5 looks for this.</figcaption></figure>
 
-<h2>The 12 checks</h2>
-<table><thead><tr><th style="width:52px">No.</th><th>Passes when</th><th style="width:110px">If not</th></tr></thead><tbody>
-<tr><td>1</td><td>All three papers are in the pack</td><td><b class="chip review">Review</b></td></tr>
-<tr><td>2</td><td>All papers are for the same patient</td><td><b class="chip stop">Stop</b></td></tr>
-<tr><td>3</td><td>The dates make sense</td><td><b class="chip review">Review</b></td></tr>
-<tr><td>4</td><td>Every medicine name and timing could be read</td><td><b class="chip review">Review</b></td></tr>
-<tr><td>5</td><td>Every old medicine was continued or stopped</td><td><b class="chip review">Review</b></td></tr>
-<tr><td>6</td><td>No stopped medicine came back</td><td><b class="chip stop">Stop</b></td></tr>
-<tr><td>7</td><td>No salt is on the new list twice</td><td><b class="chip review">Review</b></td></tr>
-<tr><td>8</td><td>No dose changed without a remark</td><td><b class="chip review">Review</b></td></tr>
-<tr><td>9</td><td>Nothing clashes with a written allergy</td><td><b class="chip stop">Stop</b></td></tr>
-<tr><td>10</td><td>Every new medicine is on the bill</td><td><b class="chip review">Review</b></td></tr>
-<tr><td>11</td><td>Every billed medicine is on the new list</td><td><b class="chip review">Review</b></td></tr>
-<tr><td>12</td><td>Enough tablets were bought</td><td><b class="chip review">Review</b></td></tr>
-</tbody></table>
-<p>A medicine name or timing that cannot be read gives Review, never Pass.</p>
-
-<h2>Run it yourself</h2>
+<h2 id="run">Test it with your own papers</h2>
+<p>Reading a new paper needs Patram, so this part runs in the BharatGen Playground. Please use made up papers, not real patient records.</p>
 <ol class="steps">
 <li>Download the workflow file and import it in the BharatGen Playground's workflow builder.</li>
 <li>Give it one pack, or up to 50 packs in one go. A pack of three papers costs 30 credits. The Playground allows 1,000 model calls in any 24 hours, and a pack makes 6.</li>
@@ -171,5 +220,8 @@ footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a
 </ul>
 </main>
 <footer>Going Home Check, for the Patram Innovision Hackathon, Track 1. It flags, it does not treat.</footer>
+<script src="checks.js"></script>
+<script src="demo-data.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>
