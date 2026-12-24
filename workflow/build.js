@@ -1,4 +1,5 @@
-// Writes workflow/going-home-check.json, the file to import in the BharatGen Playground.
+// Writes workflow/going-home-check.json, the file to import in the BharatGen Playground,
+// and workflow/baseline.json, the one prompt we compare it with.
 // Document -> Split (which papers are here) -> one Extract per paper -> 12 checks in code -> a person decides.
 const f = (key, kind, hint = '') => ({ key, kind, hint });
 const KINDS = ['Old prescription', 'Discharge summary', 'Pharmacy bill', 'Other paper'];
@@ -37,12 +38,28 @@ function workflow(rules) {
     ],
   };
 }
+// The baseline: one prompt, told exactly what each answer means, with no splitting and no checks.
+const PROMPT = [
+  'These pages belong to one patient who is leaving hospital. They should include an old prescription from before the hospital stay, the discharge summary and the pharmacy bill. Compare the medicines on the three papers. Is it safe for this patient to go home with the new medicine list and the medicines on the bill?',
+  'On the first line, answer with one word: Pass, Review or Stop.',
+  'Pass: everything matches. Review: something is missing, different or cannot be read, so a pharmacist should look. Stop: a paper belongs to another patient, a stopped medicine is still given, or a medicine clashes with a written allergy.',
+  'On the second line, give the reason in one sentence.',
+].join('\n');
+const baseline = () => ({
+  id: 'goinghome0', name: 'Going Home Check baseline (one prompt)', version: 2, real: [],
+  blocks: [
+    { id: 'd1', title: 'Patient pack', after: [], type: 'document', expected: '', verify: false, onMismatch: 'stop', sample: null, fileName: null, batch: true },
+    { id: 'a1', title: 'Ask Patram', after: ['d1'], type: 'ask', doc: 'd1', pages: { mode: 'all', list: '' }, prompt: PROMPT, useEarlier: false, when: null },
+  ],
+});
+
 if (typeof module !== 'undefined') {
-  module.exports = { workflow };
+  module.exports = { workflow, baseline };
   if (require.main === module) {
     const { rules } = require('./rules.js');
     const out = JSON.stringify(workflow(rules));
     require('fs').writeFileSync(__dirname + '/going-home-check.json', out + '\n');
+    require('fs').writeFileSync(__dirname + '/baseline.json', JSON.stringify(baseline()) + '\n');
     console.log(rules.length + ' rules, ' + Math.round(out.length / 1024) + ' KB, longest formula ' + Math.max(...rules.map((r) => (r.calc || '').length)) + ' characters');
   }
 }
