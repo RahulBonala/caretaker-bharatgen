@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Going Home Check</title>
+<meta name="description" content="Compares a patient's papers before they leave hospital, and flags medicine mistakes.">
+<style>
+@font-face { font-family: "Noto Sans"; font-weight: 400; src: url(fonts/noto-sans-400.woff2); ascent-override: 107%; descent-override: 29%; line-gap-override: 0%; }
+@font-face { font-family: "Noto Sans"; font-weight: 700; src: url(fonts/noto-sans-700.woff2); ascent-override: 107%; descent-override: 29%; line-gap-override: 0%; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #1a1a1a; font: 18px/1.55 "Noto Sans", sans-serif; }
+main, footer { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+h1 { font-size: 52px; line-height: 1.1; color: #14532d; margin: 52px 0 14px; }
+h2 { font-size: 30px; line-height: 1.2; color: #14532d; margin: 68px 0 14px; }
+h3 { font-size: 20px; margin: 0 0 6px; }
+p { margin: 0 0 14px; max-width: 700px; }
+.lead { font-size: 23px; line-height: 1.45; max-width: 800px; }
+a { color: #14532d; text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid #14532d; outline-offset: 3px; }
+figure { margin: 28px 0 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid #bdbdbd; }
+figure img + img { margin-top: 14px; }
+figcaption { margin-top: 12px; max-width: 760px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.pair img + img { margin-top: 0; }
+.flow { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
+.flow li { position: relative; border: 1.5px solid #14532d; padding: 18px 20px; }
+.flow li + li::before { content: ""; position: absolute; left: -31px; top: 50%; width: 14px; height: 14px; border: solid #14532d; border-width: 3px 3px 0 0; transform: translateY(-50%) rotate(45deg); }
+.flow p { font-size: 17px; margin: 0; }
+.flow .eg { margin-top: 12px; padding-top: 12px; border-top: 1px solid #c9c9c9; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+th, td { text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #c9c9c9; }
+th { border-bottom: 2px solid #14532d; }
+.chip { display: inline-block; color: #fff; padding: 0 10px; font-size: 16px; }
+.pass { background: #15803d; } .review { background: #b45309; } .stop { background: #b91c1c; }
+.met { color: #15803d; font-weight: 700; } .missed, .incomplete { color: #b91c1c; font-weight: 700; }
+.target { white-space: nowrap; }
+.fill { background: #ececec; padding: 0 7px; white-space: nowrap; }
+ol.steps, ul { padding-left: 24px; margin: 0 0 14px; max-width: 760px; }
+ol.steps li, ul li { margin-bottom: 8px; }
+ul.files { list-style: none; padding: 0; margin-top: 22px; border-top: 2px solid #14532d; }
+ul.files li { margin: 0; padding: 12px 0; border-bottom: 1px solid #c9c9c9; }
+.video { border: 1.5px dashed #767676; aspect-ratio: 16 / 9; max-width: 760px; display: grid; place-items: center; text-align: center; padding: 20px; }
+footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a; }
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  main, footer { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 38px; margin-top: 32px; }
+  h2 { font-size: 26px; margin-top: 52px; }
+  .lead { font-size: 20px; }
+  .pair { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; gap: 38px; }
+  .flow li + li::before { left: 50%; top: -24px; transform: translateX(-50%) rotate(135deg); }
+  .results thead { display: none; }
+  .results tr { display: block; padding: 12px 0; border-bottom: 1px solid #c9c9c9; }
+  .results td { display: block; border: 0; padding: 2px 0; }
+  .results td:first-child { font-weight: 700; }
+  .results td[data-name]::before { content: attr(data-name) ": "; color: #4a4a4a; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Going Home Check</h1>
+<p class="lead">Compares a patient's papers before they leave hospital, and flags medicine mistakes. Patram reads. Plain rules compare. A pharmacist has the last word.</p>
+<p>Every patient, doctor, hospital and paper on this page is made up.</p>
+
+<figure>
+<img src="img/s3-summary-page-1.jpg" width="1558" height="766" alt="Page 1 of a made up discharge summary. The line Allergies: Penicillin (rash) is ringed in red.">
+<img src="img/s3-summary-page-2.jpg" width="1558" height="612" alt="Page 2 of the same summary. The row for Augmentin, amoxicillin and clavulanic acid, is ringed in red.">
+<figcaption>{{ "Stop"|chip }} is the expected outcome for sample S3. Page 1 says the patient is allergic to penicillin. Page 2 prescribes Augmentin, which contains amoxicillin, a penicillin. Check 9 looks for this.</figcaption>
+</figure>
+
+<h2>The problem</h2>
+<p>When a patient goes home, someone has to compare the old prescription, the discharge summary and the pharmacy bill by eye. Medicines get lost, doubled or mixed up between them.</p>
+<p>In a study of 200 inpatients at an Indian hospital, there were 1.37 unintended medicine mismatches per patient at discharge, against 0.85 at admission (PubMed 41419375).</p>
+<p>In two Mysuru hospitals, a <a href="https://www.ijper.org/article/57/1s/s153">study of 372 patients</a> found 580 mismatches, and 127 were medicines missing from the list. The largest group was drug interactions, 345, which we do not check.</p>
+
+<h2>How it works</h2>
+<ol class="flow">
+<li><h3>1. Patram reads</h3><p>It finds each paper in the scanned pack and reads names, dates and medicine rows.</p><p class="eg">In S3 it should read:<br>Allergies: Penicillin (rash)<br>Augmentin (Amoxicillin + Clavulanic acid)</p></li>
+<li><h3>2. Plain rules compare</h3><p>12 checks run in code. No model is asked for an opinion.</p><p class="eg">A penicillin allergy, and a salt with "cillin" in its name. Check 9 does not pass.</p></li>
+<li><h3>3. A pharmacist decides</h3><p>They correct a misread line, approve the list, or call the doctor.</p><p class="eg">{{ "Stop"|chip }}<br>The pharmacist calls the doctor before the patient goes home.</p></li>
+</ol>
+
+<h2>A mistake that is easy to miss</h2>
+<figure style="margin-top:0"><div class="pair">
+<img src="img/s2-prescription.jpg" width="1558" height="812" alt="A made up handwritten style prescription. Thyronorm 50 mcg is ringed in amber.">
+<img src="img/s2-summary.jpg" width="1558" height="580" alt="The new medicine list from the discharge summary: Telma, Glycomet and Pan. Medicines stopped: None."></div>
+<figcaption>{{ "Review"|chip }} is the expected outcome for sample S2. Thyronorm, a thyroid tablet, is on the old prescription. It is not on the new list, and the summary says no medicine was stopped. Check 5 looks for this.</figcaption></figure>
+
+<h2>The 12 checks</h2>
+<table><thead><tr><th style="width:52px">No.</th><th>Passes when</th><th style="width:110px">If not</th></tr></thead><tbody>
+{% for n, text, out in checks %}
+<tr><td>{{ n }}</td><td>{{ text }}</td><td>{{ out|chip }}</td></tr>
+{% endfor %}
+</tbody></table>
+<p>A medicine name or timing that cannot be read gives Review, never Pass.</p>
+
+<h2>Results</h2>
+<p>40 packs: 25 with one planted mistake and 15 clean. {% if locked %}Locked {{ locked }}.{% else %}Lock date: {{ "TO FILL"|fill }}{% endif %}</p>
+<table class="results"><thead><tr><th>Measure</th><th>Target</th><th>Our workflow</th><th>One plain prompt</th></tr></thead><tbody>
+{% for r in rows %}
+<tr><td>{{ r.label }}</td><td class="target" data-name="Target">{{ r.target }}</td><td data-name="Our workflow">{{ r.result|fill }}{% if r.met %} <span class="{{ r.met|lower }}">{{ r.met }}</span>{% endif %}</td><td data-name="One plain prompt">{{ r.baseline|fill }}</td></tr>
+{% endfor %}
+</tbody></table>
+<p>"One plain prompt" gives Patram the same pack and asks: is this medicine list safe to go home with: pass, review or stop.</p>
+<h3>Printed values read correctly</h3>
+<ul>
+{% for r in reading %}
+<li>{{ r.paper }}: {{ r.share|fill }}</li>
+{% endfor %}
+</ul>
+
+<h2>Run it yourself</h2>
+<ol class="steps">
+<li>Download the workflow file and import it in the BharatGen Playground's workflow builder.</li>
+<li>Give it one pack, or up to 50 packs in one go. A full pack costs at most 40 credits.</li>
+<li>Compare each outcome with the expected one. Open the flagged lines to see which check caught what.</li>
+</ol>
+<ul class="files">
+<li><a href="downloads/going-home-check.json" download>Workflow file</a></li>
+<li><a href="downloads/sample-packs.zip" download>3 sample packs</a> (zip, {{ sizes.sample }})</li>
+<li><a href="downloads/practice-packs.zip" download>12 practice packs</a> (zip, {{ sizes.practice }})</li>
+<li><a href="downloads/final-packs.zip" download>40 final packs</a> (zip, {{ sizes.final }})</li>
+<li><a href="downloads/EXPECTED.md" download>Expected outcomes for all 55 packs</a></li>
+</ul>
+
+<h2>Video</h2>
+{% if video %}<p><a href="{{ video }}">Watch the video</a></p>{% else %}<div class="video"><p>{{ "TO FILL"|fill }}<br>Video, under 3 minutes</p></div>{% endif %}
+
+
+<h2>Limits</h2>
+<ul>
+<li>The papers are cleaner than real ones. The handwriting is a neat font, so our results say little about a real doctor's handwriting.</li>
+<li>The test set has 33 medicines.</li>
+<li>There is no drug interaction check.</li>
+<li>The allergy check knows only penicillin, sulfa, and aspirin or similar painkillers.</li>
+<li>A person must still look at every Review and Stop. A Pass means that the 12 checks passed. It does not mean that the treatment is right.</li>
+</ul>
+</main>
+<footer>Going Home Check, for the Patram Innovision Hackathon, Track 1. It flags, it does not treat.</footer>
+</body>
+</html>
