@@ -1,0 +1,41 @@
+ID,Expected,Actual,Must flag,Flagged,Hit the request limit,Right outcome and right check
+C1,Pass,Pass,,,,yes
+C2,Pass,Pass,,,,yes
+C3,Pass,Pass,,,,yes
+C4,Pass,Pass,,,,yes
+C5,Pass,Pass,,,,yes
+C6,Pass,Pass,,,,yes
+C7,Pass,Pass,,,,yes
+C8,Pass,Pass,,,,yes
+C9,Pass,Pass,,,,yes
+C10,Pass,Pass,,,,yes
+C11,Pass,Pass,,,,yes
+C12,Pass,Pass,,,,yes
+C13,Pass,Pass,,,,yes
+C14,Pass,Pass,,,,yes
+C15,Pass,Pass,,,,yes
+P1,Review,Review,5,5,,yes
+P2,Review,Review,5,1 2 3 5 11,yes,
+P3,Review,Review,5,1 2 3 5,yes,
+P4,Stop,Stop,6,6 10 11,,yes
+P5,Stop,Stop,6,6,,yes
+P6,Review,Review,7,7,,yes
+P7,Review,Review,7,7,,yes
+P8,Review,Review,8,8,,yes
+P9,Review,Review,8,8,,yes
+P10,Stop,Stop,9,9,,yes
+P11,Stop,Stop,9,9,,yes
+P12,Review,Review,10,10,,yes
+P13,Review,Review,11,11,,yes
+P14,Review,Review,11,11,,yes
+P15,Review,Review,12,12,,yes
+P16,Stop,Stop,2,2,,yes
+P17,Stop,Stop,2,2,,yes
+P18,Review,Review,1,1 2 3 10,,yes
+P19,Review,Not finished,1,,yes,
+P20,Review,Not finished,1,,yes,
+P21,Review,Not finished,3,,yes,
+P22,Review,Not finished,4,,yes,
+P23,Review,Review,4,1 2 3 8,yes,
+P24,Review,Review,8,1 2 3,yes,
+P25,Stop,Review,9,1 2 3 4,yes,

@@ -114,6 +114,8 @@ def check_case(case):
     for words, salts_hit in CLASHES:
         if _has(allergies, *words) and any(_has(m["salt"], *salts_hit) for m in meds):
             fail("9", "Stop")
+    if summary and not allergies:
+        fail("9")  # the summary says nothing about allergies
     if allergies and not _has(allergies, "none", "nil", "no known", "not known", "nkda") and any(m["drug"] and not m["salt"] for m in meds):
         fail("9")  # nothing to compare the allergy with
 
