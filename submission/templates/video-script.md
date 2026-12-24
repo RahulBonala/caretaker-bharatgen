@@ -13,7 +13,7 @@ At most 2 minutes 40 seconds. Read it slowly. Times are a guide.
 | 1:05 | The Check block, check 9. Use this line only if the recorded run ends in Stop | Check nine catches it, and the pack ends in Stop. The pharmacist calls the doctor before the patient goes home. |
 | 1:15 | S2 old prescription, then the new list | Here is a quieter mistake. The thyroid tablet is on the old prescription. It is not on the new list, and nobody wrote that it was stopped. That should be a Review. |
 | 1:30 | Contact sheet of the final packs | We made 40 test packs. 25 have one planted mistake. 15 are clean. |
-| 1:39 | Deck slide 7, results | Of the packs with a mistake, {{ m.outcome.result }} ended in the right outcome. Of the packs that should stop, {{ m.stop_passed.result }} passed. Of the clean packs, {{ m.clean_flagged.result }} were flagged. |
-| 1:56 | Deck slide 7, the plain prompt column | With one plain prompt and no rules, {{ m.outcome.baseline }} ended in the right outcome. |
-| 2:04 | Deck slide 8, limits | There are limits. Our handwriting is a neat font. We tested 33 medicines. We do not check drug interactions. A person must still look at every Review and Stop. |
+| 1:39 | Deck slide 8, results | Of the packs with a mistake, {{ m.outcome.result }} ended in the right outcome. Of the packs that should stop, {{ m.stop_passed.result }} passed. Of the clean packs, {{ m.clean_flagged.result }} were flagged. |
+| 1:56 | Deck slide 8, the plain prompt column | With one plain prompt and no rules, {{ m.outcome.baseline }} ended in the right outcome. |
+| 2:04 | Deck slide 9, limits | There are limits. Our handwriting is a neat font. We tested 33 medicines. We do not check drug interactions. A person must still look at every Review and Stop. |
 | 2:19 | Demo page, downloads | The workflow file and all the packs are on our page, so you can run the same test. Next, we want Care Taker's reminder calls to start only from a list that passed. Thank you. |

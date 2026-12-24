@@ -11,13 +11,17 @@ Every patient, doctor, hospital, pharmacy and paper here is made up.
 ![Page 1 of a sample discharge summary. The penicillin allergy is ringed in red.](docs/img/s3-summary-page-1.jpg)
 ![Page 2 of the same summary. Augmentin is ringed in red.](docs/img/s3-summary-page-2.jpg)
 
-Sample S3. The patient is allergic to penicillin. Page 2 prescribes Augmentin, which contains amoxicillin, a penicillin. The expected outcome is Stop.
+![The workflow in the Playground: Patient pack, Find each paper, Who and when, Every medicine row, 12 medicine checks, then a pharmacist or nurse when a pack is not ready.](docs/img/workflow.png)
+
+The pages are from sample S3. The patient is allergic to penicillin. Page 2 prescribes Augmentin, which contains amoxicillin, a penicillin. The expected outcome is Stop.
 
 ## Run it in 3 steps
 
 1. Import `workflow/going-home-check.json` in the Playground's workflow builder.
-2. Give it a pack from `packs/`, or up to 50 packs in one go. A full pack costs at most 40 credits.
+2. Give it a pack from `packs/`, or up to 50 packs in one go. A pack of three papers costs 30 credits.
 3. Compare each outcome with `cases/EXPECTED.md`. Open the flagged lines to see which check caught what.
+
+The 40 final packs take about 3 minutes, 1,200 credits and 240 model calls. The Playground allows 100 calls a minute and 1,000 in any 24 hours, so four full runs a day is the most you can do.
 
 To score a batch of the 40 final packs, save its download as `results/raw/final-1.json` and run:
 
@@ -40,6 +44,8 @@ The 12 checks are in `docs/SPEC.md`. They are plain rules in code. No model is a
 
 40 packs: 25 with one planted mistake and 15 clean. {% if locked %}The packs and expected outcomes were locked {{ locked }}. See `LOCK.md`.{% else %}Lock date: TO FILL{% endif %}
 
+The run we count is from 24 December 2026, 6:44 PM IST. A first attempt, 8 minutes earlier, hit the Playground's limit on calls a minute. We changed four things and locked again. The packs and the expected outcomes stayed the same. `results/README.md` lists every run we made with the final packs, and why it counts or not.
+
 
 {% include "_results.md" %}
 
@@ -50,6 +56,16 @@ The 12 checks are in `docs/SPEC.md`. They are plain rules in code. No model is a
 {% for r in reading %}
 | {{ r.paper }} | {{ r.share }} |
 {% endfor %}
+
+In all, 27 of the 40 packs went to a person: the 25 with a mistake, and two clean ones, C6 and C8, where the name is not written the same way on all three papers. On C8 that is Patram's misreading of one letter.
+
+## Where it failed
+
+{% for f in failures %}
+- {{ f }}
+{% endfor %}
+
+On P15, checks 10 and 11 still sent the pack to a pharmacist. We think our own question caused the misreading: it gives a made up brand, "Brandex OD", as an example of a full name. The workflow was locked, so we did not change it.
 
 ## Limits
 
@@ -67,7 +83,7 @@ The 12 checks are in `docs/SPEC.md`. They are plain rules in code. No model is a
 | `cases/` | 55 made up cases and their expected outcomes |
 | `packs/` | The same cases as scanned looking PDFs: 3 sample, 12 practice, 40 final |
 | `tools/` | The pack maker, the checker, the scorer and the page builder |
-| `results/` | Scores |
+| `results/` | Scores, what Patram read, and every run we made |
 | `submission/` | Write-up, slides and video script |
 
 Run the tests with `python -m pytest -q`.

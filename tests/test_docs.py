@@ -58,7 +58,7 @@ def test_filled_pages_have_nothing_left(filled):
 
 def test_page_limits(filled):
     for folder in (docs.SUB, filled[1]):
-        assert pages(folder / "write-up.pdf") <= 2 and pages(folder / "deck.pdf") <= 8
+        assert pages(folder / "write-up.pdf") <= 2 and pages(folder / "deck.pdf") <= 9
 
 
 def test_pages_match_the_summary():

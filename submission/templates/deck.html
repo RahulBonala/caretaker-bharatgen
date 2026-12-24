@@ -22,6 +22,7 @@ img { display: block; width: 100%; border: 1px solid #bdbdbd; }
 table { width: 100%; border-collapse: collapse; font-size: 23px; }
 th, td { text-align: left; padding: 11px 16px 11px 0; border-bottom: 1px solid #c9c9c9; vertical-align: top; }
 th { border-bottom: 3px solid #14532d; }
+.tight th, .tight td { padding-top: 8px; padding-bottom: 8px; }
 .met { color: #15803d; font-weight: 700; } .missed, .incomplete { color: #b91c1c; font-weight: 700; }
 .fill { background: #ececec; padding: 0 8px; white-space: nowrap; }
 ul { margin: 0; padding-left: 26px; } li { margin-bottom: 11px; }
@@ -49,32 +50,38 @@ h3 { margin: 0 0 12px; font-size: 26px; }
 <table style="margin-top:20px"><tr><td style="width:150px">{{ "Pass"|chip }}</td><td>All 12 checks passed</td></tr><tr><td>{{ "Review"|chip }}</td><td>A person needs to look, for example at a dropped medicine</td></tr><tr><td>{{ "Stop"|chip }}</td><td>Wrong patient, a stopped medicine that came back, or an allergy clash</td></tr></table>
 {{ foot(3) }}</section>
 <section>
+<h1>Five blocks, and three of them use Patram</h1>
+<img src="../docs/img/workflow.png" alt="" style="margin-top:30px">
+<div class="cols three" style="margin-top:30px;font-size:23px"><div><h3>Reads with Patram</h3>Split finds each paper. For each reads who and when. Extract reads every medicine row. That takes 30 credits a pack.</div><div><h3>Decides in code</h3>The Check block runs 12 rules. The same reading always gives the same answer. 40 packs take about 3 minutes.</div><div><h3>Asks a person</h3>The Review block opens only when a pack is not ready to go.</div></div>
+{{ foot(4) }}</section>
+<section>
 <h1>An allergy on page 1, a clash on page 2: {{ "Stop"|chip }}</h1>
 <div class="cols two" style="gap:28px"><div><img src="../docs/img/s3-allergy-close.jpg" alt=""><p style="margin-top:16px">Page 1 says the patient is allergic to penicillin.</p></div>
 <div><img src="../docs/img/s3-augmentin-close.jpg" alt=""><p style="margin-top:16px">Page 2 prescribes Augmentin. It contains amoxicillin, which is a penicillin.</p></div></div>
 <p class="small" style="margin-top:12px">Sample S3, with its expected outcome. Check 9 compares the allergy line with every salt on the new list.</p>
-{{ foot(4) }}</section>
+{{ foot(5) }}</section>
 <section>
 <h1>A tablet that quietly disappears: {{ "Review"|chip }}</h1>
 <div class="cols two" style="gap:28px"><div><img src="../docs/img/s2-thyronorm-close.jpg" alt=""><p style="margin-top:16px">The old prescription has Thyronorm, a thyroid tablet.</p></div>
 <div><img src="../docs/img/s2-summary-close.jpg" alt=""><p style="margin-top:16px">The new list does not have it, and nobody wrote that it was stopped.</p></div></div>
 <p class="small" style="margin-top:12px">Sample S2, with its expected outcome. Check 5 looks for every old medicine on the new list or the stopped list.</p>
-{{ foot(5) }}</section>
-<section>
-<h1>We test on 40 packs that we do not tune on</h1>
-<div class="cols three" style="margin-top:34px"><div><div class="big">25</div>test packs with one planted mistake. 7 of them should end in Stop.</div><div><div class="big">15</div>clean test packs that should pass, some with stamps, tilts or photocopy marks.</div><div><div class="big" style="color:#595959">15</div>other packs, used only for tuning.</div></div>
-<p style="margin-top:42px">{% if locked %}The test packs and expected outcomes were locked {{ locked }}.{% else %}Lock date for the test packs and expected outcomes: {{ "TO FILL"|fill }}{% endif %}</p>
-<p>The baseline is one plain prompt on the same 40 packs: is this medicine list safe to go home with: pass, review or stop.</p>
 {{ foot(6) }}</section>
 <section>
-<h1>Results against targets we set before any run</h1>
-<table><tr><th style="width:46%">Measure</th><th>Target</th><th>Our workflow</th><th>Plain prompt</th></tr>
-{% for r in rows %}<tr><td>{{ r.label }}</td><td style="white-space:nowrap">{{ r.target }}</td><td>{{ r.result|fill }}{% if r.met %} <span class="{{ r.met|lower }}">{{ r.met }}</span>{% endif %}</td><td>{{ r.baseline|fill }}</td></tr>{% endfor %}</table>
-<p class="small" style="margin-top:18px">Printed values read correctly. {% for r in reading %}{{ r.paper }}: {{ r.share|fill }}{{ ". " }}{% endfor %}</p>
+<h1>40 test packs, locked before the runs we count</h1>
+<div class="cols three" style="margin-top:34px"><div><div class="big">25</div>test packs with one planted mistake. 7 of them should end in Stop.</div><div><div class="big">15</div>clean test packs that should pass, some with stamps, tilts or photocopy marks.</div><div><div class="big" style="color:#595959">15</div>other packs, used only for tuning.</div></div>
+<p style="margin-top:36px">{% if locked %}The workflow, the test packs and their expected outcomes were locked {{ locked }}. A first attempt hit the Playground's request limit. We changed four things and locked again. The packs stayed the same.{% else %}Lock date for the test packs and expected outcomes: {{ "TO FILL"|fill }}{% endif %}</p>
+<p>The baseline is one plain prompt on the same 40 packs: is this medicine list safe to go home with: pass, review or stop.</p>
 {{ foot(7) }}</section>
+<section>
+<h1>Results against targets we set before any run</h1>
+<table class="tight"><tr><th style="width:46%">Measure</th><th>Target</th><th>Our workflow</th><th>Plain prompt</th></tr>
+{% for r in rows %}<tr><td>{{ r.label }}</td><td style="white-space:nowrap">{{ r.target }}</td><td>{{ r.result|fill }}{% if r.met %} <span class="{{ r.met|lower }}">{{ r.met }}</span>{% endif %}</td><td>{{ r.baseline|fill }}</td></tr>{% endfor %}</table>
+<p class="small" style="margin-top:14px">Printed values read correctly. {% for r in reading %}{{ r.paper }}: {{ r.share|fill }}{{ ". " }}{% endfor %}</p>
+<p class="small">The miss: on P15 Patram read Taxim O as Taxim OD. Checks 10 and 11 flagged the pack, not check 12.</p>
+{{ foot(8) }}</section>
 <section>
 <h1>It flags, it does not treat</h1>
 <div class="cols two" style="margin-top:20px"><div><h3>Limits</h3><ul><li>The handwriting is a neat font, not a real doctor's.</li><li>The test set has 33 medicines.</li><li>There is no drug interaction check.</li><li>The allergy check knows only penicillin, sulfa, and aspirin or similar painkillers.</li><li>A person must still look at every Review and Stop.</li></ul></div>
 <div><h3>Next steps</h3><ul><li>Test on real papers with names removed, with a hospital's permission.</li><li>Match brands to salts with the hospital's own medicine list.</li><li>Start Care Taker's reminder calls only from a list that passed.</li></ul></div></div>
-{{ foot(8) }}</section>
+{{ foot(9) }}</section>
 </body></html>

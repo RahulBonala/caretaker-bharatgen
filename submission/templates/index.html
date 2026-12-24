@@ -22,6 +22,8 @@ figure { margin: 28px 0 0; }
 figure img { display: block; width: 100%; height: auto; border: 1px solid #bdbdbd; }
 figure img + img { margin-top: 14px; }
 figcaption { margin-top: 12px; max-width: 760px; }
+.wide { overflow-x: auto; border: 1px solid #bdbdbd; }
+.wide img { border: 0; min-width: 900px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 .pair img + img { margin-top: 0; }
 .flow { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
@@ -64,6 +66,8 @@ footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a
 <main>
 <h1>Going Home Check</h1>
 <p class="lead">Compares a patient's papers before they leave hospital, and flags medicine mistakes. Patram reads. Plain rules compare. A pharmacist has the last word.</p>
+{% if m.outcome.result != "TO FILL" %}<p class="lead"><b>In a test on 40 packs</b>, {{ m.outcome.result }} packs with a planted mistake ended in the right outcome, and {{ m.clean_flagged.result }} clean packs were flagged.</p>{% endif %}
+
 <p>Every patient, doctor, hospital and paper on this page is made up.</p>
 
 <figure>
@@ -84,19 +88,8 @@ footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a
 <li><h3>3. A pharmacist decides</h3><p>They correct a misread line, approve the list, or call the doctor.</p><p class="eg">{{ "Stop"|chip }}<br>The pharmacist calls the doctor before the patient goes home.</p></li>
 </ol>
 
-<h2>A mistake that is easy to miss</h2>
-<figure style="margin-top:0"><div class="pair">
-<img src="img/s2-prescription.jpg" width="1558" height="812" alt="A made up handwritten style prescription. Thyronorm 50 mcg is ringed in amber.">
-<img src="img/s2-summary.jpg" width="1558" height="580" alt="The new medicine list from the discharge summary: Telma, Glycomet and Pan. Medicines stopped: None."></div>
-<figcaption>{{ "Review"|chip }} is the expected outcome for sample S2. Thyronorm, a thyroid tablet, is on the old prescription. It is not on the new list, and the summary says no medicine was stopped. Check 5 looks for this.</figcaption></figure>
-
-<h2>The 12 checks</h2>
-<table><thead><tr><th style="width:52px">No.</th><th>Passes when</th><th style="width:110px">If not</th></tr></thead><tbody>
-{% for n, text, out in checks %}
-<tr><td>{{ n }}</td><td>{{ text }}</td><td>{{ out|chip }}</td></tr>
-{% endfor %}
-</tbody></table>
-<p>A medicine name or timing that cannot be read gives Review, never Pass.</p>
+<figure><div class="wide"><img src="img/workflow.png" width="1542" height="354" alt="The workflow in the BharatGen Playground. Patient pack, Find each paper, Who and when, Every medicine row and 12 medicine checks, in a line. Then Decision, or Pharmacist or nurse when a pack is not ready."></div>
+<figcaption>The workflow in the BharatGen Playground. Patram does the three reading steps. The 12 checks are code. A pack takes 30 credits, and 40 packs take about 3 minutes.</figcaption></figure>
 
 <h2>Results</h2>
 <p>40 packs: 25 with one planted mistake and 15 clean. {% if locked %}Locked {{ locked }}.{% else %}Lock date: {{ "TO FILL"|fill }}{% endif %}</p>
@@ -113,10 +106,34 @@ footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a
 {% endfor %}
 </ul>
 
+<h3>Where it failed</h3>
+<ul>
+{% for f in failures %}
+<li>{{ f }}</li>
+{% endfor %}
+</ul>
+<p>On P15, checks 10 and 11 still sent the pack to a pharmacist. We think our own question caused the misreading: it gives a made up brand, "Brandex OD", as an example of a full name. The workflow was locked, so we did not change it.</p>
+<p>In all, 27 of the 40 packs went to a person: the 25 with a mistake, and two clean ones, C6 and C8, where the name is not written the same way on all three papers. On C8 that is Patram's misreading of one letter.</p>
+<p>We count the run of 24 December 2026, 6:44 PM IST. A first attempt, 8 minutes earlier, hit the Playground's limit on calls a minute. We changed four things and locked again. The packs and the expected outcomes stayed the same.</p>
+
+<h2>A mistake that is easy to miss</h2>
+<figure style="margin-top:0"><div class="pair">
+<img src="img/s2-prescription.jpg" width="1558" height="812" alt="A made up handwritten style prescription. Thyronorm 50 mcg is ringed in amber.">
+<img src="img/s2-summary.jpg" width="1558" height="580" alt="The new medicine list from the discharge summary: Telma, Glycomet and Pan. Medicines stopped: None."></div>
+<figcaption>{{ "Review"|chip }} is the expected outcome for sample S2. Thyronorm, a thyroid tablet, is on the old prescription. It is not on the new list, and the summary says no medicine was stopped. Check 5 looks for this.</figcaption></figure>
+
+<h2>The 12 checks</h2>
+<table><thead><tr><th style="width:52px">No.</th><th>Passes when</th><th style="width:110px">If not</th></tr></thead><tbody>
+{% for n, text, out in checks %}
+<tr><td>{{ n }}</td><td>{{ text }}</td><td>{{ out|chip }}</td></tr>
+{% endfor %}
+</tbody></table>
+<p>A medicine name or timing that cannot be read gives Review, never Pass.</p>
+
 <h2>Run it yourself</h2>
 <ol class="steps">
 <li>Download the workflow file and import it in the BharatGen Playground's workflow builder.</li>
-<li>Give it one pack, or up to 50 packs in one go. A full pack costs at most 40 credits.</li>
+<li>Give it one pack, or up to 50 packs in one go. A pack of three papers costs 30 credits. The Playground allows 1,000 model calls in any 24 hours, and a pack makes 6.</li>
 <li>Compare each outcome with the expected one. Open the flagged lines to see which check caught what.</li>
 </ol>
 <ul class="files">

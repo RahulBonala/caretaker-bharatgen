@@ -22,6 +22,8 @@ figure { margin: 28px 0 0; }
 figure img { display: block; width: 100%; height: auto; border: 1px solid #bdbdbd; }
 figure img + img { margin-top: 14px; }
 figcaption { margin-top: 12px; max-width: 760px; }
+.wide { overflow-x: auto; border: 1px solid #bdbdbd; }
+.wide img { border: 0; min-width: 900px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 .pair img + img { margin-top: 0; }
 .flow { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
@@ -64,6 +66,7 @@ footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a
 <main>
 <h1>Going Home Check</h1>
 <p class="lead">Compares a patient's papers before they leave hospital, and flags medicine mistakes. Patram reads. Plain rules compare. A pharmacist has the last word.</p>
+<p class="lead"><b>In a test on 40 packs</b>, 25 of 25 packs with a planted mistake ended in the right outcome, and 0 of 15 clean packs were flagged.</p>
 <p>Every patient, doctor, hospital and paper on this page is made up.</p>
 
 <figure>
@@ -83,6 +86,39 @@ footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a
 <li><h3>2. Plain rules compare</h3><p>12 checks run in code. No model is asked for an opinion.</p><p class="eg">A penicillin allergy, and a salt with "cillin" in its name. Check 9 does not pass.</p></li>
 <li><h3>3. A pharmacist decides</h3><p>They correct a misread line, approve the list, or call the doctor.</p><p class="eg"><b class="chip stop">Stop</b><br>The pharmacist calls the doctor before the patient goes home.</p></li>
 </ol>
+
+<figure><div class="wide"><img src="img/workflow.png" width="1542" height="354" alt="The workflow in the BharatGen Playground. Patient pack, Find each paper, Who and when, Every medicine row and 12 medicine checks, in a line. Then Decision, or Pharmacist or nurse when a pack is not ready."></div>
+<figcaption>The workflow in the BharatGen Playground. Patram does the three reading steps. The 12 checks are code. A pack takes 30 credits, and 40 packs take about 3 minutes.</figcaption></figure>
+
+<h2>Results</h2>
+<p>40 packs: 25 with one planted mistake and 15 clean. Locked on 24 December 2026, 6:44 PM IST, before the runs we count.</p>
+<table class="results"><thead><tr><th>Measure</th><th>Target</th><th>Our workflow</th><th>One plain prompt</th></tr></thead><tbody>
+<tr><td>Packs with a planted mistake that end in the expected outcome</td><td class="target" data-name="Target">23 or more of 25</td><td data-name="Our workflow">25 of 25 <span class="met">Met</span></td><td data-name="One plain prompt"><span class="fill">TO FILL</span></td></tr>
+<tr><td>Packs with a planted mistake that are flagged by the right check</td><td class="target" data-name="Target">22 or more of 25</td><td data-name="Our workflow">24 of 25 <span class="met">Met</span></td><td data-name="One plain prompt">It names no check</td></tr>
+<tr><td>Packs that should stop but pass</td><td class="target" data-name="Target">0 of 7</td><td data-name="Our workflow">0 of 7 <span class="met">Met</span></td><td data-name="One plain prompt"><span class="fill">TO FILL</span></td></tr>
+<tr><td>Clean packs that are flagged</td><td class="target" data-name="Target">2 or fewer of 15</td><td data-name="Our workflow">0 of 15 <span class="met">Met</span></td><td data-name="One plain prompt"><span class="fill">TO FILL</span></td></tr>
+<tr><td>Packs with the same outcome in a second run</td><td class="target" data-name="Target">38 or more of 40</td><td data-name="Our workflow"><span class="fill">TO FILL</span></td><td data-name="One plain prompt">Not run</td></tr>
+</tbody></table>
+<p>"One plain prompt" gives Patram the same pack and asks: is this medicine list safe to go home with: pass, review or stop.</p>
+<h3>Printed values read correctly</h3>
+<ul>
+<li>Old prescription: 100.0% (564 of 564)</li>
+<li>Discharge summary: 99.8% (1031 of 1033)</li>
+<li>Pharmacy bill: 99.2% (352 of 355)</li>
+</ul>
+
+<h3>Where it failed</h3>
+<ul>
+<li>P15. Taxim O is written twice a day for ten days, and the bill has 10 tablets, five days. Right outcome, but check 12 did not flag it.</li>
+<li>P15.pdf, pharmacy bill, row 1 drug: printed Taxim O, read as Taxim OD.</li>
+<li>C8.pdf, discharge summary, patient name: printed Sunitha Rao Kulkarni, read as Sunita Rao Kulkarni.</li>
+<li>P3.pdf, discharge summary, patient name: printed Manjula Vani Eturu, read as Manjula Vani Etruru.</li>
+<li>Patram filled in 8 values where the paper prints nothing. Packs: P2, P7, P11.</li>
+<li>In all, wrong outcomes: 0. Misread values: 5. The full list is in the results folder.</li>
+</ul>
+<p>On P15, checks 10 and 11 still sent the pack to a pharmacist. We think our own question caused the misreading: it gives a made up brand, "Brandex OD", as an example of a full name. The workflow was locked, so we did not change it.</p>
+<p>In all, 27 of the 40 packs went to a person: the 25 with a mistake, and two clean ones, C6 and C8, where the name is not written the same way on all three papers. On C8 that is Patram's misreading of one letter.</p>
+<p>We count the run of 24 December 2026, 6:44 PM IST. A first attempt, 8 minutes earlier, hit the Playground's limit on calls a minute. We changed four things and locked again. The packs and the expected outcomes stayed the same.</p>
 
 <h2>A mistake that is easy to miss</h2>
 <figure style="margin-top:0"><div class="pair">
@@ -107,27 +143,10 @@ footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a
 </tbody></table>
 <p>A medicine name or timing that cannot be read gives Review, never Pass.</p>
 
-<h2>Results</h2>
-<p>40 packs: 25 with one planted mistake and 15 clean. Lock date: <span class="fill">TO FILL</span></p>
-<table class="results"><thead><tr><th>Measure</th><th>Target</th><th>Our workflow</th><th>One plain prompt</th></tr></thead><tbody>
-<tr><td>Packs with a planted mistake that end in the expected outcome</td><td class="target" data-name="Target">23 or more of 25</td><td data-name="Our workflow"><span class="fill">TO FILL</span></td><td data-name="One plain prompt"><span class="fill">TO FILL</span></td></tr>
-<tr><td>Packs with a planted mistake that are flagged by the right check</td><td class="target" data-name="Target">22 or more of 25</td><td data-name="Our workflow"><span class="fill">TO FILL</span></td><td data-name="One plain prompt">It names no check</td></tr>
-<tr><td>Packs that should stop but pass</td><td class="target" data-name="Target">0 of 7</td><td data-name="Our workflow"><span class="fill">TO FILL</span></td><td data-name="One plain prompt"><span class="fill">TO FILL</span></td></tr>
-<tr><td>Clean packs that are flagged</td><td class="target" data-name="Target">2 or fewer of 15</td><td data-name="Our workflow"><span class="fill">TO FILL</span></td><td data-name="One plain prompt"><span class="fill">TO FILL</span></td></tr>
-<tr><td>Packs with the same outcome in a second run</td><td class="target" data-name="Target">38 or more of 40</td><td data-name="Our workflow"><span class="fill">TO FILL</span></td><td data-name="One plain prompt">Not run</td></tr>
-</tbody></table>
-<p>"One plain prompt" gives Patram the same pack and asks: is this medicine list safe to go home with: pass, review or stop.</p>
-<h3>Printed values read correctly</h3>
-<ul>
-<li>Old prescription: <span class="fill">TO FILL</span></li>
-<li>Discharge summary: <span class="fill">TO FILL</span></li>
-<li>Pharmacy bill: <span class="fill">TO FILL</span></li>
-</ul>
-
 <h2>Run it yourself</h2>
 <ol class="steps">
 <li>Download the workflow file and import it in the BharatGen Playground's workflow builder.</li>
-<li>Give it one pack, or up to 50 packs in one go. A full pack costs at most 40 credits.</li>
+<li>Give it one pack, or up to 50 packs in one go. A pack of three papers costs 30 credits. The Playground allows 1,000 model calls in any 24 hours, and a pack makes 6.</li>
 <li>Compare each outcome with the expected one. Open the flagged lines to see which check caught what.</li>
 </ol>
 <ul class="files">

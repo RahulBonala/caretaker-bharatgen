@@ -6,6 +6,7 @@ If results/raw/final-1.json is there it is scored first, with final-2.json and b
 and results/summary.json is written again. Until then the results say TO FILL. The video link is the one thing
 to type by hand: "video" in results/summary.json.
 """
+import datetime
 import json
 import re
 import shutil
@@ -44,12 +45,15 @@ CHECKS = [
 def summarise(s):
     """The part of a score that the pages need."""
     r = s["reading"]
+    failed = {x["id"] for x in s["rows"] if x["actual"] and (not x["correct"] or x["right_reason"] is False)}
+    wrong = sorted(r["wrong"], key=lambda w: w["file"].removesuffix(".pdf") not in failed)  # first the misreads that did harm
     return {
         "measures": {m["key"]: {k: m[k] for k in ("value", "of", "target", "met", "baseline")} for m in s["measures"]},
         "not_finished": s["not_finished"], "changed": s["changed"], "baseline_not_finished": s["baseline_not_finished"],
         "wrong_outcomes": [{k: x[k] for k in ("id", "planted", "expected", "actual")} for x in s["rows"] if x["actual"] and not x["correct"]],
         "wrong_reasons": [{k: x[k] for k in ("id", "planted", "must_flag", "flagged")} for x in s["rows"] if x["correct"] and x["right_reason"] is False],
-        "reading": {"packs": r["packs"], "papers": r["papers"], "wrong_total": len(r["wrong"]), "added_total": len(r["added"]), "wrong": r["wrong"][:3]},
+        "reading": {"packs": r["packs"], "papers": r["papers"], "wrong_total": len(r["wrong"]), "added_total": len(r["added"]),
+                    "added_files": list(dict.fromkeys(a["file"].removesuffix(".pdf") for a in r["added"])), "wrong": wrong[:3]},
     }
 
 
@@ -80,8 +84,16 @@ def failure_lines(r):
     out += [f"{w['file']}, {PAPER_NAMES[w['paper']].lower()}, {w['where'].replace('_', ' ')}: printed {w['printed']}, read as {'nothing' if w['read'] is None else w['read']}." for w in read["wrong"]]
     if r["not_finished"]:
         out.append("Did not finish, and not counted as correct: " + ", ".join(x["id"] for x in r["not_finished"]) + ".")
+    if read["added_total"]:
+        out.append(f"Patram filled in {read['added_total']} values where the paper prints nothing. Packs: {', '.join(read['added_files'][:6])}.")
     out.append(f"In all, wrong outcomes: {len(wrong)}. Misread values: {read['wrong_total']}. The full list is in the results folder.")
     return out
+
+
+def local_time(utc):
+    """24/12/2026 13:14 UTC as 24 December 2026, 6:44 PM IST."""
+    t = datetime.datetime.strptime(utc, "%d/%m/%Y %H:%M UTC") + datetime.timedelta(hours=5, minutes=30)
+    return f"{t.day} {t:%B %Y}, {t.hour % 12 or 12}:{t:%M %p} IST"
 
 
 def view(summary):
@@ -102,7 +114,7 @@ def view(summary):
         right, total = r["reading"]["papers"][paper] if r else (0, 0)
         reading.append({"paper": name, "share": f"{100 * right / total:.1f}% ({right} of {total})" if total else FILL})
     return {"rows": rows, "m": {x["key"]: x for x in rows}, "reading": reading, "failures": failure_lines(r), "checks": CHECKS, "video": summary["video"],
-            "locked": f"on {summary['locked']['date']}, before the first scored run" if summary["locked"] else None}
+            "locked": f"on {local_time(summary['locked']['date'])}, before the runs we count" if summary["locked"] else None}
 
 
 # --- pictures of real sample pages ---
