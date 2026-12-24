@@ -6,7 +6,7 @@
 
 When a patient goes home, someone has to compare the old prescription, the discharge summary and the pharmacy bill by eye. Medicines get lost, doubled or mixed up between them.
 
-- In a study of 200 inpatients at an Indian hospital, there were 1.37 unintended medicine mismatches per patient at discharge, against 0.85 at admission (PubMed 41419375).
+- In a study of 200 inpatients at an Indian hospital, there were 1.37 unintended medicine mismatches per patient at discharge, against 0.85 at admission (Joint Commission Journal on Quality and Patient Safety, February 2026, PubMed 41419375).
 - In two Mysuru hospitals, a study of 372 patients found 580 mismatches. 127 were medicines missing from the list. The largest group, 345, was drug interactions, which we do not check (Indian Journal of Pharmaceutical Education and Research, 2023, 57(1s), s153).
 - The NABH hospital standards ask for this comparison at every transfer of care (6th edition, MOM.4.e).
 
