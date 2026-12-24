@@ -47,6 +47,7 @@ On P15, checks 10 and 11 still sent the pack to a pharmacist. We think our own q
 ## Limits
 
 - The papers are cleaner than real ones. The handwriting is a neat font, so our results say little about a real doctor's handwriting.
+- No nurse or pharmacist has checked our cases or rules yet.
 - The test set has 33 medicines. There is no medicine database, so a brand and a bare salt name match only when one paper prints both.
 - There is no drug interaction check. The allergy check knows only penicillin, sulfa, and aspirin or similar painkillers.
 - A person must still look at every Review and Stop. A Pass means that the 12 checks passed, not that the treatment is right.
