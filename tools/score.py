@@ -141,8 +141,12 @@ def same_value(key, a, b):
     return squash(a) == squash(b)
 
 
+# Patram's own way of saying that it could not read something.
+UNREADABLE = re.compile(r"\s*(<(heavy_blur|illegible_complete)>\s*</\2>|<IDK>)\s*", re.I)
+
+
 def blank(v):
-    return v is None or (isinstance(v, str) and not v.strip())
+    return v is None or (isinstance(v, str) and (not v.strip() or bool(UNREADABLE.fullmatch(v))))
 
 
 def pair_rows(want, got, keys):

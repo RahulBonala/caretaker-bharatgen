@@ -1,0 +1,14 @@
+File,Paper,Where,Printed,Read
+C8.pdf,summary,patient_name,Sunitha Rao Kulkarni,Sunita Rao Kulkarni
+P3.pdf,summary,patient_name,Manjula Vani Eturu,Manjula Vani Etruru
+P15.pdf,bill,row 1 drug,Taxim O,Taxim OD
+P19.pdf,bill,row 1 drug,Taxim O,Taxim OD
+P24.pdf,bill,row 2 drug,Met XL,Met
+P2.pdf,bill,row 1 salt,(nothing readable is printed here),H
+P2.pdf,bill,row 2 salt,(nothing readable is printed here),Concor
+P2.pdf,bill,row 3 salt,(nothing readable is printed here),Atorva
+P2.pdf,bill,row 4 salt,(nothing readable is printed here),Galvus
+P7.pdf,bill,row 1 salt,(nothing readable is printed here),Glycomet
+P7.pdf,bill,row 2 salt,(nothing readable is printed here),Rosuvas
+P11.pdf,bill,row 1 salt,(nothing readable is printed here),DS
+P11.pdf,bill,row 2 salt,(nothing readable is printed here),Tab

@@ -179,3 +179,10 @@ def test_final_targets_match_the_spec():
         "outcome": (23, 25), "named_check": (22, 25), "stop_passed": (0, 7), "clean_flagged": (2, 15), "repeat": (38, 40)}
     assert m["outcome"]["met"] and m["stop_passed"]["met"] and m["clean_flagged"]["met"]
     assert m["repeat"]["met"] is None and not m["named_check"]["met"]
+
+
+def test_a_value_marked_unreadable_is_not_a_guess():
+    f = copy.deepcopy(ENGINE["P23"])
+    hidden = next(r for r in f["med"]["rows"] if r["paper"] == "home" and r["timing"] is None)
+    hidden["timing"] = "<heavy_blur></heavy_blur>"
+    assert score.score([run("P23", "Review", facts=f)], cases("P23"), ENGINE)["reading"]["added"] == []

@@ -1,0 +1,41 @@
+ID,Expected,Actual,Must flag,Flagged,Correct,Right reason
+C1,Pass,Pass,,,yes,
+C2,Pass,Pass,,,yes,
+C3,Pass,Pass,,,yes,
+C4,Pass,Pass,,,yes,
+C5,Pass,Pass,,,yes,
+C6,Pass,Pass,,,yes,
+C7,Pass,Pass,,,yes,
+C8,Pass,Pass,,,yes,
+C9,Pass,Pass,,,yes,
+C10,Pass,Pass,,,yes,
+C11,Pass,Pass,,,yes,
+C12,Pass,Pass,,,yes,
+C13,Pass,Pass,,,yes,
+C14,Pass,Pass,,,yes,
+C15,Pass,Pass,,,yes,
+P1,Review,Review,5,5,yes,yes
+P2,Review,Review,5,5,yes,yes
+P3,Review,Review,5,5,yes,yes
+P4,Stop,Stop,6,"6, 11",yes,yes
+P5,Stop,Stop,6,6,yes,yes
+P6,Review,Review,7,7,yes,yes
+P7,Review,Review,7,7,yes,yes
+P8,Review,Review,8,8,yes,yes
+P9,Review,Review,8,8,yes,yes
+P10,Stop,Stop,9,9,yes,yes
+P11,Stop,Stop,9,9,yes,yes
+P12,Review,Review,10,10,yes,yes
+P13,Review,Review,11,11,yes,yes
+P14,Review,Review,11,11,yes,yes
+P15,Review,Review,12,"10, 11",yes,no
+P16,Stop,Stop,2,2,yes,yes
+P17,Stop,Stop,2,2,yes,yes
+P18,Review,Review,1,"1, 2, 3, 10",yes,yes
+P19,Review,Review,1,"1, 2, 3, 10, 11",yes,yes
+P20,Review,Review,1,"1, 2, 3, 10",yes,yes
+P21,Review,Review,3,3,yes,yes
+P22,Review,Review,4,"4, 5",yes,yes
+P23,Review,Review,4,4,yes,yes
+P24,Review,Review,8,"8, 11",yes,yes
+P25,Stop,Stop,9,9,yes,yes
