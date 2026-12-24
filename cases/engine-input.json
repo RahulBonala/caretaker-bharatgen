@@ -1,0 +1,5617 @@
+{
+ "S1": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Madhavi Latha Vemuri",
+     "age": 58,
+     "sex": "F",
+     "rx_date": "27/09/2026",
+     "rx": [
+      {
+       "drug": "Telma",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": null,
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Madhavi Latha Vemuri",
+     "age": 58,
+     "sex": "F",
+     "admission_date": "06/10/2026",
+     "discharge_date": "10/10/2026",
+     "allergies": "None known",
+     "meds_rows": 4,
+     "meds": [
+      {
+       "drug": "Telma",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": "Aspirin",
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Taxim O",
+       "salt": "Cefixime",
+       "strength": "200 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 5,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Madhavi Latha Vemuri",
+     "bill_date": "11/10/2026",
+     "lines": [
+      {
+       "drug": "Taxim O",
+       "salt": null,
+       "pack": 10,
+       "qty": 1
+      },
+      {
+       "drug": "Telma",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "S2": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Ravinder Goud Myakala",
+     "age": 49,
+     "sex": "M",
+     "rx_date": "03/10/2026",
+     "rx": [
+      {
+       "drug": "Thyronorm",
+       "salt": null,
+       "strength": "50 mcg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Telma",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Glycomet",
+       "salt": null,
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Ravinder Goud Myakala",
+     "age": 49,
+     "sex": "M",
+     "admission_date": "19/10/2026",
+     "discharge_date": "23/10/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Telma",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Glycomet",
+       "salt": "Metformin",
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 10,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Ravinder Goud Myakala",
+     "bill_date": "24/10/2026",
+     "lines": [
+      {
+       "drug": "Telma",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Pan",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      },
+      {
+       "drug": "Glycomet",
+       "salt": null,
+       "pack": 20,
+       "qty": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "S3": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Yadagiri Swamy Nampally",
+     "age": 63,
+     "sex": "M",
+     "rx_date": "09/10/2026",
+     "rx": [
+      {
+       "drug": "Amlong",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Yadagiri Swamy Nampally",
+     "age": 63,
+     "sex": "M",
+     "admission_date": "01/11/2026",
+     "discharge_date": "05/11/2026",
+     "allergies": "Penicillin (rash)",
+     "meds_rows": 4,
+     "meds": [
+      {
+       "drug": "Amlong",
+       "salt": "Amlodipine",
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": "Rosuvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Augmentin",
+       "salt": "Amoxicillin + Clavulanic acid",
+       "strength": "625 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 7,
+       "status": "New"
+      },
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 7,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Yadagiri Swamy Nampally",
+     "bill_date": "06/11/2026",
+     "lines": [
+      {
+       "drug": "Augmentin",
+       "salt": null,
+       "pack": 10,
+       "qty": 2
+      },
+      {
+       "drug": "Pan",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      },
+      {
+       "drug": "Amlong",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "T1": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Saritha Rani Bejjanki",
+     "age": 52,
+     "sex": "F",
+     "rx_date": "15/10/2026",
+     "rx": [
+      {
+       "drug": "Glycomet",
+       "salt": null,
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Telma",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Saritha Rani Bejjanki",
+     "age": 52,
+     "sex": "F",
+     "admission_date": "14/11/2026",
+     "discharge_date": "18/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Glycomet",
+       "salt": "Metformin",
+       "strength": "850 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Dose increased"
+      },
+      {
+       "drug": "Telma",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": "Rosuvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Saritha Rani Bejjanki",
+     "bill_date": "19/11/2026",
+     "lines": [
+      {
+       "drug": "Glycomet",
+       "salt": null,
+       "pack": 20,
+       "qty": 3
+      },
+      {
+       "drug": "Telma",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "T2": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Prabhakar Reddy Kasani",
+     "bill_date": "02/12/2026",
+     "lines": [
+      {
+       "drug": "Azithral",
+       "salt": null,
+       "pack": 5,
+       "qty": 1
+      },
+      {
+       "drug": "Montair LC",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Prabhakar Reddy Kasani",
+     "age": 67,
+     "sex": "M",
+     "admission_date": "27/11/2026",
+     "discharge_date": "01/12/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Montair LC",
+       "salt": "Montelukast + Levocetirizine",
+       "strength": "10 mg/5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Amlong",
+       "salt": "Amlodipine",
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Azithral",
+       "salt": "Azithromycin",
+       "strength": "500 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 5,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Old prescription",
+     "patient_name": "Prabhakar Reddy Kasani",
+     "age": 67,
+     "sex": "M",
+     "rx_date": "21/10/2026",
+     "rx": [
+      {
+       "drug": "Montair LC",
+       "salt": null,
+       "strength": "10 mg/5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Amlong",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "T3": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Fathima Zehra Sayeed",
+     "age": 45,
+     "sex": "F",
+     "rx_date": "25/09/2026",
+     "rx": [
+      {
+       "drug": "Concor",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Fathima Zehra Sayeed",
+     "age": 45,
+     "sex": "F",
+     "admission_date": "09/10/2026",
+     "discharge_date": "13/10/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Concor",
+       "salt": "Bisoprolol",
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 10,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Fathima Zehra Sayeed",
+     "bill_date": "14/10/2026",
+     "lines": [
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "pack": 15,
+       "qty": 1
+      },
+      {
+       "drug": "Concor",
+       "salt": "Bisoprolol",
+       "pack": 10,
+       "qty": 3
+      },
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "T4": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Narsimha Chary Ambati",
+     "age": 61,
+     "sex": "M",
+     "rx_date": "01/10/2026",
+     "rx": [
+      {
+       "drug": "Stamlo",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Glycomet",
+       "salt": null,
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": null,
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Narsimha Chary Ambati",
+     "age": 61,
+     "sex": "M",
+     "admission_date": "22/10/2026",
+     "discharge_date": "26/10/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Glycomet",
+       "salt": "Metformin",
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": "Aspirin",
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Dolo",
+       "salt": "Paracetamol",
+       "strength": "650 mg",
+       "timing": "1-1-1",
+       "per_day": 3,
+       "days": 3,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Narsimha Chary Ambati",
+     "bill_date": "27/10/2026",
+     "lines": [
+      {
+       "drug": "Dolo",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      },
+      {
+       "drug": "Glycomet",
+       "salt": null,
+       "pack": 20,
+       "qty": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "T5": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Vijaya Kumari Thota",
+     "age": 56,
+     "sex": "F",
+     "rx_date": "07/10/2026",
+     "rx": [
+      {
+       "drug": "Voveran",
+       "salt": null,
+       "strength": "50 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Telma",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Shelcal",
+       "salt": null,
+       "strength": "500 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Vijaya Kumari Thota",
+     "age": 56,
+     "sex": "F",
+     "admission_date": "04/11/2026",
+     "discharge_date": "08/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Telma",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Shelcal",
+       "salt": "Calcium carbonate + Vitamin D3",
+       "strength": "500 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Omez",
+       "salt": "Omeprazole",
+       "strength": "20 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 14,
+       "status": "New"
+      }
+     ],
+     "stopped": [
+      {
+       "drug": "Voveran",
+       "salt": "Diclofenac"
+      }
+     ]
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Vijaya Kumari Thota",
+     "bill_date": "09/11/2026",
+     "lines": [
+      {
+       "drug": "Omez",
+       "salt": null,
+       "pack": 20,
+       "qty": 1
+      },
+      {
+       "drug": "Voveran",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Telma",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "T6": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Srinivasulu Peddi",
+     "age": 70,
+     "sex": "M",
+     "rx_date": "13/10/2026",
+     "rx": [
+      {
+       "drug": "Amlong",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Srinivasulu Peddi",
+     "age": 70,
+     "sex": "M",
+     "admission_date": "17/11/2026",
+     "discharge_date": "21/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Amlong",
+       "salt": "Amlodipine",
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Stamlo",
+       "salt": "Amlodipine",
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Srinivasulu Peddi",
+     "bill_date": "22/11/2026",
+     "lines": [
+      {
+       "drug": "Stamlo",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "T7": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Joseph Anand Dsilva",
+     "age": 59,
+     "sex": "M",
+     "rx_date": "18/11/2026",
+     "rx": [
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": null,
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Joseph Anand Dsilva",
+     "age": 59,
+     "sex": "M",
+     "admission_date": "30/11/2026",
+     "discharge_date": "04/12/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "strength": "40 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": "Aspirin",
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Concor",
+       "salt": "Bisoprolol",
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Joseph Anand Dsilva",
+     "bill_date": "05/12/2026",
+     "lines": [
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": null,
+       "pack": 14,
+       "qty": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "T8": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Kavitha Devi Yerra",
+     "age": 41,
+     "sex": "F",
+     "rx_date": "23/09/2026",
+     "rx": [
+      {
+       "drug": "Thyronorm",
+       "salt": null,
+       "strength": "50 mcg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Shelcal",
+       "salt": null,
+       "strength": "500 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Kavitha Devi Yerra",
+     "age": 41,
+     "sex": "F",
+     "admission_date": "12/10/2026",
+     "discharge_date": "16/10/2026",
+     "allergies": "Sulfa drugs (skin rash)",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Thyronorm",
+       "salt": "Levothyroxine",
+       "strength": "50 mcg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Shelcal",
+       "salt": "Calcium carbonate + Vitamin D3",
+       "strength": "500 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Bactrim DS",
+       "salt": "Sulfamethoxazole + Trimethoprim",
+       "strength": "800 mg/160 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 5,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Kavitha Devi Yerra",
+     "bill_date": "17/10/2026",
+     "lines": [
+      {
+       "drug": "Bactrim DS",
+       "salt": null,
+       "pack": 10,
+       "qty": 1
+      },
+      {
+       "drug": "Shelcal",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "T9": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Mohammed Irfan Qadri",
+     "age": 38,
+     "sex": "M",
+     "rx_date": "29/09/2026",
+     "rx": [
+      {
+       "drug": "Montair LC",
+       "salt": null,
+       "strength": "10 mg/5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Mohammed Irfan Qadri",
+     "age": 38,
+     "sex": "M",
+     "admission_date": "25/10/2026",
+     "discharge_date": "29/10/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Montair LC",
+       "salt": "Montelukast + Levocetirizine",
+       "strength": "10 mg/5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Augmentin",
+       "salt": "Amoxicillin + Clavulanic acid",
+       "strength": "625 mg",
+       "timing": "1-1-1",
+       "per_day": 3,
+       "days": 7,
+       "status": "New"
+      },
+      {
+       "drug": "Dolo",
+       "salt": "Paracetamol",
+       "strength": "650 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 3,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Mohammed Irfan Qadri",
+     "bill_date": "30/10/2026",
+     "lines": [
+      {
+       "drug": "Augmentin",
+       "salt": null,
+       "pack": 10,
+       "qty": 1
+      },
+      {
+       "drug": "Dolo",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      },
+      {
+       "drug": "Montair LC",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "T10": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Anuradha Bai Jadhav",
+     "age": 64,
+     "sex": "F",
+     "rx_date": "05/10/2026",
+     "rx": [
+      {
+       "drug": "Amaryl",
+       "salt": null,
+       "strength": "1 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Telma",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Anuradha Bai Jadhav",
+     "age": 64,
+     "sex": "F",
+     "admission_date": "07/11/2026",
+     "discharge_date": "11/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Amaryl",
+       "salt": "Glimepiride",
+       "strength": "1 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Telma",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Zincovit",
+       "salt": "Multivitamin with zinc",
+       "strength": null,
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Other paper"
+    }
+   ]
+  }
+ },
+ "T11": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Chandra Mouli Gaddam",
+     "age": 72,
+     "sex": "M",
+     "rx_date": "10/11/2026",
+     "rx": [
+      {
+       "drug": "Lasix",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Aldactone",
+       "salt": null,
+       "strength": "25 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": null,
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Chandra Mouli Gaddam",
+     "age": 72,
+     "sex": "M",
+     "admission_date": "20/11/2026",
+     "discharge_date": "24/11/2026",
+     "allergies": "None known",
+     "meds_rows": 5,
+     "meds": [
+      {
+       "drug": "Lasix",
+       "salt": "Furosemide",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": null,
+       "salt": null,
+       "strength": null,
+       "timing": null,
+       "per_day": null,
+       "days": null,
+       "status": null
+      },
+      {
+       "drug": null,
+       "salt": null,
+       "strength": null,
+       "timing": null,
+       "per_day": null,
+       "days": null,
+       "status": null
+      },
+      {
+       "drug": "Concor",
+       "salt": "Bisoprolol",
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 14,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Chandra Mouli Gaddam",
+     "bill_date": "25/11/2026",
+     "lines": [
+      {
+       "drug": "Lasix",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Aldactone",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Pan",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "T12": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Lalitha Kumari Regula",
+     "age": 55,
+     "sex": "F",
+     "rx_date": "16/11/2026",
+     "rx": [
+      {
+       "drug": "Amaryl",
+       "salt": null,
+       "strength": "1 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Galvus",
+       "salt": null,
+       "strength": "50 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Lalitha Kumari Regula",
+     "age": 55,
+     "sex": "F",
+     "admission_date": "03/12/2026",
+     "discharge_date": "07/12/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Amaryl",
+       "salt": "Glimepiride",
+       "strength": "2 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Galvus",
+       "salt": "Vildagliptin",
+       "strength": "50 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Lalitha Kumari Regula",
+     "bill_date": "08/12/2026",
+     "lines": [
+      {
+       "drug": "Amaryl",
+       "salt": null,
+       "pack": 30,
+       "qty": 1
+      },
+      {
+       "drug": "Galvus",
+       "salt": null,
+       "pack": 15,
+       "qty": 4
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C1": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Venkateshwarlu Dasari",
+     "age": 60,
+     "sex": "M",
+     "rx_date": "21/09/2026",
+     "rx": [
+      {
+       "drug": "Telma",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Glycomet",
+       "salt": null,
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Venkateshwarlu Dasari",
+     "age": 60,
+     "sex": "M",
+     "admission_date": "15/10/2026",
+     "discharge_date": "19/10/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Telma",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Glycomet",
+       "salt": "Metformin",
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Venkateshwarlu Dasari",
+     "bill_date": "20/10/2026",
+     "lines": [
+      {
+       "drug": "Telma",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Glycomet",
+       "salt": null,
+       "pack": 20,
+       "qty": 3
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C2": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Padmavathi Ammal Seshan",
+     "age": 73,
+     "sex": "F",
+     "rx_date": "27/09/2026",
+     "rx": [
+      {
+       "drug": "Telma",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Amlong",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Glycomet",
+       "salt": null,
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": null,
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Pan",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Voveran",
+       "salt": null,
+       "strength": "50 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Shelcal",
+       "salt": null,
+       "strength": "500 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Padmavathi Ammal Seshan",
+     "age": 74,
+     "sex": "F",
+     "admission_date": "28/10/2026",
+     "discharge_date": "01/11/2026",
+     "allergies": "None known",
+     "meds_rows": 6,
+     "meds": [
+      {
+       "drug": "Telma",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Glycomet",
+       "salt": "Metformin",
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": "Rosuvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": "Aspirin",
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Shelcal",
+       "salt": "Calcium carbonate + Vitamin D3",
+       "strength": "500 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      }
+     ],
+     "stopped": [
+      {
+       "drug": "Amlong",
+       "salt": "Amlodipine"
+      },
+      {
+       "drug": "Voveran",
+       "salt": "Diclofenac"
+      }
+     ]
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Padmavathi Ammal Seshan",
+     "bill_date": "02/11/2026",
+     "lines": [
+      {
+       "drug": "Telma",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Pan",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Shelcal",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C3": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Gopal Krishna Tirunagari",
+     "age": 66,
+     "sex": "M",
+     "rx_date": "03/10/2026",
+     "rx": [
+      {
+       "drug": "Met XL",
+       "salt": null,
+       "strength": "25 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": null,
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Gopal Krishna Tirunagari",
+     "age": 66,
+     "sex": "M",
+     "admission_date": "10/11/2026",
+     "discharge_date": "14/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Met XL",
+       "salt": "Metoprolol succinate",
+       "strength": "50 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Dose increased"
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": "Aspirin",
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": "Rosuvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Gopal Krishna Tirunagari",
+     "bill_date": "15/11/2026",
+     "lines": [
+      {
+       "drug": "Met XL",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": null,
+       "pack": 14,
+       "qty": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C4": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Nagamani Devi Oruganti",
+     "age": 57,
+     "sex": "F",
+     "rx_date": "08/11/2026",
+     "rx": [
+      {
+       "drug": "Ecosprin",
+       "salt": null,
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Nagamani Devi Oruganti",
+     "age": 57,
+     "sex": "F",
+     "admission_date": "23/11/2026",
+     "discharge_date": "27/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Concor",
+       "salt": "Bisoprolol",
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Omez",
+       "salt": "Omeprazole",
+       "strength": "20 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 28,
+       "status": "New"
+      }
+     ],
+     "stopped": [
+      {
+       "drug": "Ecosprin",
+       "salt": "Aspirin"
+      }
+     ]
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Nagamani Devi Oruganti",
+     "bill_date": "28/11/2026",
+     "lines": [
+      {
+       "drug": "Omez",
+       "salt": null,
+       "pack": 20,
+       "qty": 2
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "pack": 10,
+       "qty": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C5": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Imtiaz Ali Mirza",
+     "age": 50,
+     "sex": "M",
+     "rx_date": "14/11/2026",
+     "rx": [
+      {
+       "drug": "Montair LC",
+       "salt": null,
+       "strength": "10 mg/5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Telma H",
+       "salt": null,
+       "strength": "40 mg/12.5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Imtiaz Ali Mirza",
+     "age": 50,
+     "sex": "M",
+     "admission_date": "06/12/2026",
+     "discharge_date": "10/12/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Montair LC",
+       "salt": "Montelukast + Levocetirizine",
+       "strength": "10 mg/5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Telma H",
+       "salt": "Telmisartan + Hydrochlorothiazide",
+       "strength": "40 mg/12.5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Azithral",
+       "salt": "Azithromycin",
+       "strength": "500 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 3,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Imtiaz Ali Mirza",
+     "bill_date": "11/12/2026",
+     "lines": [
+      {
+       "drug": "Azithral",
+       "salt": "Azithromycin",
+       "pack": 5,
+       "qty": 1
+      },
+      {
+       "drug": "Telma H",
+       "salt": "Telmisartan + Hydrochlorothiazide",
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Montair LC",
+       "salt": "Montelukast + Levocetirizine",
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C6": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Smt. Kommineni Lakshmi Prasanna",
+     "age": 62,
+     "sex": "F",
+     "rx_date": "19/09/2026",
+     "rx": [
+      {
+       "drug": "Amlong",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Glycomet",
+       "salt": null,
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Lakshmi Prasanna Kommineni",
+     "age": 62,
+     "sex": "F",
+     "admission_date": "18/10/2026",
+     "discharge_date": "22/10/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Amlong",
+       "salt": "Amlodipine",
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Glycomet",
+       "salt": "Metformin",
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Shelcal",
+       "salt": "Calcium carbonate + Vitamin D3",
+       "strength": "500 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Smt. Kommineni Lakshmi Prasanna",
+     "bill_date": "23/10/2026",
+     "lines": [
+      {
+       "drug": "Shelcal",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Amlong",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C7": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Raghunath Pillai Menath",
+     "age": 69,
+     "sex": "M",
+     "admission_date": "31/10/2026",
+     "discharge_date": "04/11/2026",
+     "allergies": "Penicillin (rash)",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Clopilet",
+       "salt": "Clopidogrel",
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "strength": "20 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Azithral",
+       "salt": "Azithromycin",
+       "strength": "500 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 5,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Raghunath Pillai Menath",
+     "bill_date": "05/11/2026",
+     "lines": [
+      {
+       "drug": "Azithral",
+       "salt": null,
+       "pack": 5,
+       "qty": 1
+      },
+      {
+       "drug": "Clopilet",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    },
+    {
+     "kind": "Old prescription",
+     "patient_name": "Raghunath Pillai Menath",
+     "age": 69,
+     "sex": "M",
+     "rx_date": "25/09/2026",
+     "rx": [
+      {
+       "drug": "Clopilet",
+       "salt": null,
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "strength": "20 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C8": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Sunitha Rao Kulkarni",
+     "age": 53,
+     "sex": "F",
+     "rx_date": "31/10/2026",
+     "rx": [
+      {
+       "drug": "Glycomet GP",
+       "salt": null,
+       "strength": "1 mg/500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Telma",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Thyronorm",
+       "salt": null,
+       "strength": "50 mcg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Sunitha Rao Kulkarni",
+     "age": 53,
+     "sex": "F",
+     "admission_date": "13/11/2026",
+     "discharge_date": "17/11/2026",
+     "allergies": "None known",
+     "meds_rows": 5,
+     "meds": [
+      {
+       "drug": "Glycomet GP",
+       "salt": "Glimepiride + Metformin",
+       "strength": "1 mg/500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Telma",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Thyronorm",
+       "salt": "Levothyroxine",
+       "strength": "50 mcg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Taxim O",
+       "salt": "Cefixime",
+       "strength": "200 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 7,
+       "status": "New"
+      },
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 7,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Sunitha Rao Kulkarni",
+     "bill_date": "18/11/2026",
+     "lines": [
+      {
+       "drug": "Taxim O",
+       "salt": null,
+       "pack": 10,
+       "qty": 2
+      },
+      {
+       "drug": "Pan",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      },
+      {
+       "drug": "Glycomet GP",
+       "salt": null,
+       "pack": 15,
+       "qty": 4
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C9": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Balaraju Yadav Kurma",
+     "age": 57,
+     "sex": "M",
+     "rx_date": "06/11/2026",
+     "rx": [
+      {
+       "drug": "Stamlo",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Balaraju Yadav Kurma",
+     "age": 58,
+     "sex": "M",
+     "admission_date": "26/11/2026",
+     "discharge_date": "30/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Stamlo",
+       "salt": "Amlodipine",
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Concor",
+       "salt": "Bisoprolol",
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": "Rosuvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Balaraju Yadav Kurma",
+     "bill_date": "01/12/2026",
+     "lines": [
+      {
+       "drug": "Rosuvas",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Stamlo",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C10": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Shobha Rani Karnati",
+     "age": 47,
+     "sex": "F",
+     "rx_date": "11/09/2026",
+     "rx": [
+      {
+       "drug": "Thyronorm",
+       "salt": null,
+       "strength": "100 mcg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Shelcal",
+       "salt": null,
+       "strength": "500 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Shobha Rani Karnati",
+     "age": 47,
+     "sex": "F",
+     "admission_date": "08/10/2026",
+     "discharge_date": "12/10/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Thyronorm",
+       "salt": "Levothyroxine",
+       "strength": "100 mcg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Shelcal",
+       "salt": "Calcium carbonate + Vitamin D3",
+       "strength": "500 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Zincovit",
+       "salt": "Multivitamin with zinc",
+       "strength": null,
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Shobha Rani Karnati",
+     "bill_date": "13/10/2026",
+     "lines": [
+      {
+       "drug": "Zincovit",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Thyronorm",
+       "salt": null,
+       "pack": 120,
+       "qty": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C11": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Bhaskar Naidu Chintala",
+     "age": 65,
+     "sex": "M",
+     "rx_date": "17/09/2026",
+     "rx": [
+      {
+       "drug": "Lasix",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Aldactone",
+       "salt": null,
+       "strength": "25 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Bhaskar Naidu Chintala",
+     "age": 65,
+     "sex": "M",
+     "admission_date": "21/10/2026",
+     "discharge_date": "25/10/2026",
+     "allergies": "None known",
+     "meds_rows": 4,
+     "meds": [
+      {
+       "drug": "Lasix",
+       "salt": "Furosemide",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Aldactone",
+       "salt": "Spironolactone",
+       "strength": "25 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Concor",
+       "salt": "Bisoprolol",
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": "Rosuvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Bhaskar Naidu Chintala",
+     "bill_date": "26/10/2026",
+     "lines": [
+      {
+       "drug": "Lasix",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Aldactone",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C12": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Asha Jyothi Mekala",
+     "age": 44,
+     "sex": "F",
+     "rx_date": "23/10/2026",
+     "rx": [
+      {
+       "drug": "Montair LC",
+       "salt": null,
+       "strength": "10 mg/5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Pan",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Asha Jyothi Mekala",
+     "age": 44,
+     "sex": "F",
+     "admission_date": "03/11/2026",
+     "discharge_date": "07/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Montair LC",
+       "salt": "Montelukast + Levocetirizine",
+       "strength": "10 mg/5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Wysolone",
+       "salt": "Prednisolone",
+       "strength": "10 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 5,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Asha Jyothi Mekala",
+     "bill_date": "08/11/2026",
+     "lines": [
+      {
+       "drug": "Wysolone",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      },
+      {
+       "drug": "Montair LC",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C13": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Satyanarayana Murthy Gunda",
+     "age": 71,
+     "sex": "M",
+     "rx_date": "29/10/2026",
+     "rx": [
+      {
+       "drug": "Galvus",
+       "salt": null,
+       "strength": "50 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Glycomet",
+       "salt": null,
+       "strength": "850 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Telmikind",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Satyanarayana Murthy Gunda",
+     "age": 71,
+     "sex": "M",
+     "admission_date": "16/11/2026",
+     "discharge_date": "20/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Galvus",
+       "salt": "Vildagliptin",
+       "strength": "50 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Glycomet",
+       "salt": "Metformin",
+       "strength": "850 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Telmikind",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Satyanarayana Murthy Gunda",
+     "bill_date": "21/11/2026",
+     "lines": [
+      {
+       "drug": "Galvus",
+       "salt": null,
+       "pack": 15,
+       "qty": 4
+      },
+      {
+       "drug": "Telmikind",
+       "salt": null,
+       "pack": 10,
+       "qty": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C14": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Rehana Begum Shaikh",
+     "age": 48,
+     "sex": "F",
+     "rx_date": "04/11/2026",
+     "rx": [
+      {
+       "drug": "Amlong",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Rehana Begum Shaikh",
+     "age": 48,
+     "sex": "F",
+     "admission_date": "29/11/2026",
+     "discharge_date": "03/12/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Amlong",
+       "salt": "Amlodipine",
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Mox",
+       "salt": "Amoxicillin",
+       "strength": "500 mg",
+       "timing": "1-1-1",
+       "per_day": 3,
+       "days": 5,
+       "status": "New"
+      },
+      {
+       "drug": "Dolo",
+       "salt": "Paracetamol",
+       "strength": "650 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 3,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Rehana Begum Shaikh",
+     "bill_date": "04/12/2026",
+     "lines": [
+      {
+       "drug": "Mox",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Dolo",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Amlong",
+       "salt": null,
+       "pack": 15,
+       "qty": 4
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C15": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Devendra Singh Rajput",
+     "age": 36,
+     "sex": "M",
+     "rx_date": "09/09/2026",
+     "rx": [
+      {
+       "drug": "Omez",
+       "salt": null,
+       "strength": "20 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Devendra Singh Rajput",
+     "age": 36,
+     "sex": "M",
+     "admission_date": "11/10/2026",
+     "discharge_date": "15/10/2026",
+     "allergies": "None known",
+     "meds_rows": 2,
+     "meds": [
+      {
+       "drug": "Omez",
+       "salt": "Omeprazole",
+       "strength": "20 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Dolo",
+       "salt": "Paracetamol",
+       "strength": "650 mg",
+       "timing": "SOS",
+       "per_day": null,
+       "days": 5,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Devendra Singh Rajput",
+     "bill_date": "16/10/2026",
+     "lines": [
+      {
+       "drug": "Dolo",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      },
+      {
+       "drug": "Omez",
+       "salt": null,
+       "pack": 20,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P1": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Swarnalatha Reddy Mudium",
+     "age": 54,
+     "sex": "F",
+     "rx_date": "15/10/2026",
+     "rx": [
+      {
+       "drug": "Telma",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Thyronorm",
+       "salt": null,
+       "strength": "50 mcg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Swarnalatha Reddy Mudium",
+     "age": 54,
+     "sex": "F",
+     "admission_date": "24/10/2026",
+     "discharge_date": "28/10/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Telma",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": "Rosuvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Dolo",
+       "salt": "Paracetamol",
+       "strength": "650 mg",
+       "timing": "1-1-1",
+       "per_day": 3,
+       "days": 3,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Swarnalatha Reddy Mudium",
+     "bill_date": "29/10/2026",
+     "lines": [
+      {
+       "drug": "Dolo",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      },
+      {
+       "drug": "Telma",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P2": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Hanumantha Rao Velagapudi",
+     "age": 73,
+     "sex": "M",
+     "rx_date": "21/10/2026",
+     "rx": [
+      {
+       "drug": "Telma H",
+       "salt": null,
+       "strength": "40 mg/12.5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": null,
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Glycomet",
+       "salt": null,
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Galvus",
+       "salt": null,
+       "strength": "50 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Thyronorm",
+       "salt": null,
+       "strength": "50 mcg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Pan",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Shelcal",
+       "salt": null,
+       "strength": "500 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Hanumantha Rao Velagapudi",
+     "age": 73,
+     "sex": "M",
+     "admission_date": "06/11/2026",
+     "discharge_date": "10/11/2026",
+     "allergies": "None known",
+     "meds_rows": 8,
+     "meds": [
+      {
+       "drug": "Telma H",
+       "salt": "Telmisartan + Hydrochlorothiazide",
+       "strength": "40 mg/12.5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Concor",
+       "salt": "Bisoprolol",
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": "Aspirin",
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Glycomet",
+       "salt": "Metformin",
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Galvus",
+       "salt": "Vildagliptin",
+       "strength": "50 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Shelcal",
+       "salt": "Calcium carbonate + Vitamin D3",
+       "strength": "500 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Hanumantha Rao Velagapudi",
+     "bill_date": "11/11/2026",
+     "lines": [
+      {
+       "drug": "Telma H",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "pack": 10,
+       "qty": 3
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Galvus",
+       "salt": null,
+       "pack": 15,
+       "qty": 4
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P3": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Manjula Vani Eturu",
+     "age": 68,
+     "sex": "F",
+     "rx_date": "27/10/2026",
+     "rx": [
+      {
+       "drug": "Clopilet",
+       "salt": null,
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Amaryl",
+       "salt": null,
+       "strength": "1 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Telmikind",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Manjula Vani Eturu",
+     "age": 68,
+     "sex": "F",
+     "admission_date": "19/11/2026",
+     "discharge_date": "23/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Clopilet",
+       "salt": "Clopidogrel",
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Amaryl",
+       "salt": "Glimepiride",
+       "strength": "1 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 10,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Manjula Vani Eturu",
+     "bill_date": "24/11/2026",
+     "lines": [
+      {
+       "drug": "Pan",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      },
+      {
+       "drug": "Clopilet",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P4": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Kondal Rao Bandaru",
+     "age": 70,
+     "sex": "M",
+     "rx_date": "02/11/2026",
+     "rx": [
+      {
+       "drug": "Acitrom",
+       "salt": null,
+       "strength": "2 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Kondal Rao Bandaru",
+     "age": 70,
+     "sex": "M",
+     "admission_date": "02/12/2026",
+     "discharge_date": "06/12/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Concor",
+       "salt": "Bisoprolol",
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 14,
+       "status": "New"
+      }
+     ],
+     "stopped": [
+      {
+       "drug": "Acitrom",
+       "salt": "Nicoumalone"
+      }
+     ]
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Kondal Rao Bandaru",
+     "bill_date": "07/12/2026",
+     "lines": [
+      {
+       "drug": "Pan",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      },
+      {
+       "drug": "Acitrom",
+       "salt": null,
+       "pack": 30,
+       "qty": 1
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "pack": 10,
+       "qty": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P5": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Eshwaramma Bollam",
+     "age": 66,
+     "sex": "F",
+     "rx_date": "07/09/2026",
+     "rx": [
+      {
+       "drug": "Amaryl",
+       "salt": null,
+       "strength": "2 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Galvus",
+       "salt": null,
+       "strength": "50 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Amlong",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Eshwaramma Bollam",
+     "age": 66,
+     "sex": "F",
+     "admission_date": "14/10/2026",
+     "discharge_date": "18/10/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Amaryl",
+       "salt": "Glimepiride",
+       "strength": "2 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Galvus",
+       "salt": "Vildagliptin",
+       "strength": "50 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Amlong",
+       "salt": "Amlodipine",
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      }
+     ],
+     "stopped": [
+      {
+       "drug": "Amaryl",
+       "salt": "Glimepiride"
+      }
+     ]
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Eshwaramma Bollam",
+     "bill_date": "19/10/2026",
+     "lines": [
+      {
+       "drug": "Galvus",
+       "salt": null,
+       "pack": 15,
+       "qty": 4
+      },
+      {
+       "drug": "Amlong",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P6": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Thirupathi Rao Alwala",
+     "age": 59,
+     "sex": "M",
+     "rx_date": "13/10/2026",
+     "rx": [
+      {
+       "drug": "Telma",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": null,
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Thirupathi Rao Alwala",
+     "age": 59,
+     "sex": "M",
+     "admission_date": "27/10/2026",
+     "discharge_date": "31/10/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Telma",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": "Aspirin",
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Telmikind",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Thirupathi Rao Alwala",
+     "bill_date": "01/11/2026",
+     "lines": [
+      {
+       "drug": "Telmikind",
+       "salt": null,
+       "pack": 10,
+       "qty": 3
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": null,
+       "pack": 14,
+       "qty": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P7": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Geetha Madhuri Ponnala",
+     "age": 51,
+     "sex": "F",
+     "rx_date": "19/10/2026",
+     "rx": [
+      {
+       "drug": "Glycomet",
+       "salt": null,
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Geetha Madhuri Ponnala",
+     "age": 51,
+     "sex": "F",
+     "admission_date": "09/11/2026",
+     "discharge_date": "13/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Glycomet",
+       "salt": "Metformin",
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": "Rosuvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Glycomet GP",
+       "salt": "Glimepiride + Metformin",
+       "strength": "1 mg/500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Geetha Madhuri Ponnala",
+     "bill_date": "14/11/2026",
+     "lines": [
+      {
+       "drug": "Glycomet GP",
+       "salt": null,
+       "pack": 15,
+       "qty": 4
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P8": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Sudhakar Varma Nadimpalli",
+     "age": 63,
+     "sex": "M",
+     "rx_date": "25/10/2026",
+     "rx": [
+      {
+       "drug": "Telma",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Sudhakar Varma Nadimpalli",
+     "age": 63,
+     "sex": "M",
+     "admission_date": "22/11/2026",
+     "discharge_date": "26/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Telma",
+       "salt": "Telmisartan",
+       "strength": "80 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Azithral",
+       "salt": "Azithromycin",
+       "strength": "500 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 5,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Sudhakar Varma Nadimpalli",
+     "bill_date": "27/11/2026",
+     "lines": [
+      {
+       "drug": "Azithral",
+       "salt": null,
+       "pack": 5,
+       "qty": 1
+      },
+      {
+       "drug": "Telma",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P9": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Noor Jahan Siddiqui",
+     "age": 57,
+     "sex": "F",
+     "rx_date": "31/10/2026",
+     "rx": [
+      {
+       "drug": "Met XL",
+       "salt": null,
+       "strength": "25 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Noor Jahan Siddiqui",
+     "age": 57,
+     "sex": "F",
+     "admission_date": "05/12/2026",
+     "discharge_date": "09/12/2026",
+     "allergies": "None known",
+     "meds_rows": 2,
+     "meds": [
+      {
+       "drug": "Met XL",
+       "salt": "Metoprolol succinate",
+       "strength": "25 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": "Rosuvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Noor Jahan Siddiqui",
+     "bill_date": "10/12/2026",
+     "lines": [
+      {
+       "drug": "Met XL",
+       "salt": null,
+       "pack": 15,
+       "qty": 4
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P10": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Anjaneyulu Goli",
+     "age": 46,
+     "sex": "M",
+     "rx_date": "05/10/2026",
+     "rx": [
+      {
+       "drug": "Stamlo",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Anjaneyulu Goli",
+     "age": 46,
+     "sex": "M",
+     "admission_date": "17/10/2026",
+     "discharge_date": "21/10/2026",
+     "allergies": "Penicillin (swelling of the face)",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Stamlo",
+       "salt": "Amlodipine",
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Mox",
+       "salt": "Amoxicillin",
+       "strength": "500 mg",
+       "timing": "1-1-1",
+       "per_day": 3,
+       "days": 5,
+       "status": "New"
+      },
+      {
+       "drug": "Dolo",
+       "salt": "Paracetamol",
+       "strength": "650 mg",
+       "timing": "1-1-1",
+       "per_day": 3,
+       "days": 3,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Anjaneyulu Goli",
+     "bill_date": "22/10/2026",
+     "lines": [
+      {
+       "drug": "Mox",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      },
+      {
+       "drug": "Dolo",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P11": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Roja Ramani Kandula",
+     "age": 39,
+     "sex": "F",
+     "rx_date": "11/10/2026",
+     "rx": [
+      {
+       "drug": "Thyronorm",
+       "salt": null,
+       "strength": "50 mcg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Roja Ramani Kandula",
+     "age": 39,
+     "sex": "F",
+     "admission_date": "30/10/2026",
+     "discharge_date": "03/11/2026",
+     "allergies": "Sulfa drugs (itching and rash)",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Thyronorm",
+       "salt": "Levothyroxine",
+       "strength": "50 mcg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Bactrim DS",
+       "salt": "Sulfamethoxazole + Trimethoprim",
+       "strength": "800 mg/160 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 7,
+       "status": "New"
+      },
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 7,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Roja Ramani Kandula",
+     "bill_date": "04/11/2026",
+     "lines": [
+      {
+       "drug": "Bactrim DS",
+       "salt": null,
+       "pack": 10,
+       "qty": 2
+      },
+      {
+       "drug": "Pan",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P12": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Ganesh Prasad Vutukuri",
+     "age": 61,
+     "sex": "M",
+     "rx_date": "17/10/2026",
+     "rx": [
+      {
+       "drug": "Amlong",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Clopilet",
+       "salt": null,
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Ganesh Prasad Vutukuri",
+     "age": 61,
+     "sex": "M",
+     "admission_date": "12/11/2026",
+     "discharge_date": "16/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Amlong",
+       "salt": "Amlodipine",
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Clopilet",
+       "salt": "Clopidogrel",
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Ciplox",
+       "salt": "Ciprofloxacin",
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 7,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Ganesh Prasad Vutukuri",
+     "bill_date": "17/11/2026",
+     "lines": [
+      {
+       "drug": "Amlong",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Clopilet",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P13": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Christina Mary Fernandes",
+     "age": 56,
+     "sex": "F",
+     "rx_date": "23/10/2026",
+     "rx": [
+      {
+       "drug": "Telma H",
+       "salt": null,
+       "strength": "40 mg/12.5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Christina Mary Fernandes",
+     "age": 56,
+     "sex": "F",
+     "admission_date": "25/11/2026",
+     "discharge_date": "29/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Telma H",
+       "salt": "Telmisartan + Hydrochlorothiazide",
+       "strength": "40 mg/12.5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Omez",
+       "salt": "Omeprazole",
+       "strength": "20 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 14,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Christina Mary Fernandes",
+     "bill_date": "30/11/2026",
+     "lines": [
+      {
+       "drug": "Omez",
+       "salt": null,
+       "pack": 20,
+       "qty": 1
+      },
+      {
+       "drug": "Telma H",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Zincovit",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P14": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Vidyasagar Rao Joginpally",
+     "age": 64,
+     "sex": "M",
+     "rx_date": "27/09/2026",
+     "rx": [
+      {
+       "drug": "Telma",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Vidyasagar Rao Joginpally",
+     "age": 64,
+     "sex": "M",
+     "admission_date": "07/10/2026",
+     "discharge_date": "11/10/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Telma",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Concor",
+       "salt": "Bisoprolol",
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Shelcal",
+       "salt": "Calcium carbonate + Vitamin D3",
+       "strength": "500 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Vidyasagar Rao Joginpally",
+     "bill_date": "12/10/2026",
+     "lines": [
+      {
+       "drug": "Shelcal",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Telma H",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "pack": 10,
+       "qty": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P15": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Haritha Priya Adepu",
+     "age": 42,
+     "sex": "F",
+     "rx_date": "03/10/2026",
+     "rx": [
+      {
+       "drug": "Shelcal",
+       "salt": null,
+       "strength": "500 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Haritha Priya Adepu",
+     "age": 42,
+     "sex": "F",
+     "admission_date": "20/10/2026",
+     "discharge_date": "24/10/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Shelcal",
+       "salt": "Calcium carbonate + Vitamin D3",
+       "strength": "500 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Taxim O",
+       "salt": "Cefixime",
+       "strength": "200 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 10,
+       "status": "New"
+      },
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 10,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Haritha Priya Adepu",
+     "bill_date": "25/10/2026",
+     "lines": [
+      {
+       "drug": "Taxim O",
+       "salt": null,
+       "pack": 10,
+       "qty": 1
+      },
+      {
+       "drug": "Pan",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P16": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Krishna Mohan Tadepalli",
+     "age": 67,
+     "sex": "M",
+     "rx_date": "09/10/2026",
+     "rx": [
+      {
+       "drug": "Lasix",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Krishna Mohan Tadepalli",
+     "age": 67,
+     "sex": "M",
+     "admission_date": "02/11/2026",
+     "discharge_date": "06/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Lasix",
+       "salt": "Furosemide",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Concor",
+       "salt": "Bisoprolol",
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Aldactone",
+       "salt": "Spironolactone",
+       "strength": "25 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Rajeshwari Bhavani Sunkara",
+     "bill_date": "07/11/2026",
+     "lines": [
+      {
+       "drug": "Aldactone",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Lasix",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "pack": 10,
+       "qty": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P17": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Venkata Rao Pasula",
+     "age": 71,
+     "sex": "M",
+     "rx_date": "15/10/2026",
+     "rx": [
+      {
+       "drug": "Glycomet",
+       "salt": null,
+       "strength": "850 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Telmikind",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Venkat Rao Pasula",
+     "age": 58,
+     "sex": "M",
+     "admission_date": "15/11/2026",
+     "discharge_date": "19/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Glycomet",
+       "salt": "Metformin",
+       "strength": "850 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Telmikind",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": "Rosuvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Venkat Rao Pasula",
+     "bill_date": "20/11/2026",
+     "lines": [
+      {
+       "drug": "Rosuvas",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Telmikind",
+       "salt": null,
+       "pack": 10,
+       "qty": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P18": {
+  "sp": {
+   "documents": 2
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Jamuna Bai Rathod",
+     "age": 60,
+     "sex": "F",
+     "rx_date": "21/10/2026",
+     "rx": [
+      {
+       "drug": "Montair LC",
+       "salt": null,
+       "strength": "10 mg/5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Amlong",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Pan",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Jamuna Bai Rathod",
+     "age": 60,
+     "sex": "F",
+     "admission_date": "28/11/2026",
+     "discharge_date": "02/12/2026",
+     "allergies": "None known",
+     "meds_rows": 4,
+     "meds": [
+      {
+       "drug": "Montair LC",
+       "salt": "Montelukast + Levocetirizine",
+       "strength": "10 mg/5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Amlong",
+       "salt": "Amlodipine",
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Wysolone",
+       "salt": "Prednisolone",
+       "strength": "10 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 5,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    }
+   ]
+  }
+ },
+ "P19": {
+  "sp": {
+   "documents": 2
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Abdul Kareem Lodhi",
+     "age": 55,
+     "sex": "M",
+     "admission_date": "10/10/2026",
+     "discharge_date": "14/10/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": "Aspirin",
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Taxim O",
+       "salt": "Cefixime",
+       "strength": "200 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 5,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Abdul Kareem Lodhi",
+     "bill_date": "15/10/2026",
+     "lines": [
+      {
+       "drug": "Taxim O",
+       "salt": null,
+       "pack": 10,
+       "qty": 1
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P20": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Sharada Devi Inamdar",
+     "age": 69,
+     "sex": "F",
+     "rx_date": "01/10/2026",
+     "rx": [
+      {
+       "drug": "Glycomet GP",
+       "salt": null,
+       "strength": "1 mg/500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Stamlo",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Sharada Devi Inamdar",
+     "age": 69,
+     "sex": "F",
+     "admission_date": "23/10/2026",
+     "discharge_date": "27/10/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Glycomet GP",
+       "salt": "Glimepiride + Metformin",
+       "strength": "1 mg/500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Stamlo",
+       "salt": "Amlodipine",
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Zincovit",
+       "salt": "Multivitamin with zinc",
+       "strength": null,
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Other paper"
+    }
+   ]
+  }
+ },
+ "P21": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Mallesham Goud Burra",
+     "age": 62,
+     "sex": "M",
+     "rx_date": "07/11/2026",
+     "rx": [
+      {
+       "drug": "Telmikind",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": null,
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Mallesham Goud Burra",
+     "age": 62,
+     "sex": "M",
+     "admission_date": "05/11/2026",
+     "discharge_date": "09/11/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Telmikind",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": "Aspirin",
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Dolo",
+       "salt": "Paracetamol",
+       "strength": "650 mg",
+       "timing": "1-1-1",
+       "per_day": 3,
+       "days": 3,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Mallesham Goud Burra",
+     "bill_date": "10/11/2026",
+     "lines": [
+      {
+       "drug": "Dolo",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      },
+      {
+       "drug": "Telmikind",
+       "salt": null,
+       "pack": 10,
+       "qty": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P22": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Usha Kiran Mandava",
+     "age": 65,
+     "sex": "F",
+     "rx_date": "13/10/2026",
+     "rx": [
+      {
+       "drug": "Lasix",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Glycomet",
+       "salt": null,
+       "strength": "500 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 30
+      },
+      {
+       "drug": "Rosuvas",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Usha Kiran Mandava",
+     "age": 65,
+     "sex": "F",
+     "admission_date": "18/11/2026",
+     "discharge_date": "22/11/2026",
+     "allergies": "None known",
+     "meds_rows": 5,
+     "meds": [
+      {
+       "drug": "Lasix",
+       "salt": "Furosemide",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Concor",
+       "salt": "Bisoprolol",
+       "strength": "5 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": null,
+       "salt": null,
+       "strength": null,
+       "timing": null,
+       "per_day": null,
+       "days": null,
+       "status": null
+      },
+      {
+       "drug": null,
+       "salt": null,
+       "strength": null,
+       "timing": null,
+       "per_day": null,
+       "days": null,
+       "status": null
+      },
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 14,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Usha Kiran Mandava",
+     "bill_date": "23/11/2026",
+     "lines": [
+      {
+       "drug": "Lasix",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Concor",
+       "salt": null,
+       "pack": 10,
+       "qty": 3
+      },
+      {
+       "drug": "Pan",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P23": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Purushotham Achari Kolluri",
+     "age": 68,
+     "sex": "M",
+     "rx_date": "18/11/2026",
+     "rx": [
+      {
+       "drug": "Stamlo",
+       "salt": null,
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "strength": "20 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": null,
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Purushotham Achari Kolluri",
+     "age": 68,
+     "sex": "M",
+     "admission_date": "01/12/2026",
+     "discharge_date": "05/12/2026",
+     "allergies": "None known",
+     "meds_rows": 4,
+     "meds": [
+      {
+       "drug": "Stamlo",
+       "salt": "Amlodipine",
+       "strength": "5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "strength": "20 mg",
+       "timing": null,
+       "per_day": null,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Ecosprin",
+       "salt": "Aspirin",
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Pan",
+       "salt": "Pantoprazole",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 10,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Purushotham Achari Kolluri",
+     "bill_date": "06/12/2026",
+     "lines": [
+      {
+       "drug": "Stamlo",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Pan",
+       "salt": null,
+       "pack": 15,
+       "qty": 1
+      },
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P24": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Indira Vasantha Pothula",
+     "age": 61,
+     "sex": "F",
+     "rx_date": "23/09/2026",
+     "rx": [
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "strength": "10 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Clopilet",
+       "salt": null,
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Met XL",
+       "salt": null,
+       "strength": "25 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Indira Vasantha Pothula",
+     "age": 61,
+     "sex": "F",
+     "admission_date": "13/10/2026",
+     "discharge_date": "17/10/2026",
+     "allergies": "None known",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Atorva",
+       "salt": "Atorvastatin",
+       "strength": "20 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Clopilet",
+       "salt": "Clopidogrel",
+       "strength": "75 mg",
+       "timing": "0-1-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Met XL",
+       "salt": "Metoprolol succinate",
+       "strength": "25 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Indira Vasantha Pothula",
+     "bill_date": "18/10/2026",
+     "lines": [
+      {
+       "drug": "Atorva",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      },
+      {
+       "drug": "Met XL",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "P25": {
+  "sp": {
+   "documents": 3
+  },
+  "fe": {
+   "items": [
+    {
+     "kind": "Old prescription",
+     "patient_name": "Ramakrishna Sastry Upadhyayula",
+     "age": 59,
+     "sex": "M",
+     "rx_date": "29/09/2026",
+     "rx": [
+      {
+       "drug": "Telma",
+       "salt": null,
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30
+      },
+      {
+       "drug": "Montair LC",
+       "salt": null,
+       "strength": "10 mg/5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30
+      }
+     ]
+    },
+    {
+     "kind": "Discharge summary",
+     "patient_name": "Ramakrishna Sastry Upadhyayula",
+     "age": 59,
+     "sex": "M",
+     "admission_date": "26/10/2026",
+     "discharge_date": "30/10/2026",
+     "allergies": "Penicillin (breathing trouble)",
+     "meds_rows": 3,
+     "meds": [
+      {
+       "drug": "Telma",
+       "salt": "Telmisartan",
+       "strength": "40 mg",
+       "timing": "1-0-0",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Montair LC",
+       "salt": "Montelukast + Levocetirizine",
+       "strength": "10 mg/5 mg",
+       "timing": "0-0-1",
+       "per_day": 1,
+       "days": 30,
+       "status": "Continue"
+      },
+      {
+       "drug": "Augmentin",
+       "salt": "Amoxicillin + Clavulanic acid",
+       "strength": "625 mg",
+       "timing": "1-0-1",
+       "per_day": 2,
+       "days": 5,
+       "status": "New"
+      }
+     ],
+     "stopped": []
+    },
+    {
+     "kind": "Pharmacy bill",
+     "patient_name": "Ramakrishna Sastry Upadhyayula",
+     "bill_date": "31/10/2026",
+     "lines": [
+      {
+       "drug": "Augmentin",
+       "salt": null,
+       "pack": 10,
+       "qty": 1
+      },
+      {
+       "drug": "Montair LC",
+       "salt": null,
+       "pack": 15,
+       "qty": 2
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,6 @@
+pytest
+Pillow
+numpy
+opencv-python-headless
+playwright
+Jinja2
