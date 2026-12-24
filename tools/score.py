@@ -225,7 +225,7 @@ def report(s):
     for m in s["measures"]:
         value = "not run" if m["value"] is None else f"{m['value']} of {m['of']}"
         if m["target"] is not None:
-            value += f" (target {m['target']} or {'more' if m['more_is_better'] else 'fewer'}{'' if m['met'] is None else ', met' if m['met'] else ', NOT met'})"
+            value += f" (target {m['target']} or {'more' if m['more_is_better'] else 'fewer'}{'' if m['met'] is None else ', met' if m['met'] else ', NOT met' if m['more_is_better'] or m['value'] > m['target'] else ', NOT met because some packs did not finish'})"
         out.append(f"{m['label']}: {value}" + (f". One plain prompt: {m['baseline']} of {m['of']}" if m["baseline"] is not None else ""))
     out.append("Not finished: " + (", ".join(f"{n['id']} ({n['why']})" for n in s["not_finished"]) or "none"))
     if s["baseline_not_finished"]:
