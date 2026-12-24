@@ -114,11 +114,12 @@ def test_unreadable_never_passes(path):
 
 def test_engine_input_shape():
     e = engine_input.to_engine(BY_ID["P23"])
-    summary = next(i for i in e["fe"]["items"] if i["kind"] == "Discharge summary")
-    assert e["sp"]["documents"] == len(e["fe"]["items"]) == 3
-    assert summary["meds_rows"] == len(summary["meds"])
-    assert [m["timing"] for m in summary["meds"]].count(None) == 1
-    assert [i["kind"] for i in engine_input.to_engine(BY_ID["T10"])["fe"]["items"]].count("Other paper") == 1
+    assert e["sp"]["documents"] == len(e["sp"]["items"]) == 3
+    assert e["e2"]["meds_rows"] == len(e["e2"]["meds"])
+    assert [m["no"] for m in e["e2"]["meds"]] == [1, 2, 3, 4]
+    assert [m["timing"] for m in e["e2"]["meds"]].count(None) == 1
+    lab = engine_input.to_engine(BY_ID["T10"])
+    assert [i["type"] for i in lab["sp"]["items"]].count("Other paper") == 1 and "e3" not in lab
 
 
 def test_generated_files_are_current():

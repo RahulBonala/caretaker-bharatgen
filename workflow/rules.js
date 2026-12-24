@@ -1,8 +1,9 @@
 // Going Home Check: the 12 checks as formulas for the Check block of the BharatGen Playground.
 // Check numbers match docs/SPEC.md. Run `node workflow/build.js` to write the workflow file.
-const P = 'fe.items[kind=Old prescription]';
-const S = 'fe.items[kind=Discharge summary]';
-const B = 'fe.items[kind=Pharmacy bill]';
+const P = 'e1'; // read from the old prescription
+const S = 'e2'; // read from the discharge summary
+const B = 'e3'; // read from the pharmacy bill
+const TYPES = 'sp.items[*].type'; // the kind of each paper the Split found
 
 // Lists cannot be joined directly, so the other list is spelled out slot by slot.
 const sl = (d, t, c, n) => Array.from({ length: n }, (_, i) => `${d}.${t}[${i}].${c}`).join(', ');
@@ -20,7 +21,7 @@ const F = (id, label, calc, op, value, severity, value2) => ({ id, label, calc, 
 const N = (id, label, from, to) => ({ id, label, field: `${from}.patient_name`, op: 'name_match', other: `${to}.patient_name`, value: '', value2: '', severity: 'fail' });
 
 const rules = [
-  F('1', 'All three papers are in the file', `howmany(has(fe.items[*].kind,"old prescription")) > 0 && howmany(has(fe.items[*].kind,"discharge summary")) > 0 && howmany(has(fe.items[*].kind,"pharmacy bill")) > 0`, 'equals', 'true', 'flag'),
+  F('1', 'All three papers are in the file', `howmany(has(${TYPES},"old prescription")) > 0 && howmany(has(${TYPES},"discharge summary")) > 0 && howmany(has(${TYPES},"pharmacy bill")) > 0`, 'equals', 'true', 'flag'),
   N('2a', 'Old prescription is this patient', P, S),
   N('2b', 'Bill is this patient', B, S),
   // Same person: age may differ by up to 2 years between an old prescription and the summary.
@@ -29,7 +30,7 @@ const rules = [
   F('3a', 'Old prescription is dated before admission', `days(${P}.rx_date, ${S}.admission_date)`, 'at_least', '0', 'flag'),
   F('3b', 'Bill is dated 0 to 3 days after discharge', `days(${S}.discharge_date, ${B}.bill_date)`, 'between', '0', 'flag', '3'),
   // meds_rows is the number of rows Patram counts in the table, so a row it skips is flagged too.
-  F('4', 'Medicine names or timings that could not be read', `count(${P}.rx[*]) - count(${P}.rx[*].drug) + max(count(${S}.meds[*]), ${S}.meds_rows) - count(${S}.meds[*].drug) + count(${S}.meds[*]) - count(${S}.meds[*].timing) + count(${B}.lines[*]) - count(${B}.lines[*].drug)`, 'at_most', '0', 'flag'),
+  F('4', 'Medicine names or timings that could not be read', `count(${P}.rx[*].no) - count(${P}.rx[*].drug) + max(count(${S}.meds[*].no), ${S}.meds_rows) - count(${S}.meds[*].drug) + count(${S}.meds[*].no) - count(${S}.meds[*].timing) + count(${B}.lines[*].no) - count(${B}.lines[*].drug)`, 'at_most', '0', 'flag'),
   F('5', 'Old medicine nobody continued or stopped', none(`${P}.rx[*].drug`, `not(${both(P, 'rx', S, 'meds', 12)} || ${both(P, 'rx', S, 'stopped', 8)})`), 'equals', 'none', 'flag'),
   F('6', 'Stopped medicine that came back', none(`${S}.stopped[*].drug`, `(${both(S, 'stopped', S, 'meds', 12)} || ${both(S, 'stopped', B, 'lines', 12)})`), 'equals', 'none', 'fail'),
   F('7', 'Same salt listed twice', chain(12, i => [`howmany(has(${sa}, ${S}.meds[${i}].salt)) > 1`, `${S}.meds[${i}].salt`]), 'equals', 'none', 'flag'),

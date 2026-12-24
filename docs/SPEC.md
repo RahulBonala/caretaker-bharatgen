@@ -24,6 +24,18 @@ One PDF per patient (a "pack"), scanned pages in any order, 3 to 5 pages.
 
 `drug` is the full brand name without strength or form ("Telma H", not "Telma"). `salt` is null when the paper does not print it. `per_day` comes from the timing: 1-0-1 is 2. `pack` is tablets in one strip, `qty` is strips sold. `meds_rows` is how many rows the new medicine table has, readable or not. Dates are DD/MM/YYYY.
 
+## How the workflow runs
+
+| Step | Block | What it does | Credits |
+| --- | --- | --- | --- |
+| 1 | Document | Takes one scanned pack, or up to 50 packs in one go | 0 |
+| 2 | Split | Patram finds which papers are in the pack: old prescription, discharge summary, pharmacy bill, other | 5 |
+| 3 | Extract, one for each paper | Patram reads the names, dates and medicine rows. A paper that is not in the pack is skipped | 5 for the fields and 5 for each table: 10, 15 and 10 |
+| 4 | Check | The 12 checks below, in code. No model is asked for an opinion | 0 |
+| 5 | Review | A pharmacist or nurse approves the list, corrects a misread line, or stops and calls the doctor | 0 |
+
+A full pack costs at most 40 credits.
+
 ## The 12 checks
 
 Two medicines are "the same" when the brand matches or the salt matches (ignore case). Outcome: any failed Stop check gives **Stop**; else any failed Review check gives **Review**; else **Pass**. A paper, name, timing, date, age or sex that could not be read gives Review, never Pass.
