@@ -1,0 +1,90 @@
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #161616; font: 13.5px/1.4 Arimo, 'Noto Sans Telugu Script'; }
+.page { position: relative; width: 827px; height: 1170px; padding: 38px 52px 0; overflow: hidden; }
+footer { position: absolute; left: 0; right: 0; bottom: 20px; height: 16px; text-align: center; font: 10.5px Arimo; color: #666; }
+h1, h2, h3, p { margin: 0; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; vertical-align: top; }
+[data-smudged] { white-space: nowrap; }
+.overlay { position: absolute; mix-blend-mode: multiply; pointer-events: none; }
+.right { text-align: right; }
+.sign { width: 230px; margin-left: auto; text-align: center; font-size: 12.5px; }
+.sign svg { display: block; margin: 0 auto -8px; }
+
+/* hospital letterheads */
+.head { margin-bottom: 14px; }
+.head small { font-size: 11.5px; }
+.head-a { display: flex; align-items: center; gap: 16px; border-bottom: 3px solid #1f5f9e; padding-bottom: 12px; color: #1f5f9e; }
+.head-a h1 { font-size: 27px; line-height: 1.15; }
+.head-a .where { margin-left: auto; text-align: right; font-size: 11.5px; color: #333; }
+.head-b { text-align: center; border-bottom: 4px double #222; padding-bottom: 10px; }
+.head-b h1 { font: 700 25px/1.2 Tinos; }
+.head-c { display: flex; justify-content: space-between; align-items: center; background: #e5f1e8; border-left: 9px solid #2c7a4b; padding: 13px 16px; }
+.head-c h1 { font: 700 24px/1.2 Tinos; color: #20603a; }
+.head-te { text-align: center; color: #7c1f2d; border: 1.5px solid #7c1f2d; padding: 9px 12px 10px; }
+.head-te h1 { font-size: 23px; line-height: 1.25; }
+.head-te .te { font: 700 25px/1.4 'Noto Sans Telugu Script', 'Noto Sans Telugu'; }
+.head-te small, .te-small { font-family: 'Noto Sans Telugu', 'Noto Sans Telugu Script'; }
+
+/* discharge summary */
+.title { text-align: center; font-size: 17px; letter-spacing: 1.5px; margin: 0 0 11px; }
+.who td { padding: 4px 8px; border: 1px solid #9a9a9a; width: 26%; }
+.who td.k { width: 22%; color: #444; background: #f4f4f4; font-size: 12.5px; }
+.allergy { border: 1.5px solid #333; padding: 6px 10px; margin: 11px 0; font-size: 14px; }
+.part { margin-top: 11px; }
+.part h3 { font-size: 13.5px; margin-bottom: 2px; }
+.meds { margin-top: 5px; font-size: 13.5px; }
+.meds th { background: #ececec; font-size: 12px; }
+.meds td, .meds th { border: 1px solid #808080; padding: 6px 7px; }
+.meds .brand { white-space: nowrap; }
+.meds .salt { font-size: 12px; color: #333; }
+.b .meds, .b .who, .b .part { font-family: Tinos; font-size: 14.5px; }
+.b .meds th { font-size: 13px; }
+.pen { font: 400 19px/1 Kalam; color: #1c2c8c; display: inline-block; transform: rotate(-3deg); white-space: nowrap; margin-left: 3px; }
+.struck { position: relative; display: inline-block; white-space: nowrap; }
+.struck svg { position: absolute; left: -4px; top: 2px; width: calc(100% + 8px); height: 15px; }
+.extra { margin-top: 12px; font-weight: 700; }
+
+/* old prescription */
+.rx-head { display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: 12px; }
+.rx-head h1 { font: 700 23px/1.2 Tinos; }
+.rx-who { display: grid; grid-template-columns: 1fr 100px 90px 170px; gap: 10px; margin: 18px 0 8px; font-size: 14px; }
+.rx-mark { font: 700 34px Tinos; margin: 16px 0 6px; }
+.rx-list td { padding: 9px 8px; font-size: 15px; border-bottom: 1px solid #cfcfcf; }
+.rx-list th { padding: 6px 8px; font-size: 12px; color: #444; border-bottom: 1.5px solid #333; }
+.hand .rx-who { gap: 14px; }
+.hand .rx-who > div { border-bottom: 1px dotted #666; white-space: nowrap; }
+.hand .ink { font: 400 21px/1.15 Kalam; color: #1b2f8f; display: inline-block; }
+.hand .rx-line { display: grid; grid-template-columns: 30px 330px 130px 1fr; margin: 0 0 21px 14px; }
+.hand .rx-line .ink { font-size: 24px; white-space: nowrap; }
+
+/* bills */
+.bill-head { text-align: center; padding-bottom: 9px; }
+.bill-head h1 { font-size: 24px; line-height: 1.25; }
+.bill-info { display: grid; grid-template-columns: 1fr 250px; row-gap: 4px; margin: 10px 0; }
+.lines td, .lines th { padding: 6px 6px; }
+.lines .num { text-align: right; white-space: nowrap; }
+.totals { width: 270px; margin: 8px 0 0 auto; }
+.totals td { padding: 3px 6px; }
+.totals td + td { text-align: right; }
+.totals .grand td { font-weight: 700; font-size: 16px; border-top: 1.5px solid #222; }
+.bill-a .bill-head { border-bottom: 2px solid #35507a; color: #35507a; }
+.bill-a .lines td, .bill-a .lines th { border: 1px solid #a9a9a9; }
+.bill-a .lines th { background: #e6ecf5; }
+.bill-b { font-family: Cousine; font-size: 12.5px; }
+.bill-b .bill-head, .bill-b .bill-info { border-bottom: 1.5px dashed #333; padding-bottom: 9px; }
+.bill-b .lines { border-bottom: 1.5px dashed #333; }
+.bill-b .lines th { border-bottom: 1.5px dashed #333; }
+.bill-c .frame { border: 1.5px solid #222; font-family: Tinos; font-size: 14.5px; }
+.bill-c .bill-head { text-align: left; display: flex; justify-content: space-between; border-bottom: 1.5px solid #222; padding: 12px 14px; }
+.bill-c .bill-info { padding: 0 14px; }
+.bill-c .lines { border-top: 1px solid #222; border-bottom: 1px solid #222; }
+.bill-c .lines th { border-bottom: 1px solid #222; }
+.bill-c .lines td + td, .bill-c .lines th + th { border-left: 1px solid #222; }
+.bill-c .totals { margin: 6px 8px 8px auto; }
+.note { margin-top: 16px; font-size: 12px; }
+
+/* lab report */
+.lab td, .lab th { padding: 8px 10px; border-bottom: 1px solid #c4c4c4; }
+.lab th { border-bottom: 1.5px solid #222; }

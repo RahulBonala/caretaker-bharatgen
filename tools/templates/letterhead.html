@@ -1,0 +1,14 @@
+{% set logo %}<svg width="50" height="50" viewBox="0 0 50 50"><circle cx="25" cy="25" r="23" fill="none" stroke="currentColor" stroke-width="3"/><path d="M25 12v26M12 25h26" stroke="currentColor" stroke-width="7"/></svg>{% endset %}
+<div class="head head-{{ letterhead }}">
+{% if letterhead == "a" %}
+{{ logo }}<div><h1>{{ hospital.name }}</h1><small>{{ hospital.tag }}</small></div>
+<div class="where">{{ hospital.place }}<br>Phone 00000 00000<br>Licence SAMPLE-0001</div>
+{% elif letterhead == "b" %}
+<h1>{{ hospital.name }}</h1><small>{{ hospital.tag }}<br>{{ hospital.place }}. Phone 00000 00000. Licence SAMPLE-0001</small>
+{% elif letterhead == "c" %}
+<div><h1>{{ hospital.name }}</h1><small>{{ hospital.tag }}</small></div><div class="right"><small>{{ hospital.place }}<br>Phone 00000 00000<br>Licence SAMPLE-0001</small></div>
+{% else %}
+<div class="te" lang="te">{{ hospital.name_te }}</div><h1>{{ hospital.name }}</h1>
+<small><span lang="te">{{ hospital.place_te }}</span><br>{{ hospital.place }}. Phone 00000 00000. Licence SAMPLE-0001</small>
+{% endif %}
+</div>

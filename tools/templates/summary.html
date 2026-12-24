@@ -1,0 +1,63 @@
+{% extends "page.html" %}
+{% set s = case.papers.summary %}
+{% set te = letterhead == "te" %}
+{% macro both(en, telugu) %}{{ en }}{% if te %} <span class="te-small" lang="te">/ {{ telugu }}</span>{% endif %}{% endmacro %}
+{% block kind %}{{ letterhead }}{% endblock %}
+{% block body %}
+{% if page == 1 %}
+{% include "letterhead.html" %}
+<h2 class="title">DISCHARGE SUMMARY{% if te %} <span class="te-small" lang="te">/ డిశ్చార్జ్ సమ్మరీ</span>{% endif %}</h2>
+<table class="who">
+<tr><td class="k">{{ both("Patient name", "రోగి పేరు") }}</td><td><b>{{ f("summary.patient_name", s.patient_name) }}</b></td><td class="k">IP number</td><td>SAMPLE-{{ number }}</td></tr>
+<tr><td class="k">{{ both("Age / Sex", "వయస్సు") }}</td><td>{{ f("summary.age", s.age) }} years / {{ f("summary.sex", s.sex) }}</td><td class="k">Doctor</td><td>{{ extra.hospital_doctor }}</td></tr>
+<tr><td class="k">Admission date</td><td>{{ f("summary.admission_date", s.admission_date) }}</td><td class="k">Discharge date</td><td>{{ f("summary.discharge_date", s.discharge_date) }}</td></tr>
+</table>
+<div class="allergy"><b>Allergies:</b> {{ f("summary.allergies", s.allergies) }}</div>
+<div class="part"><h3>Diagnosis</h3>{{ extra.diagnosis }}</div>
+<div class="part"><h3>Stay in hospital</h3>{{ extra.course }}</div>
+{% if pages == 2 %}
+<div class="part"><h3>On examination at admission</h3>Awake and answering questions. Pulse, blood pressure, temperature and oxygen level were noted on the ward chart every six hours. Heart sounds normal. Abdomen soft.</div>
+<div class="part"><h3>Tests done</h3>Complete blood count, blood sugar, kidney function, urine test, ECG and chest X-ray. Reports were given to the family in a separate folder.</div>
+<div class="part"><h3>Condition at discharge</h3>Stable, walking without help, taking food by mouth.</div>
+<div class="part"><h3>Diet and activity</h3>Home food with less salt and less oil. Two to three litres of water a day unless the doctor says otherwise. Short walks morning and evening. No heavy lifting for two weeks.</div>
+{% else %}
+<div class="part"><h3>Condition at discharge</h3>Stable, walking without help, taking food by mouth.</div>
+{% endif %}
+{% else %}
+<table class="who" style="margin-bottom:14px"><tr><td class="k">Discharge summary</td><td>{{ hospital.name }}</td><td class="k">Patient name</td><td><b>{{ f("summary.patient_name", s.patient_name) }}</b></td></tr></table>
+{% endif %}
+
+<div class="part" style="position:relative"><h3>{{ both("Medicines to take at home", "ఇంటి వద్ద వాడవలసిన మందులు") }}{% if page == 2 %} (continued){% endif %}</h3>
+<table class="meds">
+<tr><th style="width:34px">No.</th><th>Medicine</th>{% if letterhead == "c" %}<th style="width:158px">Generic name</th>{% endif %}<th style="width:{{ 100 if letterhead == "c" else 112 }}px">Strength</th><th style="width:62px">Timing</th><th style="width:88px">Food</th><th style="width:66px">Days</th><th style="width:{{ 92 if letterhead == "c" else 118 }}px">Remarks</th></tr>
+{% for i, m in meds %}
+{% set r = "summary.meds[%d]" % i %}
+{% set pen = fx.get(("pen_correction", "summary")) %}
+<tr data-row="{{ r }}"><td>{{ i + 1 }}</td>
+<td data-cell="{{ r }}.medicine"><span class="brand">{{ in_row(r, form(m.drug)) }} <b>{{ f(r ~ ".drug", m.drug) }}</b></span>{% if letterhead == "b" %} ({{ f(r ~ ".salt", m.salt) }}){% elif letterhead != "c" %}<div class="salt">{{ f(r ~ ".salt", m.salt) }}</div>{% endif %}</td>
+{% if letterhead == "c" %}<td>{{ f(r ~ ".salt", m.salt) }}</td>{% endif %}
+<td>{% if pen and pen.row == i %}<span class="struck"><span data-struck>{{ pen.old }}</span><svg viewBox="0 0 60 15" preserveAspectRatio="none"><path d="M1 9 Q18 4 30 8 T59 5 M3 12 Q30 7 57 9" fill="none" stroke="#1c2c8c" stroke-width="1.7"/></svg></span> <span class="pen">{{ f(r ~ "." ~ pen.field, m[pen.field]) }}</span>{% else %}{{ f(r ~ ".strength", m.strength) or "-" }}{% endif %}</td>
+<td data-cell="{{ r }}.timing">{{ f(r ~ ".timing", m.timing) }}</td><td>{{ in_row(r, food(m.drug)) }}</td><td>{{ f(r ~ ".days", m.days) }} {{ in_row(r, "days") }}</td><td data-cell="{{ r }}.status">{{ f(r ~ ".status", m.status) }}</td></tr>
+{% endfor %}
+</table>
+{% if ("signature", "summary") in fx and page == pages %}<div class="overlay" style="right:120px;bottom:-22px">{{ sign("over", width=290, height=92) }}</div>{% endif %}
+{% if ("stamp", "summary") in fx and page == pages %}<div class="overlay" style="left:120px;top:{{ 40 if pages == 2 else 72 }}px;opacity:.62">{{ stamp(hospital.name, "SEAL") }}</div>{% endif %}
+</div>
+{% if page < pages %}<p style="margin-top:10px">Medicines continue on page 2.</p>{% endif %}
+
+{% if page == pages %}
+<div class="part"><h3>Medicines stopped</h3>
+{% if s.stopped %}
+<table class="meds"><tr><th style="width:34px">No.</th><th>Medicine</th><th style="width:300px">Reason</th></tr>
+{% for m in s.stopped %}
+{% set r = "summary.stopped[%d]" % loop.index0 %}
+<tr data-row="{{ r }}"><td>{{ loop.index }}</td><td>{{ form(m.drug) }} <b>{{ f(r ~ ".drug", m.drug) }}</b> ({{ f(r ~ ".salt", m.salt) }})</td><td>{{ extra.stop_reasons[loop.index0] }}</td></tr>
+{% endfor %}</table>
+{% else %}None{% endif %}
+</div>
+<div class="part"><h3>Advice</h3>{{ extra.advice }} Come back at once for high fever, chest pain, breathlessness or bleeding.</div>
+{% if ("extra_line", "summary") in fx %}<p class="extra">{{ fx[("extra_line", "summary")].text }}</p>{% endif %}
+<div class="sign" style="margin-top:26px">{{ sign("hospital") }}{{ extra.hospital_doctor }}<br>Reg. No. SAMPLE-0002</div>
+{% endif %}
+<div class="overlay" style="right:52px;bottom:44px;font-size:12px">Page {{ page }} of {{ pages }}</div>
+{% endblock %}

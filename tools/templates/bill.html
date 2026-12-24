@@ -1,0 +1,21 @@
+{% extends "page.html" %}
+{% set p = case.papers.bill %}
+{% set style = extra.bill_layout %}
+{% block kind %}bill-{{ style }}{% endblock %}
+{% block body %}
+<div class="frame">
+<div class="bill-head"><div><h1>{{ extra.pharmacy }}</h1>31 Sample Road, Hyderabad 500000. Phone 00000 00000</div>
+<div>Drug licence SAMPLE-0004<br>GSTIN SAMPLE-0005</div></div>
+<div class="bill-info"><div>Patient: <b>{{ f("bill.patient_name", p.patient_name) }}</b></div><div>Bill No. {{ "PH" ~ number }}</div>
+<div>Doctor: {{ extra.hospital_doctor }}</div><div>Date: {{ f("bill.bill_date", p.bill_date) }}</div></div>
+<table class="lines"><tr><th style="width:30px">No.</th><th>Medicine</th><th style="width:52px">Pack</th><th style="width:74px">Batch</th><th style="width:56px">Expiry</th><th class="num" style="width:62px">Qty<br>(strips)</th><th class="num" style="width:78px">MRP<br>per strip</th><th class="num" style="width:82px">Amount<br>(Rs.)</th></tr>
+{% for l in bill.rows %}
+{% set r = "bill.lines[%d]" % loop.index0 %}
+<tr data-row="{{ r }}"><td>{{ loop.index }}</td><td><span data-f="{{ r }}.drug">{{ l.drug }}</span> {{ l.strength }} {{ form(l.drug)[:3] }}{% if l.salt %} ({{ f(r ~ ".salt", l.salt) }}){% endif %}</td>
+<td>{% if style != "b" %}1x{{ f(r ~ ".pack", l.pack) }}{% else %}{{ f(r ~ ".pack", l.pack) }}'s{% endif %}</td><td>{{ l.batch }}</td><td>{{ l.expiry }}</td><td class="num">{{ f(r ~ ".qty", l.qty) }}</td><td class="num">{{ l.mrp }}</td><td class="num">{{ l.amount }}</td></tr>
+{% endfor %}</table>
+<table class="totals"><tr><td>Value before tax</td><td>{{ bill.taxable }}</td></tr><tr><td>CGST 2.5%</td><td>{{ bill.cgst }}</td></tr><tr><td>SGST 2.5%</td><td>{{ bill.sgst }}</td></tr><tr class="grand"><td>Total Rs.</td><td>{{ bill.total }}</td></tr></table>
+</div>
+<div class="note">MRP includes GST. Medicines can be returned within 7 days with this bill.</div>
+<div class="sign" style="margin-top:34px">{{ sign("chemist", width=120, height=44) }}Pharmacist</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "page.html" %}
+{% set p = case.papers.old_rx %}
+{% set hand = case.style.old_rx == "handwritten" %}
+{% macro ink(key, html) %}{% if hand %}<span class="ink" style="{{ jitter(key) }}">{{ html }}</span>{% else %}{{ html }}{% endif %}{% endmacro %}
+{% block kind %}{{ "hand" if hand else "printed" }}{% endblock %}
+{% block body %}
+<div class="rx-head"><div><h1>{{ extra.clinic }}</h1>9 Sample Lane, Hyderabad 500000<br>Phone 00000 00000</div>
+<div class="right"><b>{{ extra.clinic_doctor }}</b><br>General physician<br>Reg. No. SAMPLE-0003</div></div>
+<div class="rx-who"><div>Name: {{ ink("name", f("old_rx.patient_name", p.patient_name)) }}</div><div>Age: {{ ink("age", f("old_rx.age", p.age)) }}</div><div>Sex: {{ ink("sex", f("old_rx.sex", p.sex)) }}</div><div>Date: {{ ink("date", f("old_rx.rx_date", p.rx_date)) }}</div></div>
+<div class="rx-mark">Rx</div>
+{% if hand %}
+{% for m in p.rx %}
+{% set r = "old_rx.rx[%d]" % loop.index0 %}
+<div class="rx-line" data-row="{{ r }}"><div>{{ ink(r ~ "n", loop.index ~ ".") }}</div>
+<div><span class="ink" style="{{ jitter(r ~ "d") }}">{{ form(m.drug) }} {{ f(r ~ ".drug", m.drug) }} {{ f(r ~ ".strength", m.strength) }}</span></div>
+<div>{{ ink(r ~ "t", f(r ~ ".timing", m.timing)) }}</div><div><span class="ink" style="{{ jitter(r ~ "x") }}">x {{ f(r ~ ".days", m.days) }} days</span></div></div>
+{% endfor %}
+<div class="rx-line" style="margin-top:36px;display:block">{{ ink("review", "Review after 1 month") }}</div>
+{% else %}
+<table class="rx-list"><tr><th style="width:36px">No.</th><th>Medicine</th><th style="width:100px">Timing</th><th style="width:120px">Food</th><th style="width:100px">Days</th></tr>
+{% for m in p.rx %}
+{% set r = "old_rx.rx[%d]" % loop.index0 %}
+<tr data-row="{{ r }}"><td>{{ loop.index }}</td><td>{{ form(m.drug) }} <b>{{ f(r ~ ".drug", m.drug) }}</b> {{ f(r ~ ".strength", m.strength) }}</td><td>{{ f(r ~ ".timing", m.timing) }}</td><td>{{ food(m.drug) }}</td><td>{{ f(r ~ ".days", m.days) }} days</td></tr>
+{% endfor %}</table>
+<p style="margin-top:22px">Walk for 30 minutes a day. Review after 1 month.</p>
+{% endif %}
+<div class="sign" style="margin-top:80px">{{ sign("clinic", width=170, height=64) }}{{ extra.clinic_doctor }}</div>
+{% endblock %}
