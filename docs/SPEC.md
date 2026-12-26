@@ -1,4 +1,4 @@
-# Going Home Check: spec
+# Caretaker BharatGen: spec
 
 One line: before a patient leaves hospital, Patram 1.5 reads their old prescription, discharge summary and pharmacy bill, 12 plain rules compare them, and a pharmacist decides on anything flagged.
 

@@ -1,4 +1,4 @@
-/* The 12 checks of Going Home Check in plain JavaScript, for the demo page.
+/* The 12 checks of Caretaker BharatGen in plain JavaScript, for the demo page.
    In the Playground the same checks run as formulas (workflow/rules.js).
    tests/test_demo.py proves that both flag the same rules on all 40 final packs. */
 (function (root, make) {

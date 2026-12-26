@@ -47,6 +47,42 @@ def test_every_one_tap_mistake_is_caught_on_every_clean_pack(answers):
     assert len(answers["mistakes"]) == 15 * 6 and all(all(m[2:]) for m in answers["mistakes"])
 
 
+PAPERS = {
+    "Old prescription": ({"Name": "Asha Rao", "Age": "60", "Sex": "F", "Date": "01/12/2026"}, [("Telma", "40 mg", "1-0-0", "30")]),
+    "Discharge summary": ({"Name": "Asha Rao", "Age": "60", "Sex": "F", "Admitted": "10/12/2026", "Discharged": "14/12/2026", "Allergies": "None known"}, [("Telma", "Telmisartan", "40 mg", "1-0-0", "30", "Continue"), ("Pan", "Pantoprazole", "40 mg", "1-0-0", "10", "New")]),
+    "Pharmacy bill": ({"Name": "Asha Rao", "Date": "14/12/2026"}, [("Telma", "40 mg", "2", "15"), ("Pan", "40 mg", "1", "10")]),
+}
+
+
+def own_papers(page):
+    """Someone adds a photo and a PDF, types what they say, and gets a live decision. Nothing is sent."""
+    sent = []
+    page.on("request", lambda r: sent.append(r.url) if not r.url.startswith(("blob:", "file:", "data:")) else None)
+    page.set_input_files("#own", [docs.DOCS / "img/s2-summary.jpg", docs.ROOT / "packs/sample/S2.pdf"])
+    assert page.input_value("#pack") == "own" and page.inner_text("#outcome") == "Ready" and page.is_visible("#own-help") and not page.is_visible("#mist")
+    page.wait_for_function("document.querySelector('#sheet img').naturalWidth > 0")
+    page.click("text=Paper 2")
+    assert page.is_visible("#pdf") and page.get_attribute("#sheet", "href").startswith("blob:")
+    for title, (top, rows) in PAPERS.items():
+        for label, value in top.items():
+            page.fill(f'[aria-label="{title}, {label}"]', value)
+        for i, row in enumerate(rows, 1):
+            if i > 1:
+                page.click(f'[aria-label="Add a medicine to the {title.lower()}"]')
+            for box, value in zip(page.query_selector_all(f'[aria-label^="{title}, medicine {i}, "]'), row, strict=True):
+                box.fill(value)
+        assert page.inner_text("#outcome") == ("Pass" if title == "Pharmacy bill" else "Review" if title == "Discharge summary" else page.inner_text("#outcome"))
+    page.fill('[aria-label="Discharge summary, Allergies"]', "Penicillin")
+    page.fill('[aria-label="Discharge summary, medicine 2, Salt"]', "Amoxicillin")
+    assert page.inner_text("#outcome") == "Stop" and "clashes" in page.inner_text("#why")
+    page.click("#undo")
+    assert page.inner_text("#outcome") == "Ready"
+    page.set_input_files("#own", [docs.ROOT / "README.md"])
+    assert "photos or PDF" in page.inner_text("#own-note")
+    page.select_option("#pack", "P10")
+    assert page.inner_text("#outcome") == "Stop" and page.inner_text("#read-h") == "What Patram read" and page.is_visible("#mist") and not sent
+
+
 def test_the_page_itself():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
@@ -72,5 +108,6 @@ def test_the_page_itself():
             page.fill('[aria-label="Discharge summary, medicine 1, Salt"]', "Aspirin")
             assert page.inner_text("#outcome") == "Stop"
             page.wait_for_function("document.querySelector('#sheet img').naturalWidth > 0")
-            assert errors == []
+            own_papers(page)
+            assert page.evaluate("document.documentElement.scrollWidth") <= width and errors == []
         browser.close()

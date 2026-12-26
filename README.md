@@ -1,10 +1,10 @@
-# Going Home Check
+# Caretaker BharatGen
 
 Before a patient leaves hospital, this workflow compares three papers and flags medicine mistakes: the old prescription, the discharge summary and the pharmacy bill.
 
 **Patram reads. Plain rules compare. A pharmacist has the last word.**
 
-It runs in the BharatGen Playground workflow builder. It is our entry for the Patram Innovision Hackathon, Track 1.
+It runs in the BharatGen Playground workflow builder. Inside the Playground the workflow is called "Going Home Check". That was its name when we locked it before the test, so we did not change it. It is our entry for the Patram Innovision Hackathon, Track 1.
 
 Every patient, doctor, hospital, pharmacy and paper here is made up.
 
@@ -17,7 +17,7 @@ The pages are from sample S3. The patient is allergic to penicillin. Page 2 pres
 
 ## Test it in the browser
 
-Open `docs/index.html`. Pick any of the 40 final packs, see its papers and what Patram read, change any value, and the 12 checks run again. It needs no account and no keys.
+Open `docs/index.html`. Pick any of the 40 final packs, see its papers and what Patram read, change any value, and the 12 checks run again. It needs no account and no keys. You can also add photos or a PDF of your own papers, type what they say, and get a decision. The page cannot run Patram itself, because BharatGen has only a waiting list for its API.
 
 The page runs a JavaScript copy of the 12 checks (`docs/checks.js`). `tests/test_demo.py` compares it with the Playground run: the same rules are flagged on all 40 packs.
 
@@ -33,6 +33,7 @@ To score a batch of the 40 final packs, save its download as `results/raw/final-
 
 ```bash
 pip install -r requirements.txt
+npm install pptxgenjs
 python tools/build_docs.py
 ```
 
@@ -52,7 +53,7 @@ The 12 checks are in `docs/SPEC.md`. They are plain rules in code. No model is a
 The run we count is from 24 December 2026, 6:44 PM IST. A first attempt, 8 minutes earlier, hit the Playground's limit on calls a minute. We changed four things and locked again. The packs and the expected outcomes stayed the same. `results/README.md` lists every run we made with the final packs, and why it counts or not.
 
 
-| Measure | Target | Going Home Check |
+| Measure | Target | Caretaker BharatGen |
 | --- | --- | --- |
 | Packs with a planted mistake that end in the expected outcome | 23 or more of 25 | 25 of 25 (met) |
 | Packs with a planted mistake that are flagged by the right check | 22 or more of 25 | 24 of 25 (met) |

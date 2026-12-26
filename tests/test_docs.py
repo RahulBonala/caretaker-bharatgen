@@ -2,6 +2,7 @@
 import json
 import re
 import subprocess
+import zipfile
 
 import pytest
 
@@ -51,14 +52,21 @@ def test_filled_pages_have_nothing_left(filled):
     assert docs.FILL not in html
     assert v["m"]["outcome"]["result"] == "21 of 25" and "21 of 25" in html and "Missed" in html
     assert (v["m"]["clean_flagged"]["result"], v["m"]["clean_flagged"]["met"]) == ("0 of 15", "Incomplete")   # C4 did not finish
-    for name in ("write-up", "deck"):
-        text = subprocess.run(["pdftotext", folder / f"{name}.pdf", "-"], capture_output=True, text=True, check=True).stdout
-        assert docs.FILL not in text and "21 of 25" in text
+    text = subprocess.run(["pdftotext", folder / f"{docs.NAME}_write_up.pdf", "-"], capture_output=True, text=True, check=True).stdout
+    assert docs.FILL not in text and "21 of 25" in text
+
+
+def test_slides_show_the_counted_run():
+    with zipfile.ZipFile(docs.SUB / f"{docs.NAME}_presentation.pptx") as z:
+        text = "".join(re.findall(r"<a:t>([^<]*)</a:t>", z.read("ppt/slides/slide9.xml").decode()))
+    m = json.loads(docs.SUMMARY.read_text())["results"]["measures"]
+    for key in ("outcome", "named_check", "stop_passed", "clean_flagged"):
+        assert f"{m[key]['value']} of {docs.GROUP[key]}" in text, key
 
 
 def test_page_limits(filled):
     for folder in (docs.SUB, filled[1]):
-        assert pages(folder / "write-up.pdf") <= 2 and pages(folder / "deck.pdf") <= 9
+        assert pages(folder / f"{docs.NAME}_write_up.pdf") <= 2
 
 
 def test_pages_match_the_summary():

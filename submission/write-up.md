@@ -1,4 +1,4 @@
-# Going Home Check
+# Caretaker BharatGen
 
 **Patram reads three papers, plain rules compare them, and a pharmacist has the last word.** Patram Innovision Hackathon, Track 1. Every patient and paper is made up.
 
@@ -27,7 +27,7 @@ A first attempt that day hit the Playground's limit of 100 calls a minute, which
 A repeat run the same evening was cut off after 15 packs by the Playground's limit of 1,000 calls in 24 hours. Those 15 packs ended the same way.
 ## Results
 
-| Measure | Target | Going Home Check |
+| Measure | Target | Caretaker BharatGen |
 | --- | --- | --- |
 | Packs with a planted mistake that end in the expected outcome | 23 or more of 25 | 25 of 25 (met) |
 | Packs with a planted mistake that are flagged by the right check | 22 or more of 25 | 24 of 25 (met) |

@@ -26,6 +26,7 @@ import score
 ROOT = Path(__file__).resolve().parent.parent
 RAW, SUMMARY, DOCS, SUB = ROOT / "results/raw", ROOT / "results/summary.json", ROOT / "docs", ROOT / "submission"
 FILL = "TO FILL"
+NAME = "caretaker_bharatgen"
 RED, AMBER = "#b91c1c", "#b45309"
 PAPER_NAMES = {"old_rx": "Old prescription", "summary": "Discharge summary", "bill": "Pharmacy bill"}
 GROUP = {"outcome": 25, "named_check": 25, "stop_passed": 7, "clean_flagged": 15, "repeat": 40}
@@ -214,8 +215,27 @@ def write_pdfs(v, folder):
     body = markdown.markdown(render("write-up.md", **v), extensions=["tables"]).replace(FILL, '<span class="fill">TO FILL</span>')
     with sync_playwright() as p:
         page = p.chromium.launch().new_page()
-        print_pdf(page, render("write-up.html", body=Markup(body)), folder / "write-up.pdf", format="A4", margin={"top": "13mm", "bottom": "12mm", "left": "16mm", "right": "16mm"})
-        print_pdf(page, render("deck.html", **v), folder / "deck.pdf", width="1280px", height="720px")
+        print_pdf(page, render("write-up.html", body=Markup(body)), folder / f"{NAME}_write_up.pdf", format="A4", margin={"top": "13mm", "bottom": "12mm", "left": "16mm", "right": "16mm"})
+
+
+THEME = {"dk1": "1A1A1A", "lt1": "FFFFFF", "dk2": "14532D", "lt2": "EDF5EF", "accent1": "14532D", "accent2": "B45309", "accent3": "B91C1C",
+         "accent4": "15803D", "accent5": "A7D3B4", "accent6": "595959", "hlink": "14532D", "folHlink": "14532D"}
+
+
+def write_deck():
+    """The slides as PowerPoint, with our colours in the theme, and the same slides as PDF."""
+    out = SUB / f"{NAME}_presentation.pptx"
+    with tempfile.TemporaryDirectory() as tmp:
+        raw = Path(tmp) / "raw.pptx"
+        subprocess.run(["node", ROOT / "tools/make_deck.js", raw], check=True, stdout=subprocess.DEVNULL)
+        colours = '<a:clrScheme name="Caretaker BharatGen">' + "".join(f'<a:{k}><a:srgbClr val="{v}"/></a:{k}>' for k, v in THEME.items()) + "</a:clrScheme>"
+        with zipfile.ZipFile(raw) as old, zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as new:
+            for item in (i for i in old.infolist() if not i.is_dir()):
+                data = old.read(item)
+                if re.fullmatch(r"ppt/theme/theme\d+[.]xml", item.filename):
+                    data = re.sub(r"<a:clrScheme.*?</a:clrScheme>", colours, data.decode(), flags=re.S).encode()
+                new.writestr(item, data)
+    subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", SUB, out], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def main():
@@ -229,6 +249,7 @@ def main():
     for path, text in pages.items():
         path.write_text(text)
     write_pdfs(v, SUB)
+    write_deck()
     left = [str(path.relative_to(ROOT)) for path, text in pages.items() if FILL in text]
     print("Built. " + ("Still TO FILL in: " + ", ".join(left) if left else "Nothing is left to fill."))
 
