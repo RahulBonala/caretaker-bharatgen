@@ -55,7 +55,7 @@ The run we count is from 24 December 2026, 6:44 PM IST. A first attempt, 8 minut
 
 {% include "_results.md" %}
 
-"One plain prompt" gives Patram the same pack and asks: is this medicine list safe to go home with: pass, review or stop.
+{% if plain %}"One plain prompt" gives Patram the same pack and asks: is this medicine list safe to go home with: pass, review or stop.{% endif %}{% if not repeated %}A repeat run the same evening was cut off after 15 packs by the Playground's limit of 1,000 calls in 24 hours. Those 15 packs ended the same way.{% endif %}
 
 | Paper | Printed values read correctly |
 | --- | --- |

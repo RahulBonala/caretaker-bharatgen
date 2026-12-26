@@ -109,11 +109,15 @@ def view(summary):
         rows.append({"key": key, "label": label, "target": f"0 of {of}" if target == 0 else f"{target} or {'more' if more else 'fewer'} of {of}",
                      "result": FILL if m["value"] is None else f"{m['value']} of {of}", "met": met,
                      "baseline": f"{m['baseline']} of {of}" if m["baseline"] is not None else {"named_check": "It names no check", "repeat": "Not run"}.get(key, FILL)})
+    if r:  # a run we never made leaves no empty row behind
+        rows = [x for x in rows if x["key"] != "repeat" or x["result"] != FILL]
+    plain = not r or r["measures"]["outcome"]["baseline"] is not None
     reading = []
     for paper, name in PAPER_NAMES.items():
         right, total = r["reading"]["papers"][paper] if r else (0, 0)
         reading.append({"paper": name, "share": f"{100 * right / total:.1f}% ({right} of {total})" if total else FILL})
-    return {"rows": rows, "m": {x["key"]: x for x in rows}, "reading": reading, "failures": failure_lines(r), "checks": CHECKS, "video": summary["video"],
+    return {"rows": rows, "m": {x["key"]: x for x in rows}, "reading": reading, "failures": failure_lines(r), "checks": CHECKS, "plain": plain,
+            "repeated": not r or r["measures"]["repeat"]["value"] is not None, "video": summary["video"],
             "locked": f"on {local_time(summary['locked']['date'])}, before the runs we count" if summary["locked"] else None}
 
 

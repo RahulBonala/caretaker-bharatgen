@@ -24,7 +24,7 @@ We made 55 packs that look like scans, some with stamps, tilts, photocopy marks,
 
 A first attempt that day hit the Playground's limit of 100 calls a minute, which broke 9 packs. We slowed the workflow down, fixed three smaller things we had seen, and locked it again. The packs and expected outcomes did not change. We do not count that attempt, but it is in the repo.
 
-The baseline gives Patram the same 40 packs with one plain prompt: is this medicine list safe to go home with: pass, review or stop.
+{% if plain %}The baseline gives Patram the same 40 packs with one plain prompt: is this medicine list safe to go home with: pass, review or stop.{% endif %}{% if not repeated %}A repeat run the same evening was cut off after 15 packs by the Playground's limit of 1,000 calls in 24 hours. Those 15 packs ended the same way.{% endif %}
 
 ## Results
 

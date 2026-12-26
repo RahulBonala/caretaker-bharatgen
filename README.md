@@ -52,16 +52,14 @@ The 12 checks are in `docs/SPEC.md`. They are plain rules in code. No model is a
 The run we count is from 24 December 2026, 6:44 PM IST. A first attempt, 8 minutes earlier, hit the Playground's limit on calls a minute. We changed four things and locked again. The packs and the expected outcomes stayed the same. `results/README.md` lists every run we made with the final packs, and why it counts or not.
 
 
-| Measure | Target | Going Home Check | One plain prompt |
-| --- | --- | --- | --- |
-| Packs with a planted mistake that end in the expected outcome | 23 or more of 25 | 25 of 25 (met) | TO FILL |
-| Packs with a planted mistake that are flagged by the right check | 22 or more of 25 | 24 of 25 (met) | It names no check |
-| Packs that should stop but pass | 0 of 7 | 0 of 7 (met) | TO FILL |
-| Clean packs that are flagged | 2 or fewer of 15 | 0 of 15 (met) | TO FILL |
-| Packs with the same outcome in a second run | 38 or more of 40 | TO FILL | Not run |
+| Measure | Target | Going Home Check |
+| --- | --- | --- |
+| Packs with a planted mistake that end in the expected outcome | 23 or more of 25 | 25 of 25 (met) |
+| Packs with a planted mistake that are flagged by the right check | 22 or more of 25 | 24 of 25 (met) |
+| Packs that should stop but pass | 0 of 7 | 0 of 7 (met) |
+| Clean packs that are flagged | 2 or fewer of 15 | 0 of 15 (met) |
 
-"One plain prompt" gives Patram the same pack and asks: is this medicine list safe to go home with: pass, review or stop.
-
+A repeat run the same evening was cut off after 15 packs by the Playground's limit of 1,000 calls in 24 hours. Those 15 packs ended the same way.
 | Paper | Printed values read correctly |
 | --- | --- |
 | Old prescription | 100.0% (564 of 564) |

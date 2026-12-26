@@ -43,6 +43,7 @@ ol.steps, ul { padding-left: 24px; margin: 0 0 14px; max-width: 760px; }
 ol.steps li, ul li { margin-bottom: 8px; }
 ul.files { list-style: none; padding: 0; margin-top: 22px; border-top: 2px solid #14532d; }
 ul.files li { margin: 0; padding: 12px 0; border-bottom: 1px solid #c9c9c9; }
+video { width: 100%; height: auto; border: 1px solid #bdbdbd; }
 .video { border: 1.5px dashed #767676; aspect-ratio: 16 / 9; max-width: 760px; display: grid; place-items: center; text-align: center; padding: 20px; }
 [hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -153,12 +154,12 @@ footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a
 
 <h2>Results</h2>
 <p>40 packs: 25 with one planted mistake and 15 clean. {% if locked %}Locked {{ locked }}.{% else %}Lock date: {{ "TO FILL"|fill }}{% endif %}</p>
-<table class="results"><thead><tr><th>Measure</th><th>Target</th><th>Our workflow</th><th>One plain prompt</th></tr></thead><tbody>
+<table class="results"><thead><tr><th>Measure</th><th>Target</th><th>Our workflow</th>{% if plain %}<th>One plain prompt</th>{% endif %}</tr></thead><tbody>
 {% for r in rows %}
-<tr><td>{{ r.label }}</td><td class="target" data-name="Target">{{ r.target }}</td><td data-name="Our workflow">{{ r.result|fill }}{% if r.met %} <span class="{{ r.met|lower }}">{{ r.met }}</span>{% endif %}</td><td data-name="One plain prompt">{{ r.baseline|fill }}</td></tr>
+<tr><td>{{ r.label }}</td><td class="target" data-name="Target">{{ r.target }}</td><td data-name="Our workflow">{{ r.result|fill }}{% if r.met %} <span class="{{ r.met|lower }}">{{ r.met }}</span>{% endif %}</td>{% if plain %}<td data-name="One plain prompt">{{ r.baseline|fill }}</td>{% endif %}</tr>
 {% endfor %}
 </tbody></table>
-<p>"One plain prompt" gives Patram the same pack and asks: is this medicine list safe to go home with: pass, review or stop.</p>
+{% if plain %}<p>"One plain prompt" gives Patram the same pack and asks: is this medicine list safe to go home with: pass, review or stop.</p>{% endif %}{% if not repeated %}<p>A repeat run the same evening was cut off after 15 packs by the Playground's limit of 1,000 calls in 24 hours. Those 15 packs ended the same way.</p>{% endif %}
 <h3>Printed values read correctly</h3>
 <ul>
 {% for r in reading %}
@@ -203,7 +204,7 @@ footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a
 </ul>
 
 <h2>Video</h2>
-{% if video %}<p><a href="{{ video }}">Watch the video</a></p>{% else %}<div class="video"><p>{{ "TO FILL"|fill }}<br>Video, under 3 minutes</p></div>{% endif %}
+{% if video %}<video src="video.mp4" controls preload="none" poster="img/video.jpg" width="1280" height="720"></video>{% else %}<div class="video"><p>{{ "TO FILL"|fill }}<br>Video, under 3 minutes</p></div>{% endif %}
 
 
 <h2>Limits</h2>

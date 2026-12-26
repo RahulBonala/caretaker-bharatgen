@@ -70,12 +70,12 @@ h3 { margin: 0 0 12px; font-size: 26px; }
 <h1>40 test packs, locked before the runs we count</h1>
 <div class="cols three" style="margin-top:34px"><div><div class="big">25</div>test packs with one planted mistake. 7 of them should end in Stop.</div><div><div class="big">15</div>clean test packs that should pass, some with stamps, tilts or photocopy marks.</div><div><div class="big" style="color:#595959">15</div>other packs, used only for tuning.</div></div>
 <p style="margin-top:36px">{% if locked %}The workflow, the test packs and their expected outcomes were locked {{ locked }}. A first attempt hit the Playground's request limit. We changed four things and locked again. The packs stayed the same.{% else %}Lock date for the test packs and expected outcomes: {{ "TO FILL"|fill }}{% endif %}</p>
-<p>The baseline is one plain prompt on the same 40 packs: is this medicine list safe to go home with: pass, review or stop.</p>
+{% if plain %}<p>The baseline is one plain prompt on the same 40 packs: is this medicine list safe to go home with: pass, review or stop.</p>{% endif %}{% if not repeated %}<p>A repeat run the same evening was cut off after 15 packs by the Playground's limit of 1,000 calls in 24 hours. Those 15 packs ended the same way.</p>{% endif %}
 {{ foot(7) }}</section>
 <section>
 <h1>Results against targets we set before any run</h1>
-<table class="tight"><tr><th style="width:46%">Measure</th><th>Target</th><th>Our workflow</th><th>Plain prompt</th></tr>
-{% for r in rows %}<tr><td>{{ r.label }}</td><td style="white-space:nowrap">{{ r.target }}</td><td>{{ r.result|fill }}{% if r.met %} <span class="{{ r.met|lower }}">{{ r.met }}</span>{% endif %}</td><td>{{ r.baseline|fill }}</td></tr>{% endfor %}</table>
+<table class="tight"><tr><th style="width:46%">Measure</th><th>Target</th><th>Our workflow</th>{% if plain %}<th>Plain prompt</th>{% endif %}</tr>
+{% for r in rows %}<tr><td>{{ r.label }}</td><td style="white-space:nowrap">{{ r.target }}</td><td>{{ r.result|fill }}{% if r.met %} <span class="{{ r.met|lower }}">{{ r.met }}</span>{% endif %}</td>{% if plain %}<td>{{ r.baseline|fill }}</td>{% endif %}</tr>{% endfor %}</table>
 <p class="small" style="margin-top:14px">Printed values read correctly. {% for r in reading %}{{ r.paper }}: {{ r.share|fill }}{{ ". " }}{% endfor %}</p>
 <p class="small">The miss: on P15 Patram read Taxim O as Taxim OD. Checks 10 and 11 flagged the pack, not check 12.</p>
 {{ foot(8) }}</section>

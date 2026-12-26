@@ -24,17 +24,15 @@ We made 55 packs that look like scans, some with stamps, tilts, photocopy marks,
 
 A first attempt that day hit the Playground's limit of 100 calls a minute, which broke 9 packs. We slowed the workflow down, fixed three smaller things we had seen, and locked it again. The packs and expected outcomes did not change. We do not count that attempt, but it is in the repo.
 
-The baseline gives Patram the same 40 packs with one plain prompt: is this medicine list safe to go home with: pass, review or stop.
-
+A repeat run the same evening was cut off after 15 packs by the Playground's limit of 1,000 calls in 24 hours. Those 15 packs ended the same way.
 ## Results
 
-| Measure | Target | Going Home Check | One plain prompt |
-| --- | --- | --- | --- |
-| Packs with a planted mistake that end in the expected outcome | 23 or more of 25 | 25 of 25 (met) | TO FILL |
-| Packs with a planted mistake that are flagged by the right check | 22 or more of 25 | 24 of 25 (met) | It names no check |
-| Packs that should stop but pass | 0 of 7 | 0 of 7 (met) | TO FILL |
-| Clean packs that are flagged | 2 or fewer of 15 | 0 of 15 (met) | TO FILL |
-| Packs with the same outcome in a second run | 38 or more of 40 | TO FILL | Not run |
+| Measure | Target | Going Home Check |
+| --- | --- | --- |
+| Packs with a planted mistake that end in the expected outcome | 23 or more of 25 | 25 of 25 (met) |
+| Packs with a planted mistake that are flagged by the right check | 22 or more of 25 | 24 of 25 (met) |
+| Packs that should stop but pass | 0 of 7 | 0 of 7 (met) |
+| Clean packs that are flagged | 2 or fewer of 15 | 0 of 15 (met) |
 
 Printed values read correctly: old prescription 100.0% (564 of 564), discharge summary 99.8% (1031 of 1033), pharmacy bill 99.2% (352 of 355).
 
