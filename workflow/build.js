@@ -61,8 +61,8 @@ const PROMPT = [
 const baseline = () => ({
   id: 'goinghome0', name: 'Going Home Check baseline (one prompt)', version: 2, real: [],
   blocks: [
-    { id: 'd1', title: 'Patient pack', after: [], type: 'document', expected: '', verify: false, onMismatch: 'stop', sample: null, fileName: null, batch: true },
-    { id: 'a1', title: 'Ask Patram', after: ['d1'], type: 'ask', doc: 'd1', pages: { mode: 'all', list: '' }, prompt: PROMPT, useEarlier: false, when: null },
+    { id: 'd1', title: 'Patient pack', after: [], type: 'document', expected: '', verify: false, onMismatch: 'stop', sample: null, fileName: null, batch: true, onError: { mode: 'stop', retries: 5 } },
+    { id: 'a1', title: 'Ask Patram', after: ['d1'], type: 'ask', doc: 'd1', pages: { mode: 'all', list: '' }, prompt: PROMPT, useEarlier: false, when: null, onError: careful },
   ],
 });
 

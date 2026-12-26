@@ -22,9 +22,9 @@ A medicine name or timing that cannot be read gives Review, never Pass. A pack t
 
 We made 55 packs that look like scans, some with stamps, tilts, photocopy marks, folds or pen corrections. 15 are for tuning. The other 40 are the test: 25 with one planted mistake and 15 clean. {% if locked %}We locked the workflow, these 40 packs and their expected outcomes {{ locked }}.{% else %}Lock date: TO FILL.{% endif %} When the rules get the exact printed values, all 55 cases end as expected. So a wrong result in the test points to the reading step.
 
-A first attempt that day hit the Playground's limit of 100 calls a minute, which broke 9 packs. We slowed the workflow down, fixed three smaller things we had seen, and locked it again. The packs and expected outcomes did not change. We do not count that attempt, but it is in the repo.
+A first attempt that day hit the Playground's limit of 100 calls a minute, which broke 9 packs. We changed four things and locked again. The packs and expected outcomes stayed the same. That attempt is in the repo, but not counted.
 
-{% if plain %}The baseline gives Patram the same 40 packs with one plain prompt: is this medicine list safe to go home with: pass, review or stop.{% endif %}{% if not repeated %}A repeat run the same evening was cut off after 15 packs by the Playground's limit of 1,000 calls in 24 hours. Those 15 packs ended the same way.{% endif %}
+{% if plain %}"One plain prompt" asks Patram the same thing in a single question: pass, review or stop? It answered Pass for all 37 packs it could take, including all 7 dangerous ones. The other three have 4 pages, too many for one question. This is one prompt we wrote before the test, not the best Patram can do.{% endif %}{% if not repeated %}A repeat run the same evening was cut off after 15 packs by the Playground's limit of 1,000 calls in 24 hours. Those 15 packs ended the same way.{% else %} A repeat run on 26 December gave the same outcomes, flags and readings on all 40 packs.{% endif %}
 
 ## Results
 

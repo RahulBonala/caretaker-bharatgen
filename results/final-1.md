@@ -1,12 +1,13 @@
 # Results: final-1
 
 ```
-Packs with a planted mistake that end in the expected outcome: 25 of 25 (target 23 or more, met)
+Packs with a planted mistake that end in the expected outcome: 25 of 25 (target 23 or more, met). One plain prompt: 0 of 25
 Packs with a planted mistake that are flagged by the right check: 24 of 25 (target 22 or more, met)
-Packs that should stop but pass: 0 of 7 (target 0 or fewer, met)
-Clean packs that are flagged: 0 of 15 (target 2 or fewer, met)
-Packs with the same outcome in a second run: not run (target 38 or more)
+Packs that should stop but pass: 0 of 7 (target 0 or fewer, met). One plain prompt: 7 of 7
+Clean packs that are flagged: 0 of 15 (target 2 or fewer, met). One plain prompt: 0 of 15
+Packs with the same outcome in a second run: 40 of 40 (target 38 or more, met)
 Not finished: none
+Plain prompt gave no usable answer: C2, C8, P2
 Read correctly, old_rx: 564 of 564 (100.0%)
 Read correctly, summary: 1031 of 1033 (99.8%)
 Read correctly, bill: 352 of 355 (99.2%)

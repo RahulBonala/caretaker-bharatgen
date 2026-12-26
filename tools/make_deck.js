@@ -84,7 +84,7 @@ pair('A thyroid tablet that quietly disappears', 'Review', { file: 's2-thyronorm
   say(s, 'One square is one made up patient, with the answer we expected.', 0.7, 5.8, 6.3, 0.4, { fontSize: 15, color: MUTED });
   [['Stop', '7 dangerous mistakes'], ['Review', '18 other planted mistakes'], ['Pass', '15 clean packs, some stamped, tilted or photocopied']].forEach(([w, t], i) => { pill(s, w, 7.65, 1.65 + i * 0.85); say(s, t, 9.4, 1.65 + i * 0.85, 3.2, 0.6, { fontSize: 18, valign: 'middle' }); });
   box(s, 7.65, 4.3, 4.95, 1.9, SOFT);
-  say(s, [{ text: 'Locked 24 December, 6:44 PM', options: { bold: true, breakLine: true } }, { text: 'Workflow, packs and expected answers were fixed before the run we count.', options: { breakLine: true } }, { text: 'A repeat run was cut off after 15 packs by the daily limit. Those 15 ended the same way.' }], 7.9, 4.45, 4.5, 1.65, { fontSize: 16, paraSpaceAfter: 6 });
+  say(s, [{ text: 'Locked 24 December, 6:44 PM', options: { bold: true, breakLine: true } }, { text: 'Workflow, packs and expected answers were fixed before the run we count.', options: { breakLine: true } }, { text: 'A repeat run on 26 December gave the same result on all 40 packs.' }], 7.9, 4.45, 4.5, 1.65, { fontSize: 16, paraSpaceAfter: 6 });
 }
 { // 9
   const s = content('Evidence', 'All 25 mistakes caught, no clean pack flagged', 'The miss: on P15 Patram read Taxim O as Taxim OD. Checks 10 and 11 flagged the pack, not check 12.');
@@ -99,13 +99,27 @@ pair('A thyroid tablet that quietly disappears', 'Review', { file: 's2-thyronorm
   say(s, [{ text: 'The one miss', options: { bold: true, breakLine: true } }, { text: 'Patram read \u201cTaxim O\u201d as \u201cTaxim OD\u201d. Two other checks still sent that pack to a person.' }], 8.55, 4.98, 3.8, 1.25, { fontSize: 16 });
 }
 { // 10
+  const s = content('Evidence', 'One plain prompt let every dangerous pack go', 'The plain prompt was written before the test. C2, C8 and P2 have 4 pages and did not fit in one question. This tests one prompt, not the best that Patram can do.');
+  [['One plain prompt', VERDICT.Stop, 0.7], ['Caretaker BharatGen', DARK, 6.8]].forEach(([head, color, x], i) => {
+    box(s, x, 1.6, 5.8, 3.15, color);
+    say(s, head, x + 0.35, 1.78, 5.1, 0.45, { fontSize: 20, bold: true, color: WHITE });
+    [[M.stop_passed[i ? 'value' : 'baseline'], 7, 'dangerous packs passed'], [M.outcome[i ? 'value' : 'baseline'], 25, 'mistakes ended in the right outcome']].forEach(([n, of, t], j) => {
+      say(s, [{ text: String(n), options: { fontSize: 60, bold: true, fontFace: 'Cambria' } }, { text: ` of ${of}`, options: { fontSize: 22 } }], x + 0.35 + j * 2.7, 2.35, 2.5, 1.1, { color: WHITE });
+      say(s, t, x + 0.35 + j * 2.7, 3.55, 2.4, 0.9, { fontSize: 18, color: WHITE });
+    });
+  });
+  box(s, 0.7, 5.0, 11.9, 1.2, SOFT);
+  say(s, [{ text: 'Asked about Augmentin for a patient with a written penicillin allergy, it answered: ', options: {} }, { text: '\u201cit does not clash with the written penicillin allergy and the patient can safely go home\u201d.', options: { bold: true } }], 1.0, 5.0, 11.3, 1.2, { fontSize: 18, valign: 'middle' });
+  say(s, 'Same model, same 40 packs, one question instead of our steps. It said Pass to all 37 packs it could take. Three packs have 4 pages, too many for one question.', 0.7, 6.36, 11.9, 0.5, { fontSize: 14, color: MUTED });
+}
+{ // 11
   const s = content('Next', 'It flags, it does not treat', 'Say the limits plainly.');
   const col = (x, head, items) => { say(s, head, x, 1.6, 5.4, 0.5, { fontSize: 24, bold: true, color: DARK }); say(s, items.map((text, i) => ({ text, options: { bullet: true, breakLine: i < items.length - 1 } })), x, 2.25, 5.3, 3.3, { fontSize: 19, paraSpaceAfter: 9 }); };
   col(0.7, 'What it cannot do yet', ['The handwriting in our papers is a neat font, not a real doctor\u2019s', 'No nurse or pharmacist has checked our cases', 'The test set has 33 medicines', 'No drug interaction check', 'It knows three allergy groups: penicillin, sulfa, and aspirin or similar painkillers']);
   box(s, 6.8, 1.45, 5.8, 4.2, SOFT);
   col(7.1, 'What comes next', ['Test on real papers with names removed, with a hospital\u2019s permission', 'Match brands to salts with the hospital\u2019s own medicine list', 'Connect to Care Taker, our earlier prototype that calls patients at dose time, so reminders start only from a list that passed']);
 }
-{ // 11
+{ // 12
   const s = pres.addSlide({ masterName: 'Cover', sectionTitle: 'Next' });
   s.addText('Try to fool it', { placeholder: 'title' });
   s.addText('Pick a patient, plant a mistake, or add your own papers.', { placeholder: 'body' });

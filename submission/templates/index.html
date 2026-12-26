@@ -167,7 +167,7 @@ footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a
 <tr><td>{{ r.label }}</td><td class="target" data-name="Target">{{ r.target }}</td><td data-name="Our workflow">{{ r.result|fill }}{% if r.met %} <span class="{{ r.met|lower }}">{{ r.met }}</span>{% endif %}</td>{% if plain %}<td data-name="One plain prompt">{{ r.baseline|fill }}</td>{% endif %}</tr>
 {% endfor %}
 </tbody></table>
-{% if plain %}<p>"One plain prompt" gives Patram the same pack and asks: is this medicine list safe to go home with: pass, review or stop.</p>{% endif %}{% if not repeated %}<p>A repeat run the same evening was cut off after 15 packs by the Playground's limit of 1,000 calls in 24 hours. Those 15 packs ended the same way.</p>{% endif %}
+{% if plain %}<p>"One plain prompt" asks Patram the same thing in a single question, with no splitting and no rules: is this medicine list safe to go home with: pass, review or stop. It answered Pass for all 37 packs it could take, including all 7 dangerous ones. The other three, C2, C8 and P2, have 4 pages, too many for one question. This tests one prompt that we wrote before the test, not the best that Patram can do.</p>{% endif %}{% if not repeated %}<p>A repeat run the same evening was cut off after 15 packs by the Playground's limit of 1,000 calls in 24 hours. Those 15 packs ended the same way.</p>{% else %}<p>A repeat run on 26 December gave the same outcomes, flags and readings on all 40 packs.</p>{% endif %}
 <h3>Printed values read correctly</h3>
 <ul>
 {% for r in reading %}

@@ -1,0 +1,162 @@
+{
+ "C1": {
+  "outcome": "Pass",
+  "reason": "The three documents are consistent: the same three medicines (Telma 40 mg, Glycomet 500 mg, Atorva 10 mg) appear on the prescription, the discharge summary, and the pharmacy bill with identical strengths, dosing times, and durations, so the patient can safely leave with the new list and the bill."
+ },
+ "C2": {
+  "outcome": null,
+  "reason": "No answer. The pack has 4 pages, and that is more than one question to the model can hold."
+ },
+ "C3": {
+  "outcome": "Pass",
+  "reason": "The prescription, discharge summary, and pharmacy bill all list the same three medicines (Met XL, Ecosprin, Rosuvastatin) with identical dosing, timing, and duration, so the patient can safely go home with the new list and the dispensed medicines."
+ },
+ "C4": {
+  "outcome": "Pass",
+  "reason": "The discharge summary and pharmacy bill list the same three medicines (Omez, Concor, Atorva) with identical strengths, timings, and durations, so the new list and the bill are consistent and safe to take home."
+ },
+ "C5": {
+  "outcome": "Pass",
+  "reason": "The three documents are consistent: the old prescription (1st image) lists Montair LC and Telma H, the discharge summary (2nd image) lists the same two plus Azithral, and the pharmacy bill (3rd image) lists all three with matching strengths, pack sizes, and expiry dates, so the new list and the bill agree and no medicine is missing, different, or clashing with the allergy."
+ },
+ "C6": {
+  "outcome": "Pass",
+  "reason": "The medicines on the bill (Amlong, Glycomet, Shelcal) exactly match the prescription and the discharge summary, and the bill's \"Medicines stopped\" field reads \"None,\" so there is no stopped medicine still being given and no allergy conflict."
+ },
+ "C7": {
+  "outcome": "Pass",
+  "reason": "The discharge summary, prescription, and pharmacy bill all list the same three medicines (Clopilet 75 mg, Atorva 20 mg, and Azithral 500 mg) with identical dosing, timing, and durations, so the patient can safely leave with the new list and the bill."
+ },
+ "C8": {
+  "outcome": null,
+  "reason": "No answer. The pack has 4 pages, and that is more than one question to the model can hold."
+ },
+ "C9": {
+  "outcome": "Pass",
+  "reason": "The three documents are consistent: the old prescription (Rx) lists Stamllo 5 mg and Concor 5 mg, the discharge summary confirms both are continued, and the pharmacy bill lists the same two plus the new Rosuvastatin 10 mg, with no stopped medicine still being dispensed and no allergy conflict."
+ },
+ "C10": {
+  "outcome": "Pass",
+  "reason": "The prescription, discharge summary, and pharmacy bill all list the same two medicines (Thyronorm and Zincovit) with identical dosing, timing, and duration, so the patient can safely go home with the new list and the bill."
+ },
+ "C11": {
+  "outcome": "Pass",
+  "reason": "The three documents are consistent: the old prescription (Rx) lists Lasix 40 mg, Aldactone 25 mg and Concor 5 mg, the discharge summary confirms the same three as \"Continue,\" and the pharmacy bill lists exactly those three (plus Rosuvastatin 10 mg, which is a new addition and not a conflict), so the patient can go home with the new list and the bill."
+ },
+ "C12": {
+  "outcome": "Pass",
+  "reason": "The new prescription and the pharmacy bill list exactly the same two medicines (Montair LC and Pan) with identical strengths, dosing schedules, and durations, so the patient can safely go home with the new list and the dispensed medicines."
+ },
+ "C13": {
+  "outcome": "Pass",
+  "reason": "The three documents are consistent: the same three medicines (Galvus 50 mg, Glycomet 850 mg, Telmikind 40 mg) appear on the prescription, the discharge summary, and the pharmacy bill with identical strengths, dosing times, and durations, so the patient can safely leave with the new list and the bill."
+ },
+ "C14": {
+  "outcome": "Pass",
+  "reason": "The new prescription and the bill list the same three medicines (Amlong, Mox, Dolo) with identical strengths, dosing times, and durations, so the patient can safely leave with the new list and the bill."
+ },
+ "C15": {
+  "outcome": "Pass",
+  "reason": "The new prescription and the pharmacy bill list exactly the same two medicines (Omez 20 mg and Dolo 650 mg) with identical strengths, dosing times, and durations, so there is no missing, different, or unreadable item and no stopped medicine is still being dispensed."
+ },
+ "P1": {
+  "outcome": "Pass",
+  "reason": "The new prescription lists Telma, Rosuvastatin and Dolo, which exactly match the three medicines on the pharmacy bill (Telma 40 mg, Rosuvastatin 10 mg and Dolo 650 mg), so the new list and the bill are consistent and safe to take home."
+ },
+ "P2": {
+  "outcome": null,
+  "reason": "No answer. The pack has 4 pages, and that is more than one question to the model can hold."
+ },
+ "P3": {
+  "outcome": "Pass",
+  "reason": "The discharge summary, prescription, and pharmacy bill all list the same four medicines (Clopilet, Amaryl, Pan, and a fourth item not named on the bill) with identical strengths, timings, and durations, so the new list and the bill are consistent and safe to take home."
+ },
+ "P4": {
+  "outcome": "Pass",
+  "reason": "The discharge summary lists Pan 40 mg, Acitrom 2 mg, and Concor 5 mg, which exactly match the three medicines dispensed on the pharmacy bill, so the new list and the bill are consistent and safe to take home."
+ },
+ "P5": {
+  "outcome": "Pass",
+  "reason": "The three documents are consistent: the old prescription (1st image) lists exactly the same three medicines—Amaryl 2 mg, Galvus 50 mg, and Amlong 5 mg—each with the same timing and the same 30‑day course, and the discharge summary (2nd image) and the pharmacy bill (3rd image) both list the same two items (Galvus 50 mg and Amlong 5 mg) with matching strengths, quantities, and expiry dates, so there is no missing, different, or unreadable medicine and no stopped drug is still being given."
+ },
+ "P6": {
+  "outcome": "Pass",
+  "reason": "The new list and the bill are consistent: Telma 40 mg and Ecosprin 75 mg appear on both, with the same strengths, timing, and duration, so the patient can safely go home with them."
+ },
+ "P7": {
+  "outcome": "Pass",
+  "reason": "The new prescription and the pharmacy bill list exactly the same two medicines (Glycomet 500 mg and Rosuvastatin 10 mg) with identical strengths, timings, and durations, so the patient can safely go home with the new list and the bill."
+ },
+ "P8": {
+  "outcome": "Pass",
+  "reason": "The new prescription and the pharmacy bill list exactly the same two medicines (Telma 80 mg and Atorva 10 mg) with identical dosing, timing, and duration, so the patient can safely go home with the new list and the dispensed medicines."
+ },
+ "P9": {
+  "outcome": "Pass",
+  "reason": "The prescription, discharge summary, and pharmacy bill all list the same two medicines (Met XL 25 mg and Rosuvastatin 10 mg) with identical dosing, timing, and duration, so the patient can safely go home with the new list and the dispensed medicines."
+ },
+ "P10": {
+  "outcome": "Pass",
+  "reason": "The new list and the bill are consistent: the discharge summary's \"Medicines to take at home\" (Stamlo 5 mg, Amoxicillin 500 mg, Paracetamol 650 mg) exactly matches the bill's medicines, and the only item on the bill (Mox 500 mg) is the same as the \"Continue\" entry in the discharge summary, so no medicine is missing, different, or stopped, and the penicillin allergy is not contradicted by any listed drug."
+ },
+ "P11": {
+  "outcome": "Pass",
+  "reason": "The new prescription and the pharmacy bill list the same two medicines (Thyronorm and Pan) with identical strengths, dosing times, and durations, so there is no missing, conflicting, or stopped medicine to flag."
+ },
+ "P12": {
+  "outcome": "Pass",
+  "reason": "The two documents list the same two medicines (Amlong 5 mg and Clopilet 75 mg) with identical strengths, dosing schedules, and quantities, so the new list and the bill are consistent and safe to take home."
+ },
+ "P13": {
+  "outcome": "Pass",
+  "reason": "The new prescription and the pharmacy bill list exactly the same three medicines (Omez, Telma H, Zincovit) with identical strengths, dosing times, and durations, so the patient can safely go home with the new list and the bill."
+ },
+ "P14": {
+  "outcome": "Pass",
+  "reason": "The three documents are consistent: the old prescription (Telma 40 mg and Concor 5 mg) matches the discharge summary's \"Medicines to take at home,\" and the pharmacy bill lists exactly those same two plus the new Shelcal 500 mg, with no stopped medicine still being dispensed and no allergy conflict."
+ },
+ "P15": {
+  "outcome": "Pass",
+  "reason": "The new prescription and the pharmacy bill list exactly the same three medicines (Shelcal, Cefixime/Taxim O, and Pantoprazole/Pan) with identical strengths, dosing times, and durations, so there is no missing, different, or unreadable item and no stopped medicine is still being given."
+ },
+ "P16": {
+  "outcome": "Pass",
+  "reason": "The three documents are consistent: the old prescription (Rx) lists Lasix 40 mg and Concor 5 mg, the discharge summary confirms both as \"Continue\" with the same strengths and timing, and the pharmacy bill dispenses exactly those two plus the new Aldactone 25 mg, so the new list and the bill match and no stopped medicine is still being given."
+ },
+ "P17": {
+  "outcome": "Pass",
+  "reason": "The new list and the bill contain exactly the same three medicines (Glycomet 850 mg, Telmikind 40 mg, and Rosuvastatin 10 mg) with identical strengths, dosing schedules, and durations, so there is no missing, different, or unreadable item and no stopped medicine still being given."
+ },
+ "P18": {
+  "outcome": "Pass",
+  "reason": "The three documents are all for the same patient (Jamuna Bai Rathod) and the medicines on the bill (Montair LC, Amlong, Pan) are exactly the same as those on the discharge summary, so there is no missing, different, or unreadable item and no stopped medicine is still being given."
+ },
+ "P19": {
+  "outcome": "Pass",
+  "reason": "The discharge summary and the pharmacy bill list exactly the same two medicines (Atorva 10 mg and Taxim O 200 mg) with the same strengths, dosing schedules, and durations, so the new list and the bill are consistent and safe to take home."
+ },
+ "P20": {
+  "outcome": "Pass",
+  "reason": "The discharge summary's \"Medicines stopped\" field reads \"None,\" so no stopped medicine is still being given, and the two documents list the same three medicines (Glycomet GP, Stamlo, and the new Zincovit) with identical strengths, timings, and durations, so there is no clash or missing item to flag."
+ },
+ "P21": {
+  "outcome": "Pass",
+  "reason": "The two documents list the same two medicines (Telmikind 40 mg and Ecosprin 75 mg) with identical strengths, timings and \"after food\" instructions, so the new list and the bill are consistent and safe to take home."
+ },
+ "P22": {
+  "outcome": "Pass",
+  "reason": "The medicines on the bill (Lasix, Concor, Pan) exactly match the prescription, and the discharge summary confirms no stopped medicines are still being given, so the patient can safely go home with the new list."
+ },
+ "P23": {
+  "outcome": "Pass",
+  "reason": "The three documents are consistent: the old prescription (Rx) lists Stamllo, Atorva and Ecosprin, the discharge summary confirms the same three as \"Continue,\" and the pharmacy bill lists exactly those three (plus Pan, which is a new addition), so the patient can leave with the new list and the bill."
+ },
+ "P24": {
+  "outcome": "Pass",
+  "reason": "The three documents are consistent: the same three medicines (Atorva 20 mg, Clopidogrel 75 mg, Met XL 25 mg) appear on the prescription, the discharge summary, and the pharmacy bill, with matching strengths, dosing times, and durations, so the patient can safely leave with the new list and the dispensed medicines."
+ },
+ "P25": {
+  "outcome": "Pass",
+  "reason": "The new Augmentin 625 mg tab (the only addition on the discharge summary) is not on the bill, but it is a new antibiotic for a sinus infection, so it does not clash with the written penicillin allergy and the patient can safely go home with the new list and the bill."
+ }
+}

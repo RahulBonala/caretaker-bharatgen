@@ -161,13 +161,14 @@ footer { margin-top: 72px; padding-bottom: 44px; font-size: 16px; color: #4a4a4a
 
 <h2>Results</h2>
 <p>40 packs: 25 with one planted mistake and 15 clean. Locked on 24 December 2026, 6:44 PM IST, before the runs we count.</p>
-<table class="results"><thead><tr><th>Measure</th><th>Target</th><th>Our workflow</th></tr></thead><tbody>
-<tr><td>Packs with a planted mistake that end in the expected outcome</td><td class="target" data-name="Target">23 or more of 25</td><td data-name="Our workflow">25 of 25 <span class="met">Met</span></td></tr>
-<tr><td>Packs with a planted mistake that are flagged by the right check</td><td class="target" data-name="Target">22 or more of 25</td><td data-name="Our workflow">24 of 25 <span class="met">Met</span></td></tr>
-<tr><td>Packs that should stop but pass</td><td class="target" data-name="Target">0 of 7</td><td data-name="Our workflow">0 of 7 <span class="met">Met</span></td></tr>
-<tr><td>Clean packs that are flagged</td><td class="target" data-name="Target">2 or fewer of 15</td><td data-name="Our workflow">0 of 15 <span class="met">Met</span></td></tr>
+<table class="results"><thead><tr><th>Measure</th><th>Target</th><th>Our workflow</th><th>One plain prompt</th></tr></thead><tbody>
+<tr><td>Packs with a planted mistake that end in the expected outcome</td><td class="target" data-name="Target">23 or more of 25</td><td data-name="Our workflow">25 of 25 <span class="met">Met</span></td><td data-name="One plain prompt">0 of 25</td></tr>
+<tr><td>Packs with a planted mistake that are flagged by the right check</td><td class="target" data-name="Target">22 or more of 25</td><td data-name="Our workflow">24 of 25 <span class="met">Met</span></td><td data-name="One plain prompt">It names no check</td></tr>
+<tr><td>Packs that should stop but pass</td><td class="target" data-name="Target">0 of 7</td><td data-name="Our workflow">0 of 7 <span class="met">Met</span></td><td data-name="One plain prompt">7 of 7</td></tr>
+<tr><td>Clean packs that are flagged</td><td class="target" data-name="Target">2 or fewer of 15</td><td data-name="Our workflow">0 of 15 <span class="met">Met</span></td><td data-name="One plain prompt">0 of 15</td></tr>
+<tr><td>Packs with the same outcome in a second run</td><td class="target" data-name="Target">38 or more of 40</td><td data-name="Our workflow">40 of 40 <span class="met">Met</span></td><td data-name="One plain prompt">Not run</td></tr>
 </tbody></table>
-<p>A repeat run the same evening was cut off after 15 packs by the Playground's limit of 1,000 calls in 24 hours. Those 15 packs ended the same way.</p><h3>Printed values read correctly</h3>
+<p>"One plain prompt" asks Patram the same thing in a single question, with no splitting and no rules: is this medicine list safe to go home with: pass, review or stop. It answered Pass for all 37 packs it could take, including all 7 dangerous ones. The other three, C2, C8 and P2, have 4 pages, too many for one question. This tests one prompt that we wrote before the test, not the best that Patram can do.</p><p>A repeat run on 26 December gave the same outcomes, flags and readings on all 40 packs.</p><h3>Printed values read correctly</h3>
 <ul>
 <li>Old prescription: 100.0% (564 of 564)</li>
 <li>Discharge summary: 99.8% (1031 of 1033)</li>

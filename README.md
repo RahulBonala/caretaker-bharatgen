@@ -53,14 +53,16 @@ The 12 checks are in `docs/SPEC.md`. They are plain rules in code. No model is a
 The run we count is from 24 December 2026, 6:44 PM IST. A first attempt, 8 minutes earlier, hit the Playground's limit on calls a minute. We changed four things and locked again. The packs and the expected outcomes stayed the same. `results/README.md` lists every run we made with the final packs, and why it counts or not.
 
 
-| Measure | Target | Caretaker BharatGen |
-| --- | --- | --- |
-| Packs with a planted mistake that end in the expected outcome | 23 or more of 25 | 25 of 25 (met) |
-| Packs with a planted mistake that are flagged by the right check | 22 or more of 25 | 24 of 25 (met) |
-| Packs that should stop but pass | 0 of 7 | 0 of 7 (met) |
-| Clean packs that are flagged | 2 or fewer of 15 | 0 of 15 (met) |
+| Measure | Target | Caretaker BharatGen | One plain prompt |
+| --- | --- | --- | --- |
+| Packs with a planted mistake that end in the expected outcome | 23 or more of 25 | 25 of 25 (met) | 0 of 25 |
+| Packs with a planted mistake that are flagged by the right check | 22 or more of 25 | 24 of 25 (met) | It names no check |
+| Packs that should stop but pass | 0 of 7 | 0 of 7 (met) | 7 of 7 |
+| Clean packs that are flagged | 2 or fewer of 15 | 0 of 15 (met) | 0 of 15 |
+| Packs with the same outcome in a second run | 38 or more of 40 | 40 of 40 (met) | Not run |
 
-A repeat run the same evening was cut off after 15 packs by the Playground's limit of 1,000 calls in 24 hours. Those 15 packs ended the same way.
+"One plain prompt" asks Patram the same thing in a single question, with no splitting and no rules: is this medicine list safe to go home with: pass, review or stop. It answered Pass for all 37 packs it could take, including all 7 dangerous ones. The other three, C2, C8 and P2, have 4 pages, too many for one question. This tests one prompt that we wrote before the test, not the best that Patram can do.
+A repeat run on 26 December gave the same outcomes, flags and readings on all 40 packs.
 | Paper | Printed values read correctly |
 | --- | --- |
 | Old prescription | 100.0% (564 of 564) |

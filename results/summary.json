@@ -11,7 +11,7 @@
     "of": 25,
     "target": 23,
     "met": true,
-    "baseline": null
+    "baseline": 0
    },
    "named_check": {
     "value": 24,
@@ -25,26 +25,30 @@
     "of": 7,
     "target": 0,
     "met": true,
-    "baseline": null
+    "baseline": 7
    },
    "clean_flagged": {
     "value": 0,
     "of": 15,
     "target": 2,
     "met": true,
-    "baseline": null
+    "baseline": 0
    },
    "repeat": {
-    "value": null,
+    "value": 40,
     "of": 40,
     "target": 38,
-    "met": null,
+    "met": true,
     "baseline": null
    }
   },
   "not_finished": [],
-  "changed": null,
-  "baseline_not_finished": [],
+  "changed": [],
+  "baseline_not_finished": [
+   "C2",
+   "C8",
+   "P2"
+  ],
   "wrong_outcomes": [],
   "wrong_reasons": [
    {

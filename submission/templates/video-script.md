@@ -15,7 +15,7 @@ At most 2 minutes 40 seconds. Read it slowly. Times are a guide.
 | 1:30 | Contact sheet of the final packs | We made 40 test packs. 25 have one planted mistake. 15 are clean. |
 | 1:39 | Deck slide 9, results | Of the packs with a mistake, {{ m.outcome.result }} ended in the right outcome. Of the packs that should stop, {{ m.stop_passed.result }} passed. Of the clean packs, {{ m.clean_flagged.result }} were flagged. |
 {% if plain %}
-| 1:56 | Deck slide 9, the plain prompt column | With one plain prompt and no rules, {{ m.outcome.baseline }} ended in the right outcome. |
+| 1:56 | Deck slide 10, the comparison | Then we asked Patram the same thing in one plain question. It said Pass to every pack it could take, even the seven dangerous ones. |
 {% endif %}
-| 2:04 | Deck slide 10, limits | There are limits. Our handwriting is a neat font. We tested 33 medicines. We do not check drug interactions. A person must still look at every Review and Stop. |
+| 2:04 | Deck slide 11, limits | There are limits. Our handwriting is a neat font. We tested 33 medicines. We do not check drug interactions. A person must still look at every Review and Stop. |
 | 2:19 | Demo page, downloads | The workflow file and all the packs are on our page, so you can run the same test. Next, we want Care Taker's reminder calls to start only from a list that passed. Thank you. |

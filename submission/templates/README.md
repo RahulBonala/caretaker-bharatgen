@@ -56,7 +56,9 @@ The run we count is from 24 December 2026, 6:44 PM IST. A first attempt, 8 minut
 
 {% include "_results.md" %}
 
-{% if plain %}"One plain prompt" gives Patram the same pack and asks: is this medicine list safe to go home with: pass, review or stop.{% endif %}{% if not repeated %}A repeat run the same evening was cut off after 15 packs by the Playground's limit of 1,000 calls in 24 hours. Those 15 packs ended the same way.{% endif %}
+{% if plain %}"One plain prompt" asks Patram the same thing in a single question, with no splitting and no rules: is this medicine list safe to go home with: pass, review or stop. It answered Pass for all 37 packs it could take, including all 7 dangerous ones. The other three, C2, C8 and P2, have 4 pages, too many for one question. This tests one prompt that we wrote before the test, not the best that Patram can do.{% endif %}{% if not repeated %}A repeat run the same evening was cut off after 15 packs by the Playground's limit of 1,000 calls in 24 hours. Those 15 packs ended the same way.{% else %}
+
+A repeat run on 26 December gave the same outcomes, flags and readings on all 40 packs.{% endif %}
 
 | Paper | Printed values read correctly |
 | --- | --- |

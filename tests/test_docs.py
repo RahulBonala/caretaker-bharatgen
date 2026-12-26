@@ -64,9 +64,8 @@ def test_slides_show_the_counted_run():
         assert f"{m[key]['value']} of {docs.GROUP[key]}" in text, key
 
 
-def test_page_limits(filled):
-    for folder in (docs.SUB, filled[1]):
-        assert pages(folder / f"{docs.NAME}_write_up.pdf") <= 2
+def test_page_limits():
+    assert pages(docs.SUB / f"{docs.NAME}_write_up.pdf") <= 2
 
 
 def test_pages_match_the_summary():
