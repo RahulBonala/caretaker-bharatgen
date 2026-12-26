@@ -17,7 +17,7 @@ The pages are from sample S3. The patient is allergic to penicillin. Page 2 pres
 
 ## Test it in the browser
 
-Open `docs/index.html`. Pick any of the 40 final packs, see its papers and what Patram read, change any value, and the 12 checks run again. It needs no account and no keys. You can also add photos or a PDF of your own papers, type what they say, and get a decision. The page cannot run Patram itself, because BharatGen has only a waiting list for its API.
+Open `docs/index.html`. Pick any of the 40 final packs, see its papers and what Patram read, change any value, and the 12 checks run again. It needs no account and no keys. You can also add photos or a PDF of your own papers, type what they say, and get a decision. The page does not run Patram itself. Patram reads your papers in the Playground.
 
 The page runs a JavaScript copy of the 12 checks (`docs/checks.js`). `tests/test_demo.py` compares it with the Playground run: the same rules are flagged on all 40 packs.
 
